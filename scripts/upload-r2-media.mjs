@@ -11,7 +11,7 @@ import crypto from 'node:crypto';
 
 const DEFAULT_ENV_CANDIDATES = [
   path.resolve(process.cwd(), '.env'),
-  'C:\\Work\\Repo\\shwebsites\\.env',
+  ...(process.env.CMS_SHARED_ENV_PATH ? [process.env.CMS_SHARED_ENV_PATH] : []),
 ];
 
 function loadEnv() {

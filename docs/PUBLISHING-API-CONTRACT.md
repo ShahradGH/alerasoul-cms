@@ -13,7 +13,7 @@ Machine-readable JSON Schema: [`docs/publishing-api-contract.schema.json`](./pub
   ```http
   Authorization: users API-Key <PAYLOAD_CMS_API_KEY>
   ```
-- **Scoped Service Account**: `mvpfoundry-publisher` (`role: "publisher"` in `users` collection, API-Key enabled).
+- **Scoped Service Account**: `cms-publisher` (`role: "publisher"` in `users` collection, API-Key enabled).
 - **Access Isolation**:
   - Unauthenticated `GET /api/posts` returns **only** documents where `status === "published"`.
   - Authenticated `Authorization: users API-Key <key>` requests can read, create, and update `draft`, `scheduled`, and `published` posts as well as upload `media`.

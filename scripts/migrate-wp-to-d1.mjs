@@ -3,8 +3,8 @@
  * Deterministic WordPress -> Cloudflare D1 Migrator (`alerasoul_cms`).
  * - Generates clean SQLite SQL in `tmp-export/migrate-content.sql` (never committed)
  * - Executes via `wrangler d1 execute alerasoul_cms --remote --file=...` in seconds
- * - Provisions scoped `mvpfoundry-publisher` API user via Payload Local API and stores
- *   `PAYLOAD_CMS_API_KEY` strictly in gitignored `C:\Work\Repo\shwebsites\.env`.
+ * - Provisions scoped `cms-publisher` API user via Payload Local API and stores
+ *   `PAYLOAD_CMS_API_KEY` strictly in gitignored `.env` (or `CMS_SHARED_ENV_PATH`).
  */
 
 import fs from 'node:fs'
@@ -13,7 +13,7 @@ import crypto from 'node:crypto'
 import { execSync } from 'node:child_process'
 
 const LOCAL_ENV_PATH = path.resolve(process.cwd(), '.env')
-const SHWEBSITES_ENV_PATH = 'C:\\Work\\Repo\\shwebsites\\.env'
+const SHARED_ENV_PATH = process.env.CMS_SHARED_ENV_PATH || LOCAL_ENV_PATH
 
 function loadEnvFile(filePath) {
   if (!fs.existsSync(filePath)) return
@@ -151,7 +151,7 @@ async function d1Query(accountId, d1Id, token, sql, params = []) {
 
 async function main() {
   loadEnvFile(LOCAL_ENV_PATH)
-  loadEnvFile(SHWEBSITES_ENV_PATH)
+  loadEnvFile(SHARED_ENV_PATH)
 
   const token = (process.env.CLOUDFLARE_API_TOKEN || '').trim()
   const accountId = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim()
@@ -343,7 +343,7 @@ async function main() {
     console.log('Provisioned admin user:', adminEmail)
   }
 
-  const publisherEmail = 'mvpfoundry-publisher@alerasoul.net'
+  const publisherEmail = process.env.CMS_PUBLISHER_EMAIL || 'cms-publisher@alerasoul.net'
   const apiKey = crypto.randomBytes(32).toString('hex')
   const existingPublishers = await payload.find({
     collection: 'users',
@@ -357,7 +357,7 @@ async function main() {
       overrideAccess: true,
       data: {
         email: publisherEmail,
-        name: 'MVPFoundry Publisher',
+        name: 'CMS Automated Publisher',
         role: 'publisher',
         password: crypto.randomBytes(24).toString('base64url'),
         enableAPIKey: true,
@@ -378,8 +378,8 @@ async function main() {
     console.log('Rotated API key for scoped publisher user.')
   }
 
-  upsertEnvKey(SHWEBSITES_ENV_PATH, 'PAYLOAD_CMS_API_KEY', apiKey)
-  console.log('Stored PAYLOAD_CMS_API_KEY securely in C:\\Work\\Repo\\shwebsites\\.env.')
+  upsertEnvKey(SHARED_ENV_PATH, 'PAYLOAD_CMS_API_KEY', apiKey)
+  console.log('Stored PAYLOAD_CMS_API_KEY securely in target env file.')
 
   // 6. Final verification counts from remote D1
   const counts = await d1Query(

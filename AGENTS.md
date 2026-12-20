@@ -16,7 +16,7 @@ Author: Shahrad Alerasoul | Platform: ShahradGH Sovereign Estate (`alerasoul-cms
 ## 2. Cloudflare Zero-VPS PaaS Architecture (`alerasoul.net`)
 
 - **Production Runtime**: Official **Payload CMS v3** running on **Cloudflare Workers** (`@opennextjs/cloudflare`), **Cloudflare D1** (`alerasoul_cms` via `@payloadcms/db-d1-sqlite`), **Cloudflare R2** (`alerasoul-cms-media` via `@payloadcms/storage-r2`), and **Cloudflare Turnstile** (`POST /api/contact`).
-- **Zero Trust & Non-Bypassable Edge Controls**: `wrangler.jsonc` MUST keep `"workers_dev": false` and `"preview_urls": false` so unauthenticated `*.workers.dev` preview URLs are never exposed. Admin routes (`/admin/*`) are governed by **Cloudflare Zero Trust Access** (Entra ID OIDC) while public blog routes and scoped `Authorization: users API-Key` endpoints remain accessible to automated publishers (`mvpfoundry`).
+- **Zero Trust & Non-Bypassable Edge Controls**: `wrangler.jsonc` MUST keep `"workers_dev": false` and `"preview_urls": false` so unauthenticated `*.workers.dev` preview URLs are never exposed. Admin routes (`/admin/*`) are governed by **Cloudflare Zero Trust Access** (Entra ID OIDC) while public blog routes and scoped `Authorization: users API-Key` endpoints remain accessible to automated publishers (via scoped API keys).
 - **Workers Cron & Edge Middleware**:
   - Workers Cron (`*/15 * * * *`) promotes due `scheduled` posts to `published` (`src/lib/cron-publisher.ts`).
   - Edge middleware (`src/lib/edge-middleware.ts`) handles `www` → apex `301`, Silo Endeavours legacy prefix `301` redirects, WordPress probe blocking (`403`), and zero-404 `/wp-content/uploads/*` serving from R2.
