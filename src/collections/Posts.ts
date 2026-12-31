@@ -77,6 +77,8 @@ export const Posts: CollectionConfig = {
           excerpt: data.excerpt,
           legacyHtml: data.legacyHtml,
           githubRepoUrl: data.githubRepoUrl,
+          audioBriefingUrl: data.audioBriefingUrl,
+          keynoteDeckUrl: data.keynoteDeckUrl,
           metaTitle: data.seo?.metaTitle,
           metaDescription: data.seo?.metaDescription,
         })
@@ -210,6 +212,50 @@ export const Posts: CollectionConfig = {
         return /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/.test(value)
           ? true
           : 'githubRepoUrl must be a valid https://github.com/<owner>/<repo> URL'
+      },
+    },
+    {
+      name: 'strategicThesis',
+      type: 'select',
+      index: true,
+      options: [
+        { label: 'Authority Before Capability (Agentic Identity)', value: 'agentic-identity-governance' },
+        { label: 'Infinite Refinement & Platform-as-a-Product', value: 'infinite-refinement-platform' },
+        { label: 'Sovereign AI Enclaves & Data Residency', value: 'sovereign-ai-enclaves' },
+        { label: 'Post-Quantum Cryptographic Readiness', value: 'post-quantum-readiness' },
+        { label: 'Autonomous Cloud Economics & FinOps', value: 'autonomous-cloud-economics' },
+        { label: 'Zero-Lock-In Cloud & Exit Vaults', value: 'zero-lock-in-exit-vaults' },
+      ],
+    },
+    {
+      name: 'audioBriefingUrl',
+      type: 'text',
+      admin: {
+        description: 'Optional R2 or HTTPS URL for an authentic author-voice audio briefing on this article.',
+      },
+      validate: (value: string | null | undefined) => {
+        if (!value) return true
+        return /^(\/|https:\/\/)/.test(value.trim())
+          ? true
+          : 'audioBriefingUrl must start with / or https://'
+      },
+    },
+    {
+      name: 'audioDurationSeconds',
+      type: 'number',
+      min: 1,
+    },
+    {
+      name: 'keynoteDeckUrl',
+      type: 'text',
+      admin: {
+        description: 'Optional R2 or HTTPS URL for the companion 16:9 Executive Keynote Deck PDF.',
+      },
+      validate: (value: string | null | undefined) => {
+        if (!value) return true
+        return /^(\/|https:\/\/)/.test(value.trim())
+          ? true
+          : 'keynoteDeckUrl must start with / or https://'
       },
     },
     {

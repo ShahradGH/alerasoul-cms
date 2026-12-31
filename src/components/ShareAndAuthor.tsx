@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import React, { useState } from 'react'
+import { EXECUTIVE_IDENTITY } from '@/data/executive-dossier'
 
 export function ShareAndAuthor({ canonicalUrl }: { canonicalUrl: string }) {
   const [copied, setCopied] = useState(false)
@@ -36,24 +37,26 @@ export function ShareAndAuthor({ canonicalUrl }: { canonicalUrl: string }) {
       <div className="sov-author-card">
         <img
           className="sov-author-avatar"
-          src="/wp-content/uploads/2023/08/cropped-IMG-20221202-WA0000-e1691959738559-270x270.jpg"
-          alt="Shahrad Alerasoul"
+          src={EXECUTIVE_IDENTITY.avatarPath}
+          alt={EXECUTIVE_IDENTITY.name}
         />
         <div style={{ flex: 1, minWidth: '220px' }}>
-          <div className="sov-author-name">Shahrad Alerasoul</div>
-          <div className="sov-author-role">Principal Azure Infrastructure &amp; Cloud Platform Architect</div>
+          <div className="sov-author-name">{EXECUTIVE_IDENTITY.name}</div>
+          <div className="sov-author-role">{EXECUTIVE_IDENTITY.headline}</div>
           <p className="sov-author-bio">
-            Specialising in sovereign cloud platforms, multi-agent AI identity governance, and high-resilience
-            enterprise systems across the UK &amp; EMEA.
+            20-year track record governing £300M+ in cloud, AI, and infrastructure spend across 100+ client and
+            enterprise organisations in the UK, EMEA, and GCC—combining C-suite architecture authority with
+            verifiable engineering blueprints.
           </p>
           <div className="sov-author-links">
-            <a href="https://www.linkedin.com/in/shahradalerasoul/" target="_blank" rel="noopener noreferrer">
+            <Link href="/dossier/">Full 20-Year Executive Dossier &rarr;</Link>
+            <Link href="/architecture/">6-Pillar Blueprints &rarr;</Link>
+            <a href={EXECUTIVE_IDENTITY.linkedinUrl} target="_blank" rel="noopener noreferrer">
               LinkedIn Profile &rarr;
             </a>
-            <a href="https://github.com/ShahradGH" target="_blank" rel="noopener noreferrer">
+            <a href={EXECUTIVE_IDENTITY.githubUrl} target="_blank" rel="noopener noreferrer">
               GitHub (@ShahradGH) &rarr;
             </a>
-            <Link href="/about/">Full Career Dossier &rarr;</Link>
           </div>
         </div>
       </div>
@@ -62,7 +65,8 @@ export function ShareAndAuthor({ canonicalUrl }: { canonicalUrl: string }) {
         <div className="sov-newsletter-title">Sovereign Architecture &amp; Multi-Agent Intelligence Feed</div>
         <p className="sov-newsletter-text">
           Stay grounded with deterministic code runbooks, KQL diagnostic queries, and enterprise architecture
-          decisions without corporate fluff. Subscribe via your preferred RSS reader or connect on LinkedIn.
+          decisions without corporate fluff. Subscribe via your preferred RSS reader or explore the quarterly
+          architecture monographs.
         </p>
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <Link
@@ -79,13 +83,26 @@ export function ShareAndAuthor({ canonicalUrl }: { canonicalUrl: string }) {
           >
             Subscribe via RSS &rarr;
           </Link>
-          <a
-            href="https://www.linkedin.com/in/shahradalerasoul/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/monographs/"
             style={{
               border: '1px solid #38bdf8',
               color: '#38bdf8',
+              fontWeight: 600,
+              padding: '8px 18px',
+              borderRadius: '6px',
+              fontSize: '0.9rem',
+            }}
+          >
+            Quarterly Monographs &rarr;
+          </Link>
+          <a
+            href={EXECUTIVE_IDENTITY.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              border: '1px solid var(--sov-border)',
+              color: 'var(--sov-text)',
               fontWeight: 600,
               padding: '8px 18px',
               borderRadius: '6px',

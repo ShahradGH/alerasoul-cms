@@ -9,6 +9,7 @@ import { renderLexicalToHtml } from '@/lib/lexical-render'
 import { slugifyTag } from '@/lib/tags'
 import { computeReadingMetrics } from '@/lib/zero-leak'
 import { ShareAndAuthor } from '@/components/ShareAndAuthor'
+import { isDeckVaultEnabled } from '@/lib/blueprints'
 import type { Category } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'
@@ -148,8 +149,8 @@ export default async function SlugPage({
       author: {
         '@type': 'Person',
         name: 'Shahrad Alerasoul',
-        jobTitle: 'Principal Enterprise Cloud Architect',
-        url: `${siteUrl}/about/`,
+        jobTitle: 'Principal Cloud, Platform & Enterprise AI Architecture Leader',
+        url: `${siteUrl}/dossier/`,
         sameAs: ['https://www.linkedin.com/in/shahradalerasoul/', 'https://github.com/ShahradGH'],
       },
       publisher: {
@@ -203,6 +204,20 @@ export default async function SlugPage({
           )}
         </header>
 
+        {post.audioBriefingUrl && (
+          <div className="sov-audio-briefing-bar" aria-label="Executive Audio Briefing">
+            <div className="sov-audio-briefing-top">
+              <strong>Executive Audio Briefing (Author&apos;s Voice)</strong>
+              {post.audioDurationSeconds ? (
+                <span className="sov-metric-pill">
+                  {Math.max(1, Math.round(post.audioDurationSeconds / 60))} min listen
+                </span>
+              ) : null}
+            </div>
+            <audio controls preload="none" src={post.audioBriefingUrl} style={{ width: '100%' }} />
+          </div>
+        )}
+
         {featuredUrl && !htmlBody.includes(featuredUrl) && (
           <figure style={{ margin: '0 0 28px 0' }}>
             <img
@@ -236,14 +251,26 @@ export default async function SlugPage({
             <span style={{ fontSize: '0.94rem', color: '#e2e8f0' }}>
               <strong>Verified Code &amp; Deterministic Test Suite:</strong>
             </span>
-            <a
-              href={post.githubRepoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sov-github-btn"
-            >
-              View GitHub Repository &rarr;
-            </a>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {isDeckVaultEnabled() && post.keynoteDeckUrl && (
+                <a
+                  href={post.keynoteDeckUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sov-btn-secondary"
+                >
+                  16:9 Executive Keynote Deck (PDF) &darr;
+                </a>
+              )}
+              <a
+                href={post.githubRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sov-github-btn"
+              >
+                View GitHub Repository &rarr;
+              </a>
+            </div>
           </div>
         )}
 

@@ -744,6 +744,7 @@ h3:hover .sov-anchor-link {
 }
 
 .sov-field input,
+.sov-field select,
 .sov-field textarea {
   width: 100%;
   padding: 10px 14px;
@@ -753,6 +754,638 @@ h3:hover .sov-anchor-link {
   color: var(--sov-text);
   font-family: inherit;
   font-size: 0.96rem;
+}
+
+/* ============================================================================
+   2027 Executive Portfolio, Full-Reference Dossier, Blueprint Hub & Colophon
+   ============================================================================ */
+
+.sov-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.sov-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sov-cyan);
+  color: #0a1128;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease;
+}
+
+.sov-btn-primary:hover {
+  background: var(--sov-sky);
+  color: #0a1128;
+}
+
+.sov-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--sov-sky);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 9px 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.sov-btn-secondary:hover {
+  border-color: var(--sov-sky);
+  background: rgba(56, 189, 248, 0.18);
+}
+
+.sov-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--sov-text-muted);
+  font-weight: 600;
+  font-size: 0.86rem;
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--sov-border);
+}
+
+.sov-btn-ghost:hover {
+  color: var(--sov-cyan);
+  border-color: var(--sov-cyan);
+}
+
+.sov-section-block {
+  margin-bottom: 44px;
+}
+
+.sov-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sov-section-header h2 {
+  margin: 4px 0 0 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sov-section-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--sov-cyan);
+}
+
+.sov-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.sov-kpi-grid-dossier {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.sov-kpi-card {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-top: 3px solid var(--sov-cyan);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: var(--sov-shadow);
+}
+
+.sov-kpi-card-highlight {
+  border-color: var(--sov-sky);
+  background: var(--sov-accent-light);
+}
+
+.sov-kpi-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--sov-text);
+  letter-spacing: -0.03em;
+}
+
+.sov-kpi-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--sov-cyan);
+  margin-top: 4px;
+}
+
+.sov-kpi-detail {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--sov-text-muted);
+  margin-top: 6px;
+}
+
+.sov-thesis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.sov-thesis-card {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--sov-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sov-thesis-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sov-thesis-hook {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sov-sky);
+  line-height: 1.5;
+}
+
+.sov-thesis-summary {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sov-text-muted);
+  line-height: 1.55;
+}
+
+.sov-dossier-hero-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.sov-dossier-hero-grid > div:first-child {
+  flex: 1;
+  min-width: 280px;
+}
+
+.sov-dossier-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--sov-cyan);
+  box-shadow: var(--sov-shadow);
+}
+
+.sov-dossier-role-line {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--sov-sky);
+  margin-top: 6px;
+}
+
+.sov-dossier-remit-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  margin-top: 6px;
+}
+
+.sov-lens-bar,
+.sov-hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sov-lens-btn {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sov-lens-callout {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-left: 4px solid var(--sov-cyan);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sov-count-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--sov-cyan);
+  background: var(--sov-accent-light);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.sov-muted {
+  color: var(--sov-text-muted);
+}
+
+.sov-expertise-grid,
+.sov-credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.sov-panel-card {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--sov-shadow);
+}
+
+.sov-panel-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  color: var(--sov-cyan);
+}
+
+.sov-clean-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--sov-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.sov-era-block {
+  margin-bottom: 32px;
+}
+
+.sov-era-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--sov-border);
+}
+
+.sov-era-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.sov-era-header p {
+  margin: 4px 0 0 0;
+  font-size: 0.88rem;
+  color: var(--sov-text-muted);
+}
+
+.sov-era-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sov-cyan);
+}
+
+.sov-engagement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sov-engagement-card {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--sov-shadow);
+}
+
+.sov-engagement-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sov-engagement-sector {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sov-cyan);
+}
+
+.sov-engagement-title {
+  margin: 4px 0 4px 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.sov-engagement-role {
+  font-size: 0.86rem;
+  color: var(--sov-text-muted);
+  font-weight: 600;
+}
+
+.sov-engagement-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--sov-text-muted);
+  white-space: nowrap;
+}
+
+.sov-engagement-scope {
+  margin: 10px 0;
+  font-size: 0.9rem;
+  color: var(--sov-text-muted);
+  line-height: 1.55;
+}
+
+.sov-outcome-list {
+  margin: 0 0 12px 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.sov-outcome-list li {
+  margin-bottom: 6px;
+}
+
+.sov-metric-pill {
+  background: var(--sov-surface-elevated);
+  color: var(--sov-text);
+  border: 1px solid var(--sov-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.sov-badge-green {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.sov-table-card {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: var(--sov-shadow);
+}
+
+.sov-ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.sov-ledger-table th,
+.sov-ledger-table td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--sov-border);
+  vertical-align: top;
+}
+
+.sov-ledger-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sov-text-muted);
+  background: var(--sov-surface-elevated);
+}
+
+.sov-ledger-title {
+  font-weight: 700;
+  color: var(--sov-text);
+}
+
+.sov-ledger-sub {
+  font-size: 0.78rem;
+  color: var(--sov-text-muted);
+  margin-top: 3px;
+}
+
+.sov-ledger-desc {
+  margin: 6px 0 0 0;
+  font-size: 0.84rem;
+  color: var(--sov-text-muted);
+  line-height: 1.5;
+}
+
+.sov-attestation-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sov-attest-item {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-left: 3px solid #10b981;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.sov-attest-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--sov-text);
+}
+
+.sov-attest-label {
+  font-size: 0.78rem;
+  color: var(--sov-text-muted);
+  margin-top: 4px;
+}
+
+.sov-blueprint-grid,
+.sov-topology-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.sov-blueprint-card,
+.sov-topology-card,
+.sov-monograph-card {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--sov-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sov-blueprint-card h3,
+.sov-topology-card h3,
+.sov-monograph-card h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.sov-bp-problem,
+.sov-bp-conviction {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--sov-text-muted);
+}
+
+.sov-attest-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.sov-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.sov-topology-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.sov-topology-preview-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: #0a1128;
+  cursor: zoom-in;
+}
+
+.sov-topology-img,
+.sov-topology-svg {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.sov-topology-body {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.sov-topology-body p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--sov-text-muted);
+  line-height: 1.5;
+}
+
+.sov-monograph-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sov-monograph-toc {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 6px 20px;
+  font-size: 0.88rem;
+}
+
+.sov-audio-briefing-bar {
+  background: linear-gradient(135deg, #0a1128 0%, #0f172a 100%);
+  border: 1px solid #1e293b;
+  border-left: 4px solid var(--sov-cyan);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 0 0 24px 0;
+  color: #f8fafc;
+}
+
+.sov-audio-briefing-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
+.sov-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 11, 26, 0.86);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sov-modal-content {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 960px;
+  width: 100%;
+  box-shadow: var(--sov-shadow);
+}
+
+.sov-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 .sov-submit-btn {

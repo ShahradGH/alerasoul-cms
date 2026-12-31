@@ -142,7 +142,13 @@ describe('SPA Enhancements, Dynamic Sitemap, SEO Metadata, Tag Archive & Search'
     const fallback = await sitemap()
     expect(fallback.map((e) => e.url)).toEqual([
       'https://alerasoul.net/',
+      'https://alerasoul.net/dossier',
+      'https://alerasoul.net/architecture',
+      'https://alerasoul.net/topologies',
+      'https://alerasoul.net/monographs',
+      'https://alerasoul.net/colophon',
       'https://alerasoul.net/contact',
+      'https://alerasoul.net/llms.txt',
     ])
 
     navMocks.getPayloadMock.mockResolvedValueOnce({

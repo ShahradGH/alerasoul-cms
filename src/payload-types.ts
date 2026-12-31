@@ -228,6 +228,25 @@ export interface Post {
     | null;
   featuredImage?: (number | null) | Media;
   githubRepoUrl?: string | null;
+  strategicThesis?:
+    | (
+        | 'agentic-identity-governance'
+        | 'infinite-refinement-platform'
+        | 'sovereign-ai-enclaves'
+        | 'post-quantum-readiness'
+        | 'autonomous-cloud-economics'
+        | 'zero-lock-in-exit-vaults'
+      )
+    | null;
+  /**
+   * Optional R2 or HTTPS URL for an authentic author-voice audio briefing on this article.
+   */
+  audioBriefingUrl?: string | null;
+  audioDurationSeconds?: number | null;
+  /**
+   * Optional R2 or HTTPS URL for the companion 16:9 Executive Keynote Deck PDF.
+   */
+  keynoteDeckUrl?: string | null;
   seo?: {
     metaTitle?: string | null;
     metaDescription?: string | null;
@@ -453,6 +472,10 @@ export interface PostsSelect<T extends boolean = true> {
       };
   featuredImage?: T;
   githubRepoUrl?: T;
+  strategicThesis?: T;
+  audioBriefingUrl?: T;
+  audioDurationSeconds?: T;
+  keynoteDeckUrl?: T;
   seo?:
     | T
     | {

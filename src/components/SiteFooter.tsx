@@ -5,8 +5,12 @@ export function SiteFooter() {
   return (
     <footer className="sov-footer">
       <div className="sov-footer-inner">
-        <div>&copy; {new Date().getUTCFullYear()} Shahrad Alerasoul &mdash; Principal Azure Infrastructure Architect</div>
+        <div>
+          &copy; {new Date().getUTCFullYear()} Shahrad Alerasoul &mdash; Principal Cloud, Platform &amp; Enterprise AI
+          Architecture Leader
+        </div>
         <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+          <Link href="/colophon/">System Architecture &amp; Live Edge Telemetry</Link>
           <Link href="/privacy/">Privacy Policy</Link>
           <Link href="/contact/">Contact</Link>
           <Link href="/feed/" prefetch={false}>RSS Feed</Link>

@@ -1,9 +1,15 @@
 /**
- * Pure SEO builders for `/sitemap.xml` and `/robots.txt` so routes and unit tests share
- * deterministic canonical URL formatting without hard-coding DB runtime dependencies.
+ * Pure SEO builders for `/sitemap.xml`, `/robots.txt`, and Portfolio Knowledge Graph JSON-LD
+ * so routes and unit tests share deterministic canonical formatting without DB runtime coupling.
  */
 
 import type { MetadataRoute } from 'next'
+import {
+  ACADEMIC_FOUNDATION,
+  CUMULATIVE_KPIS,
+  EXECUTIVE_IDENTITY,
+} from '@/data/executive-dossier'
+import { getSeededBlueprints } from '@/lib/blueprints'
 import { slugifyTag } from './tags'
 
 export interface SitemapPostLike {
@@ -49,8 +55,38 @@ export function buildSitemapEntries({
       priority: 1.0,
     },
     {
+      url: `${cleanSiteUrl}/dossier`,
+      changeFrequency: 'monthly',
+      priority: 0.95,
+    },
+    {
+      url: `${cleanSiteUrl}/architecture`,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${cleanSiteUrl}/topologies`,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${cleanSiteUrl}/monographs`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${cleanSiteUrl}/colophon`,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
       url: `${cleanSiteUrl}/contact`,
       changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${cleanSiteUrl}/llms.txt`,
+      changeFrequency: 'weekly',
       priority: 0.6,
     },
   ]
@@ -123,5 +159,72 @@ export function buildRobotsMetadata(siteUrl = 'https://alerasoul.net'): Metadata
       },
     ],
     sitemap: `${cleanSiteUrl}/sitemap.xml`,
+  }
+}
+
+export function buildPortfolioKnowledgeGraphJsonLd(siteUrl = 'https://alerasoul.net') {
+  const cleanSiteUrl = siteUrl.replace(/\/$/, '')
+  const blueprints = getSeededBlueprints()
+  const personId = `${cleanSiteUrl}/#person`
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${cleanSiteUrl}/dossier/#profilepage`,
+        url: `${cleanSiteUrl}/dossier/`,
+        name: `${EXECUTIVE_IDENTITY.name} — 20-Year Executive Cloud & AI Architecture Dossier`,
+        description: EXECUTIVE_IDENTITY.executiveSummary,
+        mainEntity: { '@id': personId },
+      },
+      {
+        '@type': 'Person',
+        '@id': personId,
+        name: EXECUTIVE_IDENTITY.name,
+        jobTitle: EXECUTIVE_IDENTITY.headline,
+        description: `${EXECUTIVE_IDENTITY.subheadline}. Verified cumulative scale: ${CUMULATIVE_KPIS.slice(0, 6)
+          .map((k) => `${k.value} ${k.label}`)
+          .join('; ')}.`,
+        url: `${cleanSiteUrl}/dossier/`,
+        image: `${cleanSiteUrl}${EXECUTIVE_IDENTITY.avatarPath}`,
+        sameAs: [EXECUTIVE_IDENTITY.linkedinUrl, EXECUTIVE_IDENTITY.githubUrl],
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: ACADEMIC_FOUNDATION.institution,
+        },
+        knowsAbout: [
+          'Microsoft Azure Landing Zones (CAF & WAF)',
+          'Enterprise AI Foundry & Azure OpenAI Governance',
+          'Non-Human & Agentic AI Workload Identity (Microsoft Entra ID)',
+          'Zero Trust Security Architecture (SC-100)',
+          'Post-Quantum Cryptography Readiness (ML-KEM & ML-DSA)',
+          'Cloud FinOps, MACC Optimisation & Unit Economics',
+          'Mission-Critical SAP HANA on Azure & Multi-Region BCDR',
+          'Enterprise Azure Virtual Desktop (AVD)',
+          'Sovereign Cloud & Regulated Data Residency (UK, EU & GCC)',
+          'Serverless Cloudflare Workers, D1 & Multi-Cloud Exit Vaults',
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${cleanSiteUrl}/architecture/#blueprints`,
+        name: 'Verified 6-Pillar Clean-Room Reference Architecture Blueprints',
+        numberOfItems: blueprints.length,
+        itemListElement: blueprints.map((bp, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'SoftwareSourceCode',
+            name: bp.title,
+            description: bp.architecturalConviction,
+            codeRepository: bp.githubUrl,
+            programmingLanguage: bp.language,
+            license: 'https://opensource.org/licenses/MIT',
+            author: { '@id': personId },
+          },
+        })),
+      },
+    ],
   }
 }

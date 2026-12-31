@@ -87,6 +87,7 @@ export function isCacheableEdgeContentType(contentType: string): boolean {
   const ct = String(contentType || '').toLowerCase()
   return (
     ct.includes('text/html') ||
+    ct.includes('text/plain') ||
     ct.includes('application/rss+xml') ||
     ct.includes('application/xml') ||
     ct.includes('text/xml')
@@ -119,7 +120,22 @@ export function collectPostPurgePaths(
   extraCategorySlugs: string[] = [],
   extraTagSlugs: string[] = [],
 ): string[] {
-  const paths = new Set<string>(['/', '/feed', '/feed/', '/sitemap.xml'])
+  const paths = new Set<string>([
+    '/',
+    '/feed',
+    '/feed/',
+    '/sitemap.xml',
+    '/architecture',
+    '/architecture/',
+    '/topologies',
+    '/topologies/',
+    '/monographs',
+    '/monographs/',
+    '/decks',
+    '/decks/',
+    '/llms.txt',
+    '/llms-full.txt',
+  ])
 
   for (const catSlug of extraCategorySlugs) {
     if (catSlug) addSlashVariants(paths, `category/${catSlug}`)

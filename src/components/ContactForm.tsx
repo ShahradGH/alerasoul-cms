@@ -11,10 +11,25 @@ declare global {
   }
 }
 
-export function ContactForm({ siteKey }: { siteKey: string }) {
+export const INQUIRY_INTENT_OPTIONS = [
+  { id: 'executive-mandate', label: 'Executive Leadership Mandate (UK / UAE & GCC)' },
+  { id: 'architecture-advisory', label: 'Enterprise & AI Architecture Advisory' },
+  { id: 'speaking-keynote', label: 'Conference Keynote & Technical Speaking' },
+  { id: 'technical-open-source', label: 'Open-Source & Technical Inquiry' },
+] as const
+
+export function ContactForm({
+  siteKey,
+  initialIntent,
+}: {
+  siteKey: string
+  initialIntent?: string
+}) {
   const widgetRef = useRef<HTMLDivElement | null>(null)
   const widgetIdRef = useRef<string | null>(null)
+  const validInitial = INQUIRY_INTENT_OPTIONS.find((o) => o.id === initialIntent)?.id || 'executive-mandate'
   const [token, setToken] = useState('')
+  const [intent, setIntent] = useState<string>(validInitial)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [subject, setSubject] = useState('')
@@ -60,6 +75,11 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
     setStatus('submitting')
     setFeedback('')
 
+    const intentLabel = INQUIRY_INTENT_OPTIONS.find((o) => o.id === intent)?.label || 'General Inquiry'
+    const composedSubject = subject.trim()
+      ? `[${intentLabel}] ${subject.trim()}`
+      : `[${intentLabel}] Direct Executive Inquiry`
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -67,7 +87,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
         body: JSON.stringify({
           name,
           email,
-          subject,
+          subject: composedSubject,
           message,
           turnstileToken: token,
         }),
@@ -102,6 +122,20 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
   return (
     <form className="sov-contact-form" onSubmit={onSubmit}>
       <div className="sov-field">
+        <label htmlFor="contact-intent">Inquiry Category</label>
+        <select
+          id="contact-intent"
+          value={intent}
+          onChange={(e) => setIntent(e.target.value)}
+        >
+          {INQUIRY_INTENT_OPTIONS.map((opt) => (
+            <option key={opt.id} value={opt.id}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="sov-field">
         <label htmlFor="contact-name">Full Name</label>
         <input
           id="contact-name"
@@ -130,7 +164,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           type="text"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          placeholder="Enterprise architecture inquiry"
+          placeholder="Organisation, mandate scope, or request for tailored CV"
         />
       </div>
       <div className="sov-field">
@@ -141,7 +175,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Share context, timeline, or technical question..."
+          placeholder="Share mandate context, timeline, or architecture question..."
         />
       </div>
       <div>
