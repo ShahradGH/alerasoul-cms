@@ -63,7 +63,7 @@ export interface CredentialGroup {
 
 export interface CommunityImpactItem {
   id: string
-  type: 'Keynote' | 'Masterclass' | 'Open Source' | 'Practitioner Reach' | 'Mentorship'
+  type: 'Conference' | 'Masterclass' | 'Open Source' | 'Practitioner Reach' | 'Mentorship'
   title: string
   venueOrSurface: string
   period: string
@@ -90,7 +90,6 @@ export const EXECUTIVE_IDENTITY = {
   avatarPath: '/images/shahrad-executive-portrait-v3.jpg',
   portraitWebpPath: '/images/shahrad-executive-portrait-v3.webp',
   avatarThumbPath: '/images/shahrad-avatar-sm-v3.webp',
-  keynotePhotoPath: '/images/shahrad-keynote-stage-v3.webp',
 } as const
 
 export const DOSSIER_LENSES: DossierLens[] = [
@@ -136,11 +135,11 @@ export const DOSSIER_LENSES: DossierLens[] = [
   },
   {
     id: 'community',
-    label: 'Keynotes, Open-Source Fleet & Mentorship',
-    shortLabel: 'Keynotes & Open Source',
+    label: 'Conferences, Open-Source Fleet & Mentorship',
+    shortLabel: 'Conferences & Open Source',
     audience: 'Conference Organisers, Microsoft MVP & Technical Peers',
     summary:
-      'Microsoft Frontier Tour keynote (450+ leaders), technical masterclasses, verified 6-Pillar MIT reference repositories, quarterly monographs, and 100% engineer-to-architect progression.',
+      'Enterprise conference sessions (Microsoft Frontier Tour, ExCeL London), technical masterclasses, verified 6-Pillar MIT reference repositories, quarterly monographs, and 100% engineer-to-architect progression.',
   },
 ]
 
@@ -1001,14 +1000,14 @@ export const ACADEMIC_FOUNDATION = {
 
 export const SPEAKING_AND_COMMUNITY_LEDGER: CommunityImpactItem[] = [
   {
-    id: 'frontier-tour-keynote',
-    type: 'Keynote',
+    id: 'frontier-tour-conference',
+    type: 'Conference',
     title: 'Why 80% of Enterprise AI Pilots Stalled: The 4 Structural Shifts Required to Run Governed Frontier Agent Fleets',
     venueOrSurface: 'Microsoft Frontier Tour (ExCeL London)',
     period: '2026',
-    metric: '450+ Enterprise Leaders · 40-Min Keynote',
+    metric: '450+ Enterprise Leaders · Conference Session',
     summary:
-      'Executive keynote dissecting the transition from isolated enterprise chatbots to stateful, identity-governed multi-agent control planes across Microsoft Foundry and Graph.',
+      'Enterprise conference session dissecting the transition from isolated enterprise chatbots to stateful, identity-governed multi-agent control planes across Microsoft Foundry and Graph.',
     linkUrl: '/authority-before-capability-enterprise-agent-identity-graph/',
     linkLabel: 'Read Companion Advisory',
   },

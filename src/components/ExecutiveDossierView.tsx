@@ -287,28 +287,6 @@ export function ExecutiveDossierView({ initialLens = 'all' }: { initialLens?: st
           <div className="sov-section-eyebrow">Verified Community Authority</div>
           <h2 style={{ margin: '4px 0 18px 0' }}>Speaking, Open-Source &amp; Community Impact</h2>
 
-          <div className="sov-keynote-banner sov-keynote-banner-compact">
-            <div className="sov-keynote-media">
-              <img
-                src={EXECUTIVE_IDENTITY.keynotePhotoPath}
-                alt="Shahrad Alerasoul on stage at ExCeL London"
-                width={440}
-                height={275}
-                className="sov-keynote-img"
-              />
-            </div>
-            <div className="sov-keynote-copy">
-              <div className="sov-cat-badge" style={{ display: 'inline-block', marginBottom: '8px' }}>
-                Microsoft Frontier Tour (ExCeL London)
-              </div>
-              <h3>450+ Enterprise Leaders · 40-Minute Keynote</h3>
-              <p>
-                Dissecting the 4 structural shifts required to move enterprise AI from isolated pilots into
-                governed frontier agent fleets.
-              </p>
-            </div>
-          </div>
-
           <div className="sov-compact-ledger">
             {SPEAKING_AND_COMMUNITY_LEDGER.map((item) => {
               const isExternal = item.linkUrl.startsWith('http')

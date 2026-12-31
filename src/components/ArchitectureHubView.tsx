@@ -339,7 +339,7 @@ export function ArchitectureHubView({
       )}
 
       {activeTab === 'decks' && deckVaultEnabled && (
-        <section className="sov-visual-bp-grid" aria-label="16:9 Executive Keynote Decks Vault">
+        <section className="sov-visual-bp-grid" aria-label="16:9 Executive Briefing Decks Vault">
           {decks.length === 0 ? (
             <div className="sov-panel-card">
               No companion 16:9 briefing decks have been attached yet. Decks appear automatically whenever published

@@ -14,7 +14,7 @@ declare global {
 export const INQUIRY_INTENT_OPTIONS = [
   { id: 'executive-mandate', label: 'Executive Leadership Mandate (UK / UAE & GCC)' },
   { id: 'architecture-advisory', label: 'Enterprise & AI Architecture Advisory' },
-  { id: 'speaking-keynote', label: 'Conference Keynote & Technical Speaking' },
+  { id: 'speaking-conference', label: 'Conference & Technical Speaking' },
   { id: 'technical-open-source', label: 'Open-Source & Technical Inquiry' },
 ] as const
 

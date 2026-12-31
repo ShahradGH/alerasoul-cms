@@ -6,7 +6,7 @@ import { loadArchitectureHubData } from '@/lib/architecture-hub'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: '16:9 Executive Keynote Decks & Briefing Packs',
+  title: '16:9 Executive Briefing Decks & Packs',
   description:
     'Board-ready 16:9 dark-mode architectural briefing packs and companion advisories authored by Shahrad Alerasoul.',
   alternates: {

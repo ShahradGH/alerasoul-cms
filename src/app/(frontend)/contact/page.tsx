@@ -39,7 +39,7 @@ export default async function ContactPage({
         <p className="sov-contact-note">
           Messages route directly and confidentially to me behind Cloudflare Turnstile — zero third-party
           recruitment agencies or intermediaries. Ideal for executive leadership mandates (London, UK &amp;
-          UAE/GCC), enterprise AI/cloud advisory, keynote invitations, or requesting a role-tailored CV.
+          UAE/GCC), enterprise AI/cloud advisory, conference speaking invitations, or requesting a role-tailored CV.
         </p>
         <div className="sov-rail-remit" style={{ marginTop: '12px' }}>
           {EXECUTIVE_IDENTITY.locationRemit}

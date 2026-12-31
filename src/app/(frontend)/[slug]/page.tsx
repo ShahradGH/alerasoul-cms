@@ -259,7 +259,7 @@ export default async function SlugPage({
                   rel="noopener noreferrer"
                   className="sov-btn-secondary"
                 >
-                  16:9 Executive Keynote Deck (PDF) &darr;
+                  16:9 Executive Briefing Deck (PDF) &darr;
                 </a>
               )}
               <a

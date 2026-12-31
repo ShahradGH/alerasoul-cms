@@ -249,7 +249,7 @@ export const Posts: CollectionConfig = {
       name: 'keynoteDeckUrl',
       type: 'text',
       admin: {
-        description: 'Optional R2 or HTTPS URL for the companion 16:9 Executive Keynote Deck PDF.',
+        description: 'Optional R2 or HTTPS URL for the companion 16:9 Executive Briefing Deck PDF.',
       },
       validate: (value: string | null | undefined) => {
         if (!value) return true

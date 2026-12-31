@@ -235,7 +235,7 @@ export default async function HomePage({
             />
             <div className="sov-portrait-chip">
               <span className="sov-status-dot" aria-hidden="true" />
-              <span>Keynote Speaker, ExCeL London &middot; 20 Years Authority</span>
+              <span>Conference Speaker &middot; 20 Years Cloud &amp; AI Authority</span>
             </div>
           </div>
         </div>
@@ -276,37 +276,9 @@ export default async function HomePage({
         <StrategicThesesAccordion />
       </section>
 
-      {/* BEAT 4: Keynote Stage Spotlight + 3 Visual-First Flagship Blueprints */}
-      <section className="sov-beat-section" aria-label="Keynote Presence and Reference Blueprints">
-        <div className="sov-keynote-banner">
-          <div className="sov-keynote-media">
-            <img
-              src={EXECUTIVE_IDENTITY.keynotePhotoPath}
-              alt="Shahrad Alerasoul delivering an executive architecture keynote"
-              width={560}
-              height={350}
-              className="sov-keynote-img"
-            />
-          </div>
-          <div className="sov-keynote-copy">
-            <div className="sov-section-eyebrow">Microsoft Frontier Tour &middot; ExCeL London</div>
-            <h3>Why 80% of Enterprise AI Pilots Stalled</h3>
-            <p>
-              40-minute executive keynote to <strong>450+ enterprise leaders</strong> on moving from isolated chat
-              pilots to identity-governed, deterministic multi-agent control planes across Microsoft Foundry and Graph.
-            </p>
-            <div className="sov-keynote-links">
-              <Link href="/authority-before-capability-enterprise-agent-identity-graph/" className="sov-btn-secondary">
-                Read Companion Advisory &rarr;
-              </Link>
-              <Link href="/dossier/#speaking-community" className="sov-inline-link">
-                Full Speaking &amp; Impact Ledger &rarr;
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="sov-beat-header" style={{ marginTop: '56px' }}>
+      {/* BEAT 4: 3 Visual-First Flagship Blueprints */}
+      <section className="sov-beat-section" aria-label="Featured Reference Blueprints">
+        <div className="sov-beat-header">
           <div>
             <div className="sov-section-eyebrow">
               {verification.totalPublicRepos} Verified Public MIT Authorities &middot;{' '}
