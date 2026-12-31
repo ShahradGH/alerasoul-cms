@@ -75,6 +75,11 @@ export function buildSitemapEntries({
       priority: 0.8,
     },
     {
+      url: `${cleanSiteUrl}/journal`,
+      changeFrequency: 'daily',
+      priority: 0.85,
+    },
+    {
       url: `${cleanSiteUrl}/colophon`,
       changeFrequency: 'monthly',
       priority: 0.5,

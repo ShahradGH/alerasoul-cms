@@ -37,46 +37,48 @@ function formatIsoDate(raw: string | null | undefined): string {
 function FallbackDarkTopologySvg({ title, domainLabel }: { title: string; domainLabel: string }) {
   return (
     <svg
-      viewBox="0 0 640 320"
+      viewBox="0 0 640 280"
       role="img"
       aria-label={`Dark Azure architectural topology stencil for ${title}`}
       className="sov-topology-svg"
     >
-      <rect width="640" height="320" fill="#0a1128" rx="8" />
-      <rect x="20" y="20" width="600" height="280" fill="#0f172a" stroke="#1e293b" strokeWidth="1.5" rx="6" />
-      <text x="40" y="54" fill="#38bdf8" fontSize="12" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-        CLEAN-ROOM REFERENCE TOPOLOGY // {domainLabel.toUpperCase()}
+      <rect width="640" height="280" fill="#070e20" />
+      <circle cx="560" cy="40" r="110" fill="rgba(0,168,232,0.10)" />
+      <rect x="24" y="20" width="592" height="240" fill="#0c152b" stroke="#1e293b" strokeWidth="1.2" rx="8" />
+      <text x="44" y="50" fill="#38bdf8" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+        CLEAN-ROOM TOPOLOGY // {domainLabel.toUpperCase()}
       </text>
-      <rect x="44" y="88" width="160" height="92" fill="#0a1128" stroke="#00a8e8" strokeWidth="1.5" rx="6" />
-      <text x="60" y="122" fill="#f8fafc" fontSize="13" fontFamily="Inter, sans-serif" fontWeight="700">
+
+      <rect x="44" y="76" width="160" height="84" fill="#070e20" stroke="#00a8e8" strokeWidth="1.4" rx="6" />
+      <text x="60" y="108" fill="#f8fafc" fontSize="12.5" fontFamily="Inter, sans-serif" fontWeight="700">
         Control Plane
       </text>
-      <text x="60" y="144" fill="#94a3b8" fontSize="11" fontFamily="JetBrains Mono, monospace">
+      <text x="60" y="130" fill="#94a3b8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
         Entra ID · Policy Gate
       </text>
 
-      <line x1="204" y1="134" x2="240" y2="134" stroke="#38bdf8" strokeWidth="2" />
-      <rect x="240" y="88" width="160" height="92" fill="#0a1128" stroke="#38bdf8" strokeWidth="1.5" rx="6" />
-      <text x="256" y="122" fill="#f8fafc" fontSize="13" fontFamily="Inter, sans-serif" fontWeight="700">
+      <line x1="204" y1="118" x2="240" y2="118" stroke="#38bdf8" strokeWidth="1.8" />
+      <rect x="240" y="76" width="160" height="84" fill="#070e20" stroke="#38bdf8" strokeWidth="1.4" rx="6" />
+      <text x="256" y="108" fill="#f8fafc" fontSize="12.5" fontFamily="Inter, sans-serif" fontWeight="700">
         Deterministic Guard
       </text>
-      <text x="256" y="144" fill="#94a3b8" fontSize="11" fontFamily="JetBrains Mono, monospace">
+      <text x="256" y="130" fill="#94a3b8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
         Graph v2.x · Bicep IaC
       </text>
 
-      <line x1="400" y1="134" x2="436" y2="134" stroke="#38bdf8" strokeWidth="2" />
-      <rect x="436" y="88" width="160" height="92" fill="#0a1128" stroke="#10b981" strokeWidth="1.5" rx="6" />
-      <text x="452" y="122" fill="#f8fafc" fontSize="13" fontFamily="Inter, sans-serif" fontWeight="700">
+      <line x1="400" y1="118" x2="436" y2="118" stroke="#10b981" strokeWidth="1.8" />
+      <rect x="436" y="76" width="160" height="84" fill="#070e20" stroke="#10b981" strokeWidth="1.4" rx="6" />
+      <text x="452" y="108" fill="#f8fafc" fontSize="12.5" fontFamily="Inter, sans-serif" fontWeight="700">
         Verified Evidence
       </text>
-      <text x="452" y="144" fill="#94a3b8" fontSize="11" fontFamily="JetBrains Mono, monospace">
+      <text x="452" y="130" fill="#94a3b8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
         Pester 6.x · KQL Audit
       </text>
 
-      <text x="44" y="232" fill="#e2e8f0" fontSize="14" fontFamily="Inter, sans-serif" fontWeight="700">
-        {title.length > 62 ? `${title.slice(0, 59)}...` : title}
+      <text x="44" y="204" fill="#e2e8f0" fontSize="13.5" fontFamily="Inter, sans-serif" fontWeight="700">
+        {title.length > 64 ? `${title.slice(0, 61)}...` : title}
       </text>
-      <text x="44" y="256" fill="#64748b" fontSize="11" fontFamily="JetBrains Mono, monospace">
+      <text x="44" y="228" fill="#64748b" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
         MIT Clean-Room · Hybrid PQC Ready · Zero Static Secrets
       </text>
     </svg>
@@ -115,35 +117,34 @@ export function ArchitectureHubView({
 
   return (
     <div className="sov-arch-shell">
-      <section className="sov-hero">
-        <div className="sov-hero-eyebrow">Verified Technical Authority &amp; Clean-Room Engineering</div>
-        <h1>6-Pillar Blueprints, Topology Atlas &amp; Executive Monographs</h1>
+      <header className="sov-page-intro">
+        <div className="sov-section-eyebrow">Verified Technical Authority &amp; Clean-Room Engineering</div>
+        <h1>Blueprints, Topologies &amp; Monographs</h1>
         <p>
-          Every public repository follows a deterministic 6-Pillar standard: runnable production code, automated
-          verification suites, synthetic fixtures, KQL observability, dark Azure topologies, and operational runbooks.
+          Runnable 6-Pillar reference repositories pairing production automation, Bicep/Edge IaC, KQL telemetry, and
+          deterministic verification suites.
         </p>
-      </section>
+      </header>
 
-      <section className="sov-attestation-strip" aria-label="Continuous Verification and PQC Ledger">
-        <div className="sov-attest-item">
-          <div className="sov-attest-value">{verificationSummary.totalPublicRepos} Verified Repos</div>
-          <div className="sov-attest-label">Public MIT Reference Authorities (@ShahradGH)</div>
-        </div>
-        <div className="sov-attest-item">
-          <div className="sov-attest-value">{verificationSummary.passingTestSuitesPercent}% Green Suites</div>
-          <div className="sov-attest-label">Deterministic Pester 6.x &amp; Vitest CI Gates</div>
-        </div>
-        <div className="sov-attest-item">
-          <div className="sov-attest-value">{verificationSummary.kqlBackedCount} KQL Packs</div>
-          <div className="sov-attest-label">Azure Monitor &amp; Sentinel Detection Telemetry</div>
-        </div>
-        <div className="sov-attest-item">
-          <div className="sov-attest-value">Hybrid PQC &amp; SBOM</div>
-          <div className="sov-attest-label">
-            {verificationSummary.sbomStandard} · Synced {formatIsoDate(verificationSummary.lastSyncedUtc)}
-          </div>
-        </div>
-      </section>
+      {/* Single-line sleek status ticker replacing 4 heavy green boxes */}
+      <div className="sov-status-ticker" aria-label="Continuous Verification and PQC Ledger">
+        <span className="sov-status-dot" aria-hidden="true" />
+        <span>
+          <strong>{verificationSummary.totalPublicRepos}</strong> Verified Public MIT Repos
+        </span>
+        <span className="sov-ticker-sep">&middot;</span>
+        <span>
+          <strong>{verificationSummary.passingTestSuitesPercent}%</strong> Passing Pester 6.x &amp; Vitest Gates
+        </span>
+        <span className="sov-ticker-sep">&middot;</span>
+        <span>
+          <strong>{verificationSummary.kqlBackedCount}</strong> KQL Packs
+        </span>
+        <span className="sov-ticker-sep">&middot;</span>
+        <span>
+          Hybrid PQC &amp; SBOM ({formatIsoDate(verificationSummary.lastSyncedUtc)})
+        </span>
+      </div>
 
       <div className="sov-hub-tabs" role="tablist" aria-label="Technical Authority Views">
         <button
@@ -202,44 +203,48 @@ export function ArchitectureHubView({
       )}
 
       {activeTab === 'blueprints' && (
-        <section className="sov-blueprint-grid" aria-label="Verified Blueprint Catalogue">
+        <section className="sov-visual-bp-grid" aria-label="Verified Blueprint Catalogue">
           {filteredBlueprints.map((bp) => (
-            <article key={bp.repoName} className="sov-blueprint-card">
-              <div className="sov-card-meta">
-                <span className="sov-cat-badge">{domainLabelMap.get(bp.domain) || bp.domain}</span>
-                <span>{bp.language}</span>
-                <span>Verified {formatIsoDate(bp.lastVerifiedAt)}</span>
-              </div>
-              <h3>{bp.title}</h3>
-              <p className="sov-bp-problem">
-                <strong>Enterprise Problem:</strong> {bp.problemStatement}
-              </p>
-              <p className="sov-bp-conviction">
-                <strong>Architectural Conviction:</strong> {bp.architecturalConviction}
-              </p>
-
-              <div className="sov-attest-badges">
-                <span className="sov-badge-green">{bp.attestation.verificationSuite}</span>
-                {bp.attestation.kqlTelemetry && <span className="sov-metric-pill">KQL Telemetry</span>}
-                {bp.attestation.bicepOrEdgeIac && <span className="sov-metric-pill">Declarative IaC</span>}
-                <span className="sov-metric-pill">{bp.attestation.license} Clean-Room</span>
-                <span className="sov-metric-pill">{bp.attestation.pqcCleanRoomPosture}</span>
-              </div>
-
-              <div className="sov-card-actions">
-                {bp.articlePath && (
-                  <Link href={bp.articlePath} className="sov-btn-secondary">
-                    Read Deep-Dive Advisory &rarr;
-                  </Link>
+            <article key={bp.repoName} className="sov-visual-bp-card">
+              <div className="sov-visual-bp-media">
+                {bp.stencilImageUrl ? (
+                  <img src={bp.stencilImageUrl} alt={bp.title} className="sov-bp-visual-img" />
+                ) : (
+                  <FallbackDarkTopologySvg
+                    title={bp.title}
+                    domainLabel={domainLabelMap.get(bp.domain) || bp.domain}
+                  />
                 )}
-                <a
-                  href={bp.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sov-btn-primary"
-                >
-                  Inspect GitHub Repo &rarr;
-                </a>
+              </div>
+              <div className="sov-visual-bp-body">
+                <div className="sov-card-meta">
+                  <span className="sov-badge-green">{bp.attestation.verificationSuite}</span>
+                  <span className="sov-metric-pill">{bp.attestation.license} Clean-Room</span>
+                </div>
+                <h3>{bp.title}</h3>
+                <p>{bp.architecturalConviction}</p>
+                <details className="sov-bp-details">
+                  <summary>Problem context &amp; verification</summary>
+                  <p style={{ marginTop: '8px' }}>{bp.problemStatement}</p>
+                  <div className="sov-ledger-sub" style={{ marginTop: '6px' }}>
+                    {bp.attestation.pqcCleanRoomPosture} &middot; Verified {formatIsoDate(bp.lastVerifiedAt)}
+                  </div>
+                </details>
+                <div className="sov-visual-bp-links">
+                  {bp.articlePath && (
+                    <Link href={bp.articlePath} className="sov-inline-link">
+                      Read Advisory &rarr;
+                    </Link>
+                  )}
+                  <a
+                    href={bp.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sov-inline-link"
+                  >
+                    GitHub Code &rarr;
+                  </a>
+                </div>
               </div>
             </article>
           ))}
@@ -266,15 +271,12 @@ export function ArchitectureHubView({
                 )}
               </button>
               <div className="sov-topology-body">
-                <div className="sov-card-meta">
-                  <span className="sov-cat-badge">{domainLabelMap.get(item.domain) || item.domain}</span>
-                </div>
                 <h3>{item.title}</h3>
                 <p>{item.caption}</p>
-                <div className="sov-card-actions">
+                <div className="sov-visual-bp-links" style={{ marginTop: 'auto', paddingTop: '8px' }}>
                   {item.articlePath && (
-                    <Link href={item.articlePath} className="sov-btn-secondary">
-                      Open Advisory &rarr;
+                    <Link href={item.articlePath} className="sov-inline-link">
+                      Advisory &rarr;
                     </Link>
                   )}
                   {item.githubUrl && (
@@ -282,9 +284,9 @@ export function ArchitectureHubView({
                       href={item.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="sov-btn-ghost"
+                      className="sov-inline-link"
                     >
-                      GitHub Code &rarr;
+                      GitHub &rarr;
                     </a>
                   )}
                 </div>
@@ -300,15 +302,12 @@ export function ArchitectureHubView({
             <article key={mono.slug} className="sov-monograph-card">
               <div className="sov-engagement-top">
                 <div>
-                  <div className="sov-section-eyebrow">Quarterly Executive Compendium · {mono.periodRange}</div>
+                  <div className="sov-section-eyebrow">Quarterly Executive Compendium &middot; {mono.periodRange}</div>
                   <h3>{mono.title}</h3>
                   <p style={{ margin: '6px 0 0 0', color: 'var(--sov-text-muted)' }}>{mono.subtitle}</p>
                 </div>
-                <div className="sov-card-actions">
-                  <a
-                    href={`/monographs/${mono.slug}/pdf?download=1`}
-                    className="sov-btn-primary"
-                  >
+                <div className="sov-card-actions" style={{ borderTop: 'none', paddingTop: 0 }}>
+                  <a href={`/monographs/${mono.slug}/pdf?download=1`} className="sov-btn-primary">
                     Download Monograph PDF &darr;
                   </a>
                   <a
@@ -325,7 +324,6 @@ export function ArchitectureHubView({
               <div className="sov-tag-list" style={{ marginTop: '14px' }}>
                 <span className="sov-badge-green">{mono.articleCount} Published Advisories</span>
                 <span className="sov-metric-pill">{mono.repoCount} Linked GitHub Repositories</span>
-                <span className="sov-metric-pill">Auto-Compiled Vector PDF</span>
               </div>
 
               <ol className="sov-monograph-toc">
@@ -341,53 +339,42 @@ export function ArchitectureHubView({
       )}
 
       {activeTab === 'decks' && deckVaultEnabled && (
-        <section className="sov-blueprint-grid" aria-label="16:9 Executive Keynote Decks Vault">
+        <section className="sov-visual-bp-grid" aria-label="16:9 Executive Keynote Decks Vault">
           {decks.length === 0 ? (
             <div className="sov-panel-card">
-              No companion 16:9 briefing decks have been attached yet. Decks upload automatically whenever published
+              No companion 16:9 briefing decks have been attached yet. Decks appear automatically whenever published
               advisories include companion slides.
             </div>
           ) : (
             decks.map((deck) => (
-              <article key={deck.id} className="sov-blueprint-card">
+              <article key={deck.id} className="sov-visual-bp-card">
                 {deck.previewImageUrl && (
-                  <img
-                    src={deck.previewImageUrl}
-                    alt={deck.title}
-                    className="sov-topology-img"
-                    style={{ marginBottom: '12px', borderRadius: '8px' }}
-                  />
+                  <div className="sov-visual-bp-media">
+                    <img src={deck.previewImageUrl} alt={deck.title} className="sov-bp-visual-img" />
+                  </div>
                 )}
-                <div className="sov-card-meta">
-                  <span className="sov-cat-badge">16:9 Executive Pack</span>
-                  {deck.publishedAt && <span>{formatIsoDate(deck.publishedAt)}</span>}
-                </div>
-                <h3>{deck.title}</h3>
-                <p className="sov-bp-conviction">{deck.summary}</p>
-                <div className="sov-card-actions">
-                  {deck.deckPdfUrl && (
-                    <a
-                      href={deck.deckPdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sov-btn-primary"
-                    >
-                      Download 16:9 Deck PDF &darr;
-                    </a>
-                  )}
-                  <Link href={deck.articlePath} className="sov-btn-secondary">
-                    Read Full Advisory &rarr;
-                  </Link>
-                  {deck.githubUrl && (
-                    <a
-                      href={deck.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sov-btn-ghost"
-                    >
-                      GitHub &rarr;
-                    </a>
-                  )}
+                <div className="sov-visual-bp-body">
+                  <div className="sov-card-meta">
+                    <span className="sov-cat-badge">16:9 Executive Pack</span>
+                    {deck.publishedAt && <span>{formatIsoDate(deck.publishedAt)}</span>}
+                  </div>
+                  <h3>{deck.title}</h3>
+                  <p>{deck.summary}</p>
+                  <div className="sov-visual-bp-links">
+                    {deck.deckPdfUrl && (
+                      <a
+                        href={deck.deckPdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="sov-inline-link"
+                      >
+                        Deck PDF &darr;
+                      </a>
+                    )}
+                    <Link href={deck.articlePath} className="sov-inline-link">
+                      Advisory &rarr;
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))
@@ -406,11 +393,7 @@ export function ArchitectureHubView({
           <div className="sov-modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="sov-modal-header">
               <strong>{zoomedTopology.title}</strong>
-              <button
-                type="button"
-                className="sov-pill"
-                onClick={() => setZoomedTopology(null)}
-              >
+              <button type="button" className="sov-pill" onClick={() => setZoomedTopology(null)}>
                 Close
               </button>
             </div>

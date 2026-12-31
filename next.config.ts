@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       {
         pathname: '/wp-content/uploads/**',
       },
+      {
+        pathname: '/images/**',
+      },
     ],
   },
   serverExternalPackages: ['jose', 'pg-cloudflare'],

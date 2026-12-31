@@ -146,6 +146,7 @@ describe('SPA Enhancements, Dynamic Sitemap, SEO Metadata, Tag Archive & Search'
       'https://alerasoul.net/architecture',
       'https://alerasoul.net/topologies',
       'https://alerasoul.net/monographs',
+      'https://alerasoul.net/journal',
       'https://alerasoul.net/colophon',
       'https://alerasoul.net/contact',
       'https://alerasoul.net/llms.txt',

@@ -86,7 +86,11 @@ export const EXECUTIVE_IDENTITY = {
   contactPath: '/contact/',
   dossierPath: '/dossier/',
   architecturePath: '/architecture/',
-  avatarPath: '/wp-content/uploads/2023/08/cropped-IMG-20221202-WA0000-e1691959738559-270x270.jpg',
+  journalPath: '/journal/',
+  avatarPath: '/images/shahrad-executive-portrait.jpg',
+  portraitWebpPath: '/images/shahrad-executive-portrait.webp',
+  avatarThumbPath: '/images/shahrad-avatar-sm.webp',
+  keynotePhotoPath: '/images/shahrad-keynote-stage.webp',
 } as const
 
 export const DOSSIER_LENSES: DossierLens[] = [

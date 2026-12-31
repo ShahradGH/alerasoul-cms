@@ -3,8 +3,8 @@ import { getPayload, type Where } from 'payload'
 import Link from 'next/link'
 import React from 'react'
 import { PostCard, type PostCardDoc } from '@/components/PostCard'
+import { StrategicThesesAccordion } from '@/components/StrategicThesesAccordion'
 import { CUMULATIVE_KPIS, EXECUTIVE_IDENTITY } from '@/data/executive-dossier'
-import { STRATEGIC_THESES_2027 } from '@/data/strategic-theses'
 import {
   getVerificationLedgerSummary,
   mergeBlueprintsWithPublishedPosts,
@@ -13,6 +13,52 @@ import {
 import { buildPortfolioKnowledgeGraphJsonLd } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
+
+function CompactBlueprintVisual({ title, domain }: { title: string; domain: string }) {
+  return (
+    <svg
+      viewBox="0 0 480 200"
+      role="img"
+      aria-label={`Dark Azure architectural topology for ${title}`}
+      className="sov-bp-visual-svg"
+    >
+      <rect width="480" height="200" fill="#070e20" />
+      <circle cx="420" cy="36" r="90" fill="rgba(0,168,232,0.12)" />
+      <rect x="24" y="54" width="118" height="72" rx="8" fill="#0f172a" stroke="#00a8e8" strokeWidth="1.2" />
+      <text x="38" y="84" fill="#f8fafc" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="700">
+        Identity Gate
+      </text>
+      <text x="38" y="104" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+        Entra · Policy
+      </text>
+
+      <line x1="142" y1="90" x2="181" y2="90" stroke="#38bdf8" strokeWidth="1.6" />
+      <rect x="181" y="54" width="118" height="72" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
+      <text x="195" y="84" fill="#f8fafc" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="700">
+        Control Plane
+      </text>
+      <text x="195" y="104" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+        Graph · Bicep
+      </text>
+
+      <line x1="299" y1="90" x2="338" y2="90" stroke="#10b981" strokeWidth="1.6" />
+      <rect x="338" y="54" width="118" height="72" rx="8" fill="#0f172a" stroke="#10b981" strokeWidth="1.2" />
+      <text x="352" y="84" fill="#f8fafc" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="700">
+        Verified Proof
+      </text>
+      <text x="352" y="104" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+        Pester · KQL
+      </text>
+
+      <text x="24" y="34" fill="#38bdf8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+        6-PILLAR CLEAN-ROOM // {domain.toUpperCase()}
+      </text>
+      <text x="24" y="168" fill="#94a3b8" fontSize="10" fontFamily="JetBrains Mono, monospace">
+        MIT · Hybrid PQC Ready · Deterministic CI
+      </text>
+    </svg>
+  )
+}
 
 export default async function HomePage({
   searchParams,
@@ -57,162 +103,21 @@ export default async function HomePage({
   ])
 
   const posts = postsRes.docs as unknown as PostCardDoc[]
-  const showPortfolioOverview = !searchQuery && page === 1
-  const primaryKpis = CUMULATIVE_KPIS.filter((k) => k.isPrimaryStrip)
-  const blueprints = mergeBlueprintsWithPublishedPosts(postsRes.docs as unknown as PublishedPostLike[])
-  const featuredBlueprints = blueprints.slice(0, 4)
-  const verification = getVerificationLedgerSummary(blueprints)
   const knowledgeGraphJsonLd = buildPortfolioKnowledgeGraphJsonLd(siteUrl)
 
-  const pageHref = (targetPage: number) =>
-    searchQuery
-      ? `/?page=${targetPage}&s=${encodeURIComponent(searchQuery)}`
-      : `/?page=${targetPage}`
+  // Preserve direct ?s= search and ?page= pagination URLs seamlessly
+  if (searchQuery || page > 1) {
+    const pageHref = (targetPage: number) =>
+      searchQuery
+        ? `/?page=${targetPage}&s=${encodeURIComponent(searchQuery)}`
+        : `/?page=${targetPage}`
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(knowledgeGraphJsonLd) }}
-      />
-
-      <section className="sov-hero">
-        <div className="sov-hero-eyebrow">
-          Executive Architecture Portfolio &amp; Advisory Journal &middot; {EXECUTIVE_IDENTITY.locationRemit}
-        </div>
-        <h1>{EXECUTIVE_IDENTITY.headline}</h1>
-        <p>{EXECUTIVE_IDENTITY.executiveSummary}</p>
-        <div className="sov-cta-row">
-          <Link href="/dossier/" className="sov-btn-primary">
-            Explore 20-Year Executive Dossier &rarr;
-          </Link>
-          <Link href="/architecture/" className="sov-btn-secondary">
-            6-Pillar Blueprints &amp; Topologies &rarr;
-          </Link>
-          <Link href="/contact/?intent=executive-mandate" className="sov-btn-secondary">
-            Direct Executive Inquiry &rarr;
-          </Link>
-          <Link href="/monographs/" className="sov-btn-ghost">
-            Quarterly Monographs
-          </Link>
-        </div>
-      </section>
-
-      {showPortfolioOverview && (
-        <>
-          <section className="sov-section-block" aria-label="20-Year Cumulative Executive Impact">
-            <div className="sov-section-header">
-              <div>
-                <div className="sov-section-eyebrow">Verified 20-Year Career Scale (2006–2027)</div>
-                <h2>Executive Impact Snapshot</h2>
-              </div>
-              <Link href="/dossier/" className="sov-pill">
-                All 10 Metrics &amp; 26 Client Programmes &rarr;
-              </Link>
-            </div>
-            <div className="sov-kpi-grid">
-              {primaryKpis.map((kpi) => (
-                <div key={kpi.id} className="sov-kpi-card">
-                  <div className="sov-kpi-value">{kpi.value}</div>
-                  <div className="sov-kpi-label">{kpi.label}</div>
-                  <div className="sov-kpi-detail">{kpi.detail}</div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="sov-section-block" aria-label="2027 Flagship Strategic Theses">
-            <div className="sov-section-header">
-              <div>
-                <div className="sov-section-eyebrow">Living Campaigns &amp; Boardroom Convictions</div>
-                <h2>2027 Strategic Architecture Theses</h2>
-              </div>
-              <Link href="/architecture/" className="sov-pill">
-                Inspect Supporting Blueprints &rarr;
-              </Link>
-            </div>
-            <div className="sov-thesis-grid">
-              {STRATEGIC_THESES_2027.map((thesis) => {
-                const leadArticle = thesis.relatedArticleSlugs[0]
-                return (
-                  <article key={thesis.slug} className="sov-thesis-card">
-                    <div className="sov-card-meta">
-                      <span className="sov-cat-badge">{thesis.numeral}</span>
-                    </div>
-                    <h3>{thesis.title}</h3>
-                    <p className="sov-thesis-hook">&ldquo;{thesis.contrarianHook}&rdquo;</p>
-                    <p className="sov-thesis-summary">{thesis.executiveSummary}</p>
-                    <div className="sov-tag-list" style={{ marginBottom: 0 }}>
-                      {thesis.proofMetrics.map((m) => (
-                        <span key={m} className="sov-metric-pill">
-                          {m}
-                        </span>
-                      ))}
-                    </div>
-                    {leadArticle && (
-                      <div style={{ marginTop: 'auto', paddingTop: '6px' }}>
-                        <Link href={`/${leadArticle}/`} style={{ fontSize: '0.86rem', fontWeight: 600 }}>
-                          Read Flagship Advisory &rarr;
-                        </Link>
-                      </div>
-                    )}
-                  </article>
-                )
-              })}
-            </div>
-          </section>
-
-          <section className="sov-section-block" aria-label="Featured Verified Reference Blueprints">
-            <div className="sov-section-header">
-              <div>
-                <div className="sov-section-eyebrow">
-                  {verification.totalPublicRepos} Verified Public Authorities &middot;{' '}
-                  {verification.passingTestSuitesPercent}% Green CI Suites &middot; Hybrid PQC &amp; MIT Clean-Room
-                </div>
-                <h2>Featured 6-Pillar Reference Blueprints</h2>
-              </div>
-              <Link href="/architecture/" className="sov-pill">
-                Full Blueprint Catalogue &amp; Topology Atlas &rarr;
-              </Link>
-            </div>
-            <div className="sov-blueprint-grid">
-              {featuredBlueprints.map((bp) => (
-                <article key={bp.repoName} className="sov-blueprint-card">
-                  <div className="sov-card-meta">
-                    <span className="sov-badge-green">{bp.attestation.verificationSuite}</span>
-                    <span>{bp.language}</span>
-                  </div>
-                  <h3>{bp.title}</h3>
-                  <p className="sov-bp-conviction">{bp.architecturalConviction}</p>
-                  <div className="sov-card-actions">
-                    {bp.articlePath && (
-                      <Link href={bp.articlePath} className="sov-btn-secondary">
-                        Advisory &rarr;
-                      </Link>
-                    )}
-                    <a
-                      href={bp.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sov-btn-primary"
-                    >
-                      GitHub Repo &rarr;
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        </>
-      )}
-
-      <section id="journal" className="sov-section-block" aria-label="Architecture and Executive Advisory Journal">
-        <div className="sov-section-header">
-          <div>
-            <div className="sov-section-eyebrow">Falsifiable Engineering &amp; Field Advisories</div>
-            <h2>Architecture &amp; Executive Journal</h2>
-          </div>
-        </div>
+    return (
+      <>
+        <header className="sov-page-intro">
+          <div className="sov-section-eyebrow">Architecture &amp; Executive Advisory Journal</div>
+          <h1>Search &amp; Archive</h1>
+        </header>
 
         <form method="GET" action="/" className="sov-search-bar" role="search" aria-label="Search Advisories">
           <input
@@ -227,15 +132,15 @@ export default async function HomePage({
             Search
           </button>
           {searchQuery && (
-            <Link href="/" className="sov-pill">
+            <Link href="/journal/" className="sov-pill">
               Clear
             </Link>
           )}
         </form>
 
         <div className="sov-filter-bar" aria-label="Category Filters">
-          <Link href="/" className={`sov-pill${searchQuery ? '' : ' active'}`}>
-            All Advisories{searchQuery ? '' : ` (${postsRes.totalDocs})`}
+          <Link href="/journal/" className="sov-pill">
+            All Advisories
           </Link>
           {catsRes.docs.map((cat) => (
             <Link key={String(cat.id)} href={`/category/${cat.slug}/`} className="sov-pill">
@@ -247,16 +152,13 @@ export default async function HomePage({
         {searchQuery && (
           <p style={{ color: 'var(--sov-text-muted)', marginBottom: '20px' }}>
             Found <strong>{postsRes.totalDocs}</strong> matching{' '}
-            {postsRes.totalDocs === 1 ? 'advisory' : 'advisories'} for{' '}
-            <code>{searchQuery}</code>.
+            {postsRes.totalDocs === 1 ? 'advisory' : 'advisories'} for <code>{searchQuery}</code>.
           </p>
         )}
 
         {posts.length === 0 ? (
           <p style={{ color: 'var(--sov-text-muted)' }}>
-            {searchQuery
-              ? `No published advisories matched "${searchQuery}".`
-              : 'No published advisories available yet.'}
+            No published advisories matched &ldquo;{searchQuery}&rdquo;.
           </p>
         ) : (
           <section className="sov-post-grid">
@@ -283,7 +185,220 @@ export default async function HomePage({
             )}
           </div>
         )}
+      </>
+    )
+  }
+
+  const headlineKpis = CUMULATIVE_KPIS.slice(0, 4)
+  const blueprints = mergeBlueprintsWithPublishedPosts(postsRes.docs as unknown as PublishedPostLike[])
+  const featuredBlueprints = blueprints.slice(0, 3)
+  const latestPosts = posts.slice(0, 3)
+  const verification = getVerificationLedgerSummary(blueprints)
+
+  return (
+    <div className="sov-portfolio-canvas">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(knowledgeGraphJsonLd) }}
+      />
+
+      {/* BEAT 1: Asymmetric Split Portrait Hero */}
+      <section className="sov-split-hero" aria-label="Executive Introduction">
+        <div className="sov-split-hero-copy">
+          <div className="sov-hero-eyebrow">{EXECUTIVE_IDENTITY.locationRemit}</div>
+          <h1 className="sov-display-h1">
+            Architecting the cloud, AI &amp; security foundations behind <span>£300M+</span> enterprise estates.
+          </h1>
+          <p className="sov-hero-lead">
+            I&apos;m <strong>Shahrad Alerasoul</strong> — a Principal Cloud, Platform &amp; Enterprise AI
+            Architecture Leader with 20 years of hands-on design authority across 100+ organisations in the UK,
+            EMEA, and GCC.
+          </p>
+          <div className="sov-hero-actions">
+            <Link href="/dossier/" className="sov-btn-primary sov-btn-lg">
+              Explore 20-Year Executive Dossier &rarr;
+            </Link>
+            <Link href="/architecture/" className="sov-inline-link sov-inline-link-lg">
+              Inspect 6-Pillar Blueprints &rarr;
+            </Link>
+          </div>
+        </div>
+
+        <div className="sov-split-hero-portrait">
+          <div className="sov-portrait-frame">
+            <img
+              src={EXECUTIVE_IDENTITY.portraitWebpPath}
+              alt={`${EXECUTIVE_IDENTITY.name} — ${EXECUTIVE_IDENTITY.headline}`}
+              width={400}
+              height={500}
+              className="sov-hero-portrait-img"
+            />
+            <div className="sov-portrait-chip">
+              <span className="sov-status-dot" aria-hidden="true" />
+              <span>Keynote Speaker, ExCeL London &middot; 20 Years Authority</span>
+            </div>
+          </div>
+        </div>
       </section>
-    </>
+
+      {/* BEAT 2: Borderless Typographic Impact Ribbon */}
+      <section className="sov-impact-ribbon-wrap" aria-label="20-Year Cumulative Executive Impact">
+        <div className="sov-impact-ribbon">
+          {headlineKpis.map((kpi) => (
+            <div key={kpi.id} className="sov-ribbon-stat">
+              <div className="sov-ribbon-value">{kpi.value}</div>
+              <div className="sov-ribbon-label">{kpi.label}</div>
+            </div>
+          ))}
+        </div>
+        <div className="sov-ribbon-foot">
+          <span>
+            Including <strong>£10B+/yr</strong> protected enterprise operations and{' '}
+            <strong>$40M–$75M+</strong> governed AI &amp; data estates.
+          </span>
+          <Link href="/dossier/" className="sov-inline-link">
+            View all 10 metrics &amp; 26 client programmes &rarr;
+          </Link>
+        </div>
+      </section>
+
+      {/* BEAT 3: Interactive Editorial Thesis Accordion */}
+      <section className="sov-beat-section" aria-label="2027 Strategic Architecture Theses">
+        <div className="sov-beat-header">
+          <div>
+            <div className="sov-section-eyebrow">Living Campaigns &amp; Boardroom Convictions</div>
+            <h2>2027 Strategic Architecture Theses</h2>
+          </div>
+          <Link href="/monographs/" className="sov-inline-link">
+            Download Quarterly Monographs &rarr;
+          </Link>
+        </div>
+        <StrategicThesesAccordion />
+      </section>
+
+      {/* BEAT 4: Keynote Stage Spotlight + 3 Visual-First Flagship Blueprints */}
+      <section className="sov-beat-section" aria-label="Keynote Presence and Reference Blueprints">
+        <div className="sov-keynote-banner">
+          <div className="sov-keynote-media">
+            <img
+              src={EXECUTIVE_IDENTITY.keynotePhotoPath}
+              alt="Shahrad Alerasoul delivering an executive architecture keynote"
+              width={560}
+              height={350}
+              className="sov-keynote-img"
+            />
+          </div>
+          <div className="sov-keynote-copy">
+            <div className="sov-section-eyebrow">Microsoft Frontier Tour &middot; ExCeL London</div>
+            <h3>Why 80% of Enterprise AI Pilots Stalled</h3>
+            <p>
+              40-minute executive keynote to <strong>450+ enterprise leaders</strong> on moving from isolated chat
+              pilots to identity-governed, deterministic multi-agent control planes across Microsoft Foundry and Graph.
+            </p>
+            <div className="sov-keynote-links">
+              <Link href="/authority-before-capability-enterprise-agent-identity-graph/" className="sov-btn-secondary">
+                Read Companion Advisory &rarr;
+              </Link>
+              <Link href="/dossier/#speaking-community" className="sov-inline-link">
+                Full Speaking &amp; Impact Ledger &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="sov-beat-header" style={{ marginTop: '56px' }}>
+          <div>
+            <div className="sov-section-eyebrow">
+              {verification.totalPublicRepos} Verified Public MIT Authorities &middot;{' '}
+              {verification.passingTestSuitesPercent}% Green CI Suites
+            </div>
+            <h2>Featured 6-Pillar Reference Blueprints</h2>
+          </div>
+          <Link href="/architecture/" className="sov-inline-link">
+            Explore full catalogue &amp; topology atlas &rarr;
+          </Link>
+        </div>
+
+        <div className="sov-visual-bp-grid">
+          {featuredBlueprints.map((bp) => (
+            <article key={bp.repoName} className="sov-visual-bp-card">
+              <div className="sov-visual-bp-media">
+                {bp.stencilImageUrl ? (
+                  <img src={bp.stencilImageUrl} alt={bp.title} className="sov-bp-visual-img" />
+                ) : (
+                  <CompactBlueprintVisual title={bp.title} domain={bp.domain} />
+                )}
+              </div>
+              <div className="sov-visual-bp-body">
+                <div className="sov-card-meta">
+                  <span className="sov-badge-green">{bp.attestation.verificationSuite}</span>
+                  <span>{bp.language}</span>
+                </div>
+                <h3>{bp.title}</h3>
+                <p>{bp.architecturalConviction}</p>
+                <div className="sov-visual-bp-links">
+                  {bp.articlePath && (
+                    <Link href={bp.articlePath} className="sov-inline-link">
+                      Advisory &rarr;
+                    </Link>
+                  )}
+                  <a
+                    href={bp.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sov-inline-link"
+                  >
+                    GitHub &rarr;
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* BEAT 5: Latest 3 Journal Essays + Personal Closing Handshake */}
+      <section id="journal" className="sov-beat-section" aria-label="Latest Architecture Journal Essays">
+        <div className="sov-beat-header">
+          <div>
+            <div className="sov-section-eyebrow">Selected Recent Writing</div>
+            <h2>From the Architecture Journal</h2>
+          </div>
+          <Link href="/journal/" className="sov-inline-link">
+            Browse &amp; search all {postsRes.totalDocs} advisories &rarr;
+          </Link>
+        </div>
+
+        {latestPosts.length === 0 ? (
+          <p style={{ color: 'var(--sov-text-muted)' }}>No published advisories available yet.</p>
+        ) : (
+          <div className="sov-post-grid">
+            {latestPosts.map((post) => (
+              <PostCard key={String(post.id)} post={post} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="sov-handshake-strip" aria-label="Direct Executive Contact">
+        <img
+          src={EXECUTIVE_IDENTITY.avatarThumbPath}
+          alt={EXECUTIVE_IDENTITY.name}
+          width={64}
+          height={64}
+          className="sov-handshake-avatar"
+        />
+        <div className="sov-handshake-copy">
+          <h3>Evaluating a senior Cloud, Platform, or Enterprise AI mandate?</h3>
+          <p>
+            Direct, confidential executive channel covering London, the UK, and UAE/GCC — zero recruitment agencies
+            or intermediaries.
+          </p>
+        </div>
+        <Link href="/contact/?intent=executive-mandate" className="sov-btn-primary sov-btn-lg">
+          Start a Conversation &rarr;
+        </Link>
+      </section>
+    </div>
   )
 }

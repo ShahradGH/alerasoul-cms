@@ -1,20 +1,12 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 
 export function ThemeAndEnhancements() {
   const pathname = usePathname()
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    if (typeof document !== 'undefined') {
-      return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
-    }
-    return 'dark'
-  })
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-
     const controller = new AbortController()
     const { signal } = controller
     const injectedNodes: Element[] = []
@@ -157,14 +149,7 @@ export function ThemeAndEnhancements() {
         }
       })
     }
-  }, [theme, pathname])
-
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-    localStorage.setItem('sov_theme', next)
-    document.documentElement.setAttribute('data-theme', next)
-  }
+  }, [pathname])
 
   return (
     <>
@@ -177,15 +162,6 @@ export function ThemeAndEnhancements() {
       >
         <img id="sov-lightbox-img" alt="Expanded diagram" />
       </div>
-      <button
-        type="button"
-        className="sov-theme-toggle"
-        id="sovThemeToggle"
-        onClick={toggleTheme}
-        title="Toggle Dark/Light Mode"
-      >
-        {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
-      </button>
     </>
   )
 }

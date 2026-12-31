@@ -77,7 +77,13 @@ export function isPublicEdgeCacheCandidate(request: Request): boolean {
   const url = new URL(request.url)
   if (url.searchParams.has('preview') || url.searchParams.has('s')) return false
   const p = url.pathname.toLowerCase()
-  if (p.startsWith('/admin') || p.startsWith('/api') || p.startsWith('/_next') || p.startsWith('/wp-content')) {
+  if (
+    p.startsWith('/admin') ||
+    p.startsWith('/api') ||
+    p.startsWith('/_next') ||
+    p.startsWith('/wp-content') ||
+    p.startsWith('/images/')
+  ) {
     return false
   }
   return true
@@ -125,6 +131,8 @@ export function collectPostPurgePaths(
     '/feed',
     '/feed/',
     '/sitemap.xml',
+    '/journal',
+    '/journal/',
     '/architecture',
     '/architecture/',
     '/topologies',
