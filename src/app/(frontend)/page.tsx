@@ -227,7 +227,7 @@ export default async function HomePage({
         <div className="sov-split-hero-portrait">
           <div className="sov-portrait-frame">
             <img
-              src={EXECUTIVE_IDENTITY.portraitWebpPath}
+              src={EXECUTIVE_IDENTITY.portraitPath}
               alt={`${EXECUTIVE_IDENTITY.name} — ${EXECUTIVE_IDENTITY.headline}`}
               width={400}
               height={500}
@@ -276,9 +276,37 @@ export default async function HomePage({
         <StrategicThesesAccordion />
       </section>
 
-      {/* BEAT 4: 3 Visual-First Flagship Blueprints */}
-      <section className="sov-beat-section" aria-label="Featured Reference Blueprints">
-        <div className="sov-beat-header">
+      {/* BEAT 4: Conference Stage Spotlight + 3 Visual-First Flagship Blueprints */}
+      <section className="sov-beat-section" aria-label="Conference Presence and Reference Blueprints">
+        <div className="sov-conference-banner">
+          <div className="sov-conference-media">
+            <img
+              src={EXECUTIVE_IDENTITY.conferencePhotoPath}
+              alt="Shahrad Alerasoul speaking at an enterprise architecture conference in London"
+              width={560}
+              height={350}
+              className="sov-conference-img"
+            />
+          </div>
+          <div className="sov-conference-copy">
+            <div className="sov-section-eyebrow">Microsoft Frontier Tour &middot; ExCeL London</div>
+            <h3>Why 80% of Enterprise AI Pilots Stalled</h3>
+            <p>
+              Enterprise conference session to <strong>450+ enterprise leaders</strong> on moving from isolated chat
+              pilots to identity-governed, deterministic multi-agent control planes across Microsoft Foundry and Graph.
+            </p>
+            <div className="sov-conference-links">
+              <Link href="/authority-before-capability-enterprise-agent-identity-graph/" className="sov-btn-secondary">
+                Read Companion Advisory &rarr;
+              </Link>
+              <Link href="/dossier/#speaking-community" className="sov-inline-link">
+                Full Speaking &amp; Impact Ledger &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="sov-beat-header" style={{ marginTop: '56px' }}>
           <div>
             <div className="sov-section-eyebrow">
               {verification.totalPublicRepos} Verified Public MIT Authorities &middot;{' '}

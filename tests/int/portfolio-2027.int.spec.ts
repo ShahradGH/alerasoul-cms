@@ -154,6 +154,10 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     expect(combinedText).not.toMatch(/keynote/i)
     expect(combinedText).toContain('Conference')
     expect(combinedText).toContain('Microsoft Frontier Tour (ExCeL London)')
+    expect(EXECUTIVE_IDENTITY.avatarPath.endsWith('.png')).toBe(true)
+    expect(EXECUTIVE_IDENTITY.portraitPath.endsWith('.png')).toBe(true)
+    expect(EXECUTIVE_IDENTITY.avatarThumbPath.endsWith('.png')).toBe(true)
+    expect(EXECUTIVE_IDENTITY.conferencePhotoPath.endsWith('.png')).toBe(true)
   })
 
   it('generates valid, Zero-Leak PDF 1.4 binaries for every Dossier Lens and Quarterly Monograph', () => {
@@ -236,6 +240,8 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     expect(container.textContent).toContain('Microsoft Frontier Tour (ExCeL London)')
     expect(container.textContent).toContain('£300M+')
     expect(container.textContent).not.toMatch(/keynote/i)
+    expect(container.innerHTML).toContain(EXECUTIVE_IDENTITY.conferencePhotoPath)
+    expect(container.innerHTML).not.toMatch(/keynote/i)
 
     const aiTab = Array.from(container.querySelectorAll('button[role="tab"]')).find((btn) =>
       btn.textContent?.includes('Enterprise AI & Data'),
@@ -361,6 +367,8 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     expect(container.textContent).toContain('2027 Strategic Architecture Theses')
     expect(container.textContent).toContain('Featured 6-Pillar Reference Blueprints')
     expect(container.textContent).not.toMatch(/keynote/i)
+    expect(container.innerHTML).toContain(EXECUTIVE_IDENTITY.conferencePhotoPath)
+    expect(container.innerHTML).not.toMatch(/keynote/i)
 
     mocks.headersMock.mockResolvedValue(
       new Headers({ 'cf-ray': '8f123abc-LHR', 'cf-ipcountry': 'GB', 'x-forwarded-proto': 'https' }),

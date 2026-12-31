@@ -23,7 +23,7 @@ export default async function ContactPage({
     <div className="sov-contact-split">
       <aside className="sov-contact-rail">
         <img
-          src={EXECUTIVE_IDENTITY.portraitWebpPath}
+          src={EXECUTIVE_IDENTITY.portraitPath}
           alt={EXECUTIVE_IDENTITY.name}
           width={240}
           height={300}

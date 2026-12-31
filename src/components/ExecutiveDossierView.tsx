@@ -67,7 +67,7 @@ export function ExecutiveDossierView({ initialLens = 'all' }: { initialLens?: st
       <aside className="sov-dossier-rail" aria-label="Executive Profile Summary">
         <div className="sov-rail-card">
           <img
-            src={EXECUTIVE_IDENTITY.portraitWebpPath}
+            src={EXECUTIVE_IDENTITY.portraitPath}
             alt={EXECUTIVE_IDENTITY.name}
             width={240}
             height={300}
@@ -286,6 +286,28 @@ export function ExecutiveDossierView({ initialLens = 'all' }: { initialLens?: st
         >
           <div className="sov-section-eyebrow">Verified Community Authority</div>
           <h2 style={{ margin: '4px 0 18px 0' }}>Speaking, Open-Source &amp; Community Impact</h2>
+
+          <div className="sov-conference-banner sov-conference-banner-compact">
+            <div className="sov-conference-media">
+              <img
+                src={EXECUTIVE_IDENTITY.conferencePhotoPath}
+                alt="Shahrad Alerasoul speaking at an enterprise architecture conference in London"
+                width={440}
+                height={275}
+                className="sov-conference-img"
+              />
+            </div>
+            <div className="sov-conference-copy">
+              <div className="sov-cat-badge" style={{ display: 'inline-block', marginBottom: '8px' }}>
+                Microsoft Frontier Tour (ExCeL London)
+              </div>
+              <h3>450+ Enterprise Leaders · Enterprise Conference Session</h3>
+              <p>
+                Dissecting the 4 structural shifts required to move enterprise AI from isolated pilots into
+                governed frontier agent fleets.
+              </p>
+            </div>
+          </div>
 
           <div className="sov-compact-ledger">
             {SPEAKING_AND_COMMUNITY_LEDGER.map((item) => {
