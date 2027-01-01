@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import React from 'react'
 import {
   formatUtcEditorialDate,
-  maskSiloMediaUrlsInHtml,
+  normaliseArticleBodyHtml,
   resolveMediaPublicUrl,
   type MediaLike,
 } from '@/lib/media-url'
@@ -14,8 +14,10 @@ import { renderLexicalToHtml } from '@/lib/lexical-render'
 import { slugifyTag } from '@/lib/tags'
 import { computeReadingMetrics } from '@/lib/zero-leak'
 import { ShareAndAuthor } from '@/components/ShareAndAuthor'
+import { ArticleStickyBar } from '@/components/ArticleStickyBar'
 import { PostCard, type PostCardDoc } from '@/components/PostCard'
 import { EXECUTIVE_IDENTITY } from '@/data/executive-dossier'
+import { STRATEGIC_THESES_2027 } from '@/data/strategic-theses'
 import { isDeckVaultEnabled } from '@/lib/blueprints'
 import { DEFAULT_OG_IMAGE_ALT, DEFAULT_OG_IMAGE_URL } from '@/lib/seo'
 import type { Category } from '@/payload-types'
@@ -142,7 +144,7 @@ export default async function SlugPage({
 
   if (post) {
     const rawHtmlBody = post.legacyHtml || renderLexicalToHtml(post.content)
-    const htmlBody = maskSiloMediaUrlsInHtml(rawHtmlBody)
+    const htmlBody = normaliseArticleBodyHtml(rawHtmlBody, post.title)
     const { wordCount, readingTimeMinutes } = computeReadingMetrics(htmlBody)
     const finalReadingMins = post.readingTimeMinutes || readingTimeMinutes
     const formattedDate = formatUtcEditorialDate(post.publishedAt || post.createdAt)
@@ -153,6 +155,9 @@ export default async function SlugPage({
     const tags = Array.isArray(post.tags)
       ? post.tags.filter((t): t is { tag: string; id?: string | null } => Boolean(t?.tag && slugifyTag(t.tag)))
       : []
+    const matchedThesis = post.strategicThesis
+      ? STRATEGIC_THESES_2027.find((t) => t.slug === post.strategicThesis)
+      : undefined
 
     let relatedPosts: PostCardDoc[] = []
     try {
@@ -165,12 +170,49 @@ export default async function SlugPage({
           ],
         },
         sort: '-publishedAt',
-        limit: 3,
+        limit: 16,
         depth: 1,
       })
-      relatedPosts = (relatedRes.docs as unknown as PostCardDoc[])
-        .filter((doc) => doc && doc.slug && doc.slug !== post.slug)
-        .slice(0, 3)
+      const primaryCatSlugs = new Set(categories.map((c) => String(c.slug || '').toLowerCase()).filter(Boolean))
+      const postTagSlugs = new Set(tags.map((t) => slugifyTag(t.tag)).filter(Boolean))
+
+      const candidates = (relatedRes.docs as unknown as PostCardDoc[]).filter(
+        (doc) => doc && doc.slug && doc.slug !== post.slug,
+      )
+
+      const scored = candidates.map((doc) => {
+        const docCatSlugs = Array.isArray(doc.categories)
+          ? doc.categories
+              .filter((c): c is { id: number | string; slug?: string | null } => typeof c === 'object' && c !== null)
+              .map((c) => String(c.slug || '').toLowerCase())
+          : []
+        const docTagSlugs = Array.isArray(doc.tags)
+          ? doc.tags.map((t) => slugifyTag(t.tag)).filter(Boolean)
+          : []
+        const sameCategory = docCatSlugs.some((s) => primaryCatSlugs.has(s))
+        let score = sameCategory ? 4 : 0
+        for (const t of docTagSlugs) {
+          if (postTagSlugs.has(t)) score += 1
+        }
+        return { doc, sameCategory, score }
+      })
+
+      const sameDomain = scored
+        .filter((s) => s.sameCategory)
+        .sort((a, b) => b.score - a.score)
+        .map((s) => s.doc)
+      const crossDomain = scored
+        .filter((s) => !s.sameCategory)
+        .map((s) => s.doc)
+
+      if (sameDomain.length >= 2 && crossDomain.length >= 1) {
+        relatedPosts = [sameDomain[0], sameDomain[1], crossDomain[0]]
+      } else {
+        relatedPosts = scored
+          .sort((a, b) => b.score - a.score)
+          .map((s) => s.doc)
+          .slice(0, 3)
+      }
     } catch {
       relatedPosts = []
     }
@@ -264,6 +306,13 @@ export default async function SlugPage({
                 {finalReadingMins} min read ({wordCount.toLocaleString('en-GB')} words)
               </span>
             </div>
+            {matchedThesis && (
+              <div className="sov-thesis-badge-wrap">
+                <Link href="/#theses" className="sov-thesis-badge">
+                  2027 {matchedThesis.numeral}: {matchedThesis.title} &rarr;
+                </Link>
+              </div>
+            )}
             {tags.length > 0 && (
               <div className="sov-tag-list" aria-label="Article Tags">
                 {tags.map((item, idx) => (
@@ -354,6 +403,8 @@ export default async function SlugPage({
           <ShareAndAuthor canonicalUrl={canonicalUrl} />
         </article>
 
+        <ArticleStickyBar title={post.title} />
+
         {relatedPosts.length > 0 && (
           <section className="sov-related-shelf" aria-label="Continue Exploring Related Advisories">
             <div className="sov-beat-header">
@@ -391,7 +442,7 @@ export default async function SlugPage({
   })
   const pg = pageRes.docs[0]
   if (pg) {
-    const htmlBody = maskSiloMediaUrlsInHtml(pg.legacyHtml || renderLexicalToHtml(pg.content))
+    const htmlBody = normaliseArticleBodyHtml(pg.legacyHtml || renderLexicalToHtml(pg.content), pg.title)
     return (
       <article className="sov-article-shell">
         <header className="sov-article-header">

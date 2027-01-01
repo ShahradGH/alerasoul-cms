@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import React from 'react'
-import { formatUtcEditorialDate, resolveMediaPublicUrl, type MediaLike } from '@/lib/media-url'
+import { formatUtcShortDate, resolveMediaPublicUrl, type MediaLike } from '@/lib/media-url'
 import { slugifyTag } from '@/lib/tags'
 
 export interface PostCardDoc {
@@ -17,6 +17,104 @@ export interface PostCardDoc {
   tags?: Array<{ id?: string | null; tag: string }> | null
 }
 
+function CategoryEditorialSvg({ categorySlug, title }: { categorySlug: string; title: string }) {
+  if (categorySlug === 'psychology') {
+    return (
+      <svg
+        viewBox="0 0 480 210"
+        role="img"
+        aria-label={`Executive decision visual for ${title}`}
+        className="sov-card-thumb sov-card-svg-thumb"
+      >
+        <rect width="480" height="210" fill="#070e20" />
+        <circle cx="388" cy="40" r="95" fill="rgba(245,158,11,0.10)" />
+        <circle cx="195" cy="112" r="56" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.4" />
+        <circle cx="285" cy="112" r="56" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" strokeWidth="1.4" />
+        <text x="155" y="116" fill="#e2e8f0" fontSize="10" fontFamily="Inter, sans-serif" fontWeight="700">
+          Judgement
+        </text>
+        <text x="272" y="116" fill="#fde68a" fontSize="10" fontFamily="Inter, sans-serif" fontWeight="700">
+          Incentives
+        </text>
+        <text x="24" y="34" fill="#f59e0b" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+          EXECUTIVE &amp; BUSINESS DECISION LENS
+        </text>
+        <text x="24" y="190" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+          Boardroom Trade-Offs · Organisational Behaviour · Leadership
+        </text>
+      </svg>
+    )
+  }
+
+  if (categorySlug === 'personal') {
+    return (
+      <svg
+        viewBox="0 0 480 210"
+        role="img"
+        aria-label={`Practitioner reflection visual for ${title}`}
+        className="sov-card-thumb sov-card-svg-thumb"
+      >
+        <rect width="480" height="210" fill="#070e20" />
+        <circle cx="240" cy="108" r="64" fill="none" stroke="rgba(56,189,248,0.22)" strokeWidth="1.2" />
+        <circle cx="240" cy="108" r="42" fill="rgba(15,23,42,0.85)" stroke="#38bdf8" strokeWidth="1.4" />
+        <text x="240" y="114" textAnchor="middle" fill="#f8fafc" fontSize="18" fontFamily="Inter, sans-serif" fontWeight="800">
+          SA
+        </text>
+        <text x="24" y="34" fill="#38bdf8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+          PRACTITIONER REFLECTION
+        </text>
+        <text x="24" y="190" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+          20-Year Cloud &amp; Architecture Field Perspective
+        </text>
+      </svg>
+    )
+  }
+
+  return (
+    <svg
+      viewBox="0 0 480 210"
+      role="img"
+      aria-label={`Enterprise architecture advisory visual for ${title}`}
+      className="sov-card-thumb sov-card-svg-thumb"
+    >
+      <rect width="480" height="210" fill="#070e20" />
+      <circle cx="420" cy="36" r="88" fill="rgba(0,168,232,0.12)" />
+      <rect x="28" y="64" width="114" height="68" rx="8" fill="#0f172a" stroke="#00a8e8" strokeWidth="1.2" />
+      <text x="42" y="94" fill="#f8fafc" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="700">
+        Identity
+      </text>
+      <text x="42" y="114" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+        Zero Trust
+      </text>
+
+      <line x1="142" y1="98" x2="182" y2="98" stroke="#38bdf8" strokeWidth="1.5" />
+      <rect x="182" y="64" width="116" height="68" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
+      <text x="196" y="94" fill="#f8fafc" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="700">
+        Control Plane
+      </text>
+      <text x="196" y="114" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+        Policy · AI
+      </text>
+
+      <line x1="298" y1="98" x2="338" y2="98" stroke="#10b981" strokeWidth="1.5" />
+      <rect x="338" y="64" width="114" height="68" rx="8" fill="#0f172a" stroke="#10b981" strokeWidth="1.2" />
+      <text x="352" y="94" fill="#f8fafc" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="700">
+        Telemetry
+      </text>
+      <text x="352" y="114" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+        KQL · Proof
+      </text>
+
+      <text x="28" y="34" fill="#38bdf8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+        ENTERPRISE ARCHITECTURE ADVISORY
+      </text>
+      <text x="28" y="190" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+        Cloud Foundations · Agentic Governance · FinOps
+      </text>
+    </svg>
+  )
+}
+
 export function PostCard({ post }: { post: PostCardDoc }) {
   const thumbUrl = resolveMediaPublicUrl(post.featuredImage)
   const cats = Array.isArray(post.categories)
@@ -25,23 +123,26 @@ export function PostCard({ post }: { post: PostCardDoc }) {
           typeof c === 'object' && c !== null,
       )
     : []
+  const primaryCategorySlug = String(cats[0]?.slug || 'enterprise-architecture').toLowerCase()
   const tags = Array.isArray(post.tags)
     ? post.tags.filter((t): t is { id?: string | null; tag: string } => Boolean(t?.tag && slugifyTag(t.tag)))
     : []
-  const formattedDate = formatUtcEditorialDate(post.publishedAt || post.createdAt)
+  const formattedDate = formatUtcShortDate(post.publishedAt || post.createdAt)
 
   return (
     <article className="sov-card">
-      {thumbUrl && (
-        <Link href={`/${post.slug}/`}>
+      <Link href={`/${post.slug}/`} aria-label={post.title}>
+        {thumbUrl ? (
           <img
             src={thumbUrl}
             alt={typeof post.featuredImage === 'object' && post.featuredImage?.alt ? post.featuredImage.alt : post.title}
             className="sov-card-thumb"
             loading="lazy"
           />
-        </Link>
-      )}
+        ) : (
+          <CategoryEditorialSvg categorySlug={primaryCategorySlug} title={post.title} />
+        )}
+      </Link>
       <div className="sov-card-body">
         <div className="sov-card-meta">
           {cats.map((cat) => (

@@ -5,7 +5,7 @@ import { EXECUTIVE_IDENTITY } from '@/data/executive-dossier'
 import { buildSocialCardMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Contact & Book a Calendar Slot — Shahrad Alerasoul',
+  title: 'Contact & Book a Calendar Slot',
   description:
     'Book a live Microsoft 365 calendar slot or send a direct Cloudflare Turnstile-verified executive inquiry to Shahrad Alerasoul (London, UK & UAE/GCC).',
   alternates: {

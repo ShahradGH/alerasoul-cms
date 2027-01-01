@@ -58,6 +58,8 @@ import { buildPortfolioKnowledgeGraphJsonLd } from '@/lib/seo'
 import { ExecutiveDossierView } from '@/components/ExecutiveDossierView'
 import { ArchitectureHubView } from '@/components/ArchitectureHubView'
 import { SiteHeader } from '@/components/SiteHeader'
+import { PostCard } from '@/components/PostCard'
+import { formatUtcShortDate, normaliseArticleBodyHtml } from '@/lib/media-url'
 import ColophonPage from '@/app/(frontend)/colophon/page'
 import { extractEdgeProofTelemetry } from '@/lib/colophon'
 import HomePage from '@/app/(frontend)/page'
@@ -384,7 +386,8 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
                 slug: 'voice-briefed-advisory',
                 status: 'published',
                 publishedAt: '2026-12-31T08:00:00Z',
-                legacyHtml: '<p>Deterministic control plane prose.</p>',
+                legacyHtml: '<h1>Voice Briefed Advisory</h1><h1>Subheading</h1><p>Deterministic control plane prose.</p>',
+                strategicThesis: 'agentic-identity-governance',
                 audioBriefingUrl: '/api/media/file/shahrad-voice-briefing.mp3',
                 audioDurationSeconds: 185,
                 categories: [],
@@ -411,6 +414,46 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     expect(container.querySelector('.sov-article-byline')).toBeTruthy()
     expect(container.textContent).toContain('20-Year Dossier')
     expect(container.textContent).toContain('Book a Slot')
+    expect(container.querySelectorAll('h1').length).toBe(1)
+    expect(container.textContent).toContain('2027 Thesis I:')
+    expect(container.querySelector('.sov-sticky-readbar')).toBeTruthy()
+
+    await act(async () => {
+      root.unmount()
+    })
+  })
+
+  it('normalises embedded article H1 headings, formats card dates cleanly, and renders category SVG fallbacks', async () => {
+    expect(formatUtcShortDate('2026-11-15T09:45:00Z')).toBe('15 November 2026')
+    const cleaned = normaliseArticleBodyHtml(
+      '<h1>Duplicate Title</h1><h1>Real Section</h1><p>Body text.</p>',
+      'Duplicate Title',
+    )
+    expect(cleaned).not.toMatch(/<h1/i)
+    expect(cleaned).not.toContain('Duplicate Title')
+    expect(cleaned).toContain('<h2>Real Section</h2>')
+
+    const root = createRoot(container)
+    await act(async () => {
+      root.render(
+        React.createElement(PostCard, {
+          post: {
+            id: 501,
+            title: 'Consensus Theatre in Enterprise Transformation',
+            slug: 'consensus-theatre',
+            publishedAt: '2026-11-15T09:45:00Z',
+            excerpt: 'When alignment masks diffusion of responsibility.',
+            categories: [{ id: 3, name: 'Business & Executive Psychology', slug: 'psychology' }],
+            featuredImage: null,
+          },
+        }),
+      )
+    })
+
+    expect(container.textContent).toContain('15 November 2026')
+    expect(container.textContent).not.toContain('09:45 UTC')
+    expect(container.querySelector('svg.sov-card-svg-thumb')).toBeTruthy()
+    expect(container.textContent).toContain('EXECUTIVE & BUSINESS DECISION LENS')
 
     await act(async () => {
       root.unmount()

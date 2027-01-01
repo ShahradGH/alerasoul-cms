@@ -2784,3 +2784,142 @@ h3:hover .sov-anchor-link {
     padding: 24px 20px;
   }
 }
+
+/* ============================================================================
+   Wave 3 Polish — Hero PDF Quick-Bar, Thesis Pill, SVG Card Visuals & Sticky Reading Bar
+   ============================================================================ */
+
+.sov-hero-pdf-strip {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--sov-text-muted);
+}
+
+.sov-card-svg-thumb {
+  display: block;
+  width: 100%;
+  height: 196px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--sov-border);
+}
+
+.sov-thesis-badge-wrap {
+  margin: 10px 0 8px 0;
+}
+
+.sov-thesis-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sov-sky);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.sov-thesis-badge:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.sov-sticky-readbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 55;
+  padding: 0 20px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.sov-sticky-readbar.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sov-sticky-readbar-inner {
+  pointer-events: auto;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(10, 17, 40, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='light'] .sov-sticky-readbar-inner {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(2, 132, 199, 0.28);
+  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.18);
+}
+
+.sov-sticky-readbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sov-sticky-readbar-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--sov-cyan);
+  flex-shrink: 0;
+}
+
+.sov-sticky-readbar-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sov-sticky-readbar-author {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sov-cyan);
+}
+
+.sov-sticky-readbar-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sov-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 360px;
+}
+
+.sov-sticky-readbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .sov-sticky-readbar-title {
+    display: none;
+  }
+  .sov-sticky-readbar-inner {
+    border-radius: 16px;
+    padding: 8px 12px;
+  }
+}

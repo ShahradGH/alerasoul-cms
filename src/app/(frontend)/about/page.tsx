@@ -7,7 +7,7 @@ import { buildPortfolioKnowledgeGraphJsonLd, buildSocialCardMetadata } from '@/l
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'About Shahrad Alerasoul — 20-Year Executive Dossier',
+  title: 'About & 20-Year Executive Dossier',
   description:
     'Full 20-year executive architecture dossier, client transformation ledger, speaking impact, and Microsoft credentials for Shahrad Alerasoul.',
   alternates: {

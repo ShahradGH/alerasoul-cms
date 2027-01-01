@@ -164,3 +164,54 @@ export function formatUtcEditorialDate(isoDate: string | null | undefined): stri
   const mm = String(d.getUTCMinutes()).padStart(2, '0')
   return `${day} ${month} ${year} at ${hh}:${mm} UTC`
 }
+
+export function formatUtcShortDate(isoDate: string | null | undefined): string {
+  if (!isoDate) return ''
+  const d = new Date(isoDate)
+  if (Number.isNaN(d.getTime())) return ''
+  const day = d.getUTCDate()
+  const month = d.toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })
+  const year = d.getUTCFullYear()
+  return `${day} ${month} ${year}`
+}
+
+function normaliseTitleForCompare(input: string): string {
+  return String(input || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/[^a-z0-9]+/gi, ' ')
+    .trim()
+    .toLowerCase()
+}
+
+/**
+ * Masks Silo media URLs and guarantees single-H1 semantic hygiene by demoting
+ * embedded <h1> headings inside article body HTML to <h2> and removing a
+ * redundant leading heading when it duplicates the article title.
+ */
+export function normaliseArticleBodyHtml(html: string, postTitle?: string): string {
+  if (!html || typeof html !== 'string') return html
+  let out = maskSiloMediaUrlsInHtml(html)
+
+  // Demote any embedded <h1> tags to <h2> so the page keeps strictly one <h1>
+  out = out.replace(/<h1(\s[^>]*)?>/gi, '<h2$1>').replace(/<\/h1>/gi, '</h2>')
+
+  if (postTitle) {
+    const normTitle = normaliseTitleForCompare(postTitle)
+    const leadingH2 = out.match(/^\s*<h2(?:\s[^>]*)?>([\s\S]*?)<\/h2>\s*/i)
+    if (leadingH2) {
+      const normH2 = normaliseTitleForCompare(leadingH2[1])
+      if (
+        normH2 &&
+        normTitle &&
+        (normH2 === normTitle || normH2.startsWith(normTitle.slice(0, 36)) || normTitle.startsWith(normH2.slice(0, 36)))
+      ) {
+        out = out.slice(leadingH2[0].length)
+      }
+    }
+  }
+
+  return out
+}

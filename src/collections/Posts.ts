@@ -176,6 +176,7 @@ export const Posts: CollectionConfig = {
     {
       name: 'legacyHtml',
       type: 'textarea',
+      maxLength: 250000,
       admin: {
         description: 'Pre-compiled clean HTML article body for faithful WordPress & automated publishing parity.',
       },

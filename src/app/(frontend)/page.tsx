@@ -98,7 +98,7 @@ export default async function HomePage({
       collection: 'posts',
       where,
       sort: '-publishedAt',
-      limit: 12,
+      limit: searchQuery || page > 1 ? 12 : 20,
       page,
       depth: 1,
     }),
@@ -204,7 +204,15 @@ export default async function HomePage({
   const headlineKpis = CUMULATIVE_KPIS.slice(0, 4)
   const blueprints = mergeBlueprintsWithPublishedPosts(postsRes.docs as unknown as PublishedPostLike[])
   const featuredBlueprints = blueprints.slice(0, 3)
-  const latestPosts = posts.slice(0, 3)
+
+  // Curate a multi-lens 3-card journal preview (2 Architecture + 1 Business Psychology when available)
+  const hasPsychCategory = (p: PostCardDoc) =>
+    Array.isArray(p.categories) &&
+    p.categories.some((c) => typeof c === 'object' && c !== null && c.slug === 'psychology')
+  const latestPsychPost = posts.find(hasPsychCategory)
+  const latestPosts = latestPsychPost
+    ? [...posts.filter((p) => p.id !== latestPsychPost.id).slice(0, 2), latestPsychPost]
+    : posts.slice(0, 3)
   const verification = getVerificationLedgerSummary(blueprints)
 
   return (
@@ -241,6 +249,13 @@ export default async function HomePage({
             <Link href="/architecture/" className="sov-inline-link sov-inline-link-lg">
               Inspect 6-Pillar Blueprints &rarr;
             </Link>
+          </div>
+          <div className="sov-hero-pdf-strip">
+            <Link href="/dossier/pdf/all?download=1" prefetch={false} className="sov-inline-link">
+              Download Boardroom Executive Dossier (PDF) &darr;
+            </Link>
+            <span aria-hidden="true">&middot;</span>
+            <span>6 role-tailored lenses for CTO, CIO, CISO &amp; AI mandates</span>
           </div>
         </div>
 
@@ -282,8 +297,8 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* BEAT 3: Tangible Enterprise Client Proof First */}
-      <section className="sov-beat-section" aria-label="Selected Enterprise Transformations">
+      {/* BEAT 3: Tangible Enterprise Client Proof + Live Conference Stage Presence */}
+      <section className="sov-beat-section" aria-label="Selected Enterprise Transformations and Conference Presence">
         <div className="sov-beat-header">
           <div>
             <div className="sov-section-eyebrow">Verified Client Delivery Record (2006–2027)</div>
@@ -317,6 +332,34 @@ export default async function HomePage({
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="sov-conference-banner" style={{ marginTop: '32px' }}>
+          <div className="sov-conference-media">
+            <img
+              src={EXECUTIVE_IDENTITY.conferencePhotoPath}
+              alt="Shahrad Alerasoul speaking at an enterprise architecture conference in London"
+              width={560}
+              height={350}
+              className="sov-conference-img"
+            />
+          </div>
+          <div className="sov-conference-copy">
+            <div className="sov-section-eyebrow">Microsoft Frontier Tour &middot; ExCeL London</div>
+            <h3>Why 80% of Enterprise AI Pilots Stalled</h3>
+            <p>
+              Enterprise conference session to <strong>450+ enterprise leaders</strong> on moving from isolated chat
+              pilots to identity-governed, deterministic multi-agent control planes across Microsoft Foundry and Graph.
+            </p>
+            <div className="sov-conference-links">
+              <Link href="/authority-before-capability-enterprise-agent-identity-graph/" className="sov-btn-secondary">
+                Read Companion Advisory &rarr;
+              </Link>
+              <Link href="/dossier/#speaking-community" className="sov-inline-link">
+                Full Speaking &amp; Impact Ledger &rarr;
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -431,37 +474,9 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* BEAT 6: Conference Stage Spotlight + 2027 Strategic Architecture Theses */}
-      <section className="sov-beat-section" aria-label="Conference Presence and 2027 Strategic Architecture Theses">
-        <div className="sov-conference-banner">
-          <div className="sov-conference-media">
-            <img
-              src={EXECUTIVE_IDENTITY.conferencePhotoPath}
-              alt="Shahrad Alerasoul speaking at an enterprise architecture conference in London"
-              width={560}
-              height={350}
-              className="sov-conference-img"
-            />
-          </div>
-          <div className="sov-conference-copy">
-            <div className="sov-section-eyebrow">Microsoft Frontier Tour &middot; ExCeL London</div>
-            <h3>Why 80% of Enterprise AI Pilots Stalled</h3>
-            <p>
-              Enterprise conference session to <strong>450+ enterprise leaders</strong> on moving from isolated chat
-              pilots to identity-governed, deterministic multi-agent control planes across Microsoft Foundry and Graph.
-            </p>
-            <div className="sov-conference-links">
-              <Link href="/authority-before-capability-enterprise-agent-identity-graph/" className="sov-btn-secondary">
-                Read Companion Advisory &rarr;
-              </Link>
-              <Link href="/dossier/#speaking-community" className="sov-inline-link">
-                Full Speaking &amp; Impact Ledger &rarr;
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="sov-beat-header" style={{ marginTop: '56px' }}>
+      {/* BEAT 6: 2027 Strategic Architecture Theses */}
+      <section id="theses" className="sov-beat-section" aria-label="2027 Strategic Architecture Theses">
+        <div className="sov-beat-header">
           <div>
             <div className="sov-section-eyebrow">Living Campaigns &amp; Boardroom Convictions</div>
             <h2>2027 Strategic Architecture Theses</h2>
