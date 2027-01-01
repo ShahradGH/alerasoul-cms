@@ -45,7 +45,7 @@ function CompactBlueprintVisual({ title, domain }: { title: string; domain: stri
         Control Plane
       </text>
       <text x="195" y="104" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        Graph · Bicep
+        PS 7.4 · Graph v2
       </text>
 
       <line x1="299" y1="90" x2="338" y2="90" stroke="#10b981" strokeWidth="1.6" />
@@ -70,35 +70,46 @@ function CompactBlueprintVisual({ title, domain }: { title: string; domain: stri
 export default async function HomePage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; s?: string }>
+  searchParams: Promise<{ page?: string; s?: string; proof?: string }>
 }) {
   const sp = await searchParams
   const page = Math.max(1, Number.parseInt(sp.page || '1', 10) || 1)
   const searchQuery = String(sp.s || '').trim().slice(0, 120)
+  const proofFilter = sp.proof === 'repo' || sp.proof === 'essay' ? sp.proof : 'all'
+  const isFilteredArchive = Boolean(searchQuery || page > 1 || proofFilter !== 'all')
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://alerasoul.net').replace(/\/$/, '')
   const payload = await getPayload({ config: configPromise })
 
-  const where: Where = searchQuery
-    ? {
-        and: [
-          { status: { equals: 'published' } },
-          {
-            or: [
-              { title: { contains: searchQuery } },
-              { excerpt: { contains: searchQuery } },
-              { slug: { contains: searchQuery } },
-            ],
-          },
-        ],
-      }
-    : { status: { equals: 'published' } }
+  const clauses: Where[] = [{ status: { equals: 'published' } }]
+  if (searchQuery) {
+    clauses.push({
+      or: [
+        { title: { contains: searchQuery } },
+        { excerpt: { contains: searchQuery } },
+        { slug: { contains: searchQuery } },
+      ],
+    })
+  }
+  if (proofFilter === 'repo') {
+    clauses.push({ githubRepoUrl: { exists: true } })
+    clauses.push({ githubRepoUrl: { not_equals: '' } })
+  } else if (proofFilter === 'essay') {
+    clauses.push({
+      or: [
+        { githubRepoUrl: { exists: false } },
+        { githubRepoUrl: { equals: '' } },
+        { githubRepoUrl: { equals: null } },
+      ],
+    })
+  }
+  const where: Where = clauses.length === 1 ? clauses[0] : { and: clauses }
 
   const [postsRes, catsRes] = await Promise.all([
     payload.find({
       collection: 'posts',
       where,
       sort: '-publishedAt',
-      limit: searchQuery || page > 1 ? 12 : 20,
+      limit: isFilteredArchive ? 12 : 30,
       page,
       depth: 1,
     }),
@@ -112,16 +123,22 @@ export default async function HomePage({
   const posts = postsRes.docs as unknown as PostCardDoc[]
   const knowledgeGraphJsonLd = buildPortfolioKnowledgeGraphJsonLd(siteUrl)
 
-  // Preserve direct ?s= search and ?page= pagination URLs seamlessly
-  if (searchQuery || page > 1) {
+  // Preserve direct ?s= search, ?proof=, and ?page= pagination URLs seamlessly
+  if (isFilteredArchive) {
     const visibleCategories = await filterNonEmptyCategories(
       payload,
       catsRes.docs as unknown as CategoryDocLike[],
     )
+    const buildArchiveHref = (opts: { page?: number; s?: string; proof?: string }) => {
+      const params = new URLSearchParams()
+      if (opts.page && opts.page > 1) params.set('page', String(opts.page))
+      if (opts.s) params.set('s', opts.s)
+      if (opts.proof && opts.proof !== 'all') params.set('proof', opts.proof)
+      const qs = params.toString()
+      return qs ? `/?${qs}` : '/journal/'
+    }
     const pageHref = (targetPage: number) =>
-      searchQuery
-        ? `/?page=${targetPage}&s=${encodeURIComponent(searchQuery)}`
-        : `/?page=${targetPage}`
+      buildArchiveHref({ page: targetPage, s: searchQuery, proof: proofFilter })
 
     return (
       <>
@@ -139,10 +156,11 @@ export default async function HomePage({
             aria-label="Search advisories"
             maxLength={120}
           />
+          {proofFilter !== 'all' && <input type="hidden" name="proof" value={proofFilter} />}
           <button type="submit" className="sov-search-btn">
             Search
           </button>
-          {searchQuery && (
+          {(searchQuery || proofFilter !== 'all') && (
             <Link href="/journal/" className="sov-pill">
               Clear
             </Link>
@@ -159,6 +177,27 @@ export default async function HomePage({
               {count !== null ? ` (${count})` : ''}
             </Link>
           ))}
+        </div>
+
+        <div className="sov-filter-bar" aria-label="Evidence Format Filters" style={{ marginTop: '-10px' }}>
+          <Link
+            href={buildArchiveHref({ s: searchQuery, proof: 'all' })}
+            className={`sov-pill${proofFilter === 'all' ? ' active' : ''}`}
+          >
+            All Formats
+          </Link>
+          <Link
+            href={buildArchiveHref({ s: searchQuery, proof: 'repo' })}
+            className={`sov-pill${proofFilter === 'repo' ? ' active' : ''}`}
+          >
+            Runnable Repo Attached
+          </Link>
+          <Link
+            href={buildArchiveHref({ s: searchQuery, proof: 'essay' })}
+            className={`sov-pill${proofFilter === 'essay' ? ' active' : ''}`}
+          >
+            Advisory Essays
+          </Link>
         </div>
 
         {searchQuery && (
@@ -205,14 +244,29 @@ export default async function HomePage({
   const blueprints = mergeBlueprintsWithPublishedPosts(postsRes.docs as unknown as PublishedPostLike[])
   const featuredBlueprints = blueprints.slice(0, 3)
 
-  // Curate a multi-lens 3-card journal preview (2 Architecture + 1 Business Psychology when available)
-  const hasPsychCategory = (p: PostCardDoc) =>
+  // Curate a balanced 4-pillar showcase (1 latest flagship post from each of the 4 categories)
+  const postHasCategorySlug = (p: PostCardDoc, targetSlug: string) =>
     Array.isArray(p.categories) &&
-    p.categories.some((c) => typeof c === 'object' && c !== null && c.slug === 'psychology')
-  const latestPsychPost = posts.find(hasPsychCategory)
-  const latestPosts = latestPsychPost
-    ? [...posts.filter((p) => p.id !== latestPsychPost.id).slice(0, 2), latestPsychPost]
-    : posts.slice(0, 3)
+    p.categories.some((c) => typeof c === 'object' && c !== null && c.slug === targetSlug)
+  const pillarOrder = ['enterprise-architecture', 'ai-governance', 'psychology', 'personal'] as const
+  const pickedPosts: PostCardDoc[] = []
+  const pickedIds = new Set<string>()
+  for (const pillarSlug of pillarOrder) {
+    const match = posts.find((p) => !pickedIds.has(String(p.id)) && postHasCategorySlug(p, pillarSlug))
+    if (match) {
+      pickedPosts.push(match)
+      pickedIds.add(String(match.id))
+    }
+  }
+  const targetCount = Math.min(4, posts.length)
+  for (const p of posts) {
+    if (pickedPosts.length >= targetCount) break
+    if (!pickedIds.has(String(p.id))) {
+      pickedPosts.push(p)
+      pickedIds.add(String(p.id))
+    }
+  }
+  const latestPosts = pickedPosts
   const verification = getVerificationLedgerSummary(blueprints)
 
   return (
@@ -488,12 +542,12 @@ export default async function HomePage({
         <StrategicThesesAccordion />
       </section>
 
-      {/* BEAT 7: Latest 3 Journal Essays + Dual-Channel Personal Handshake */}
-      <section id="journal" className="sov-beat-section" aria-label="Latest Architecture Journal Essays">
+      {/* BEAT 7: Four-Pillar Journal Showcase (2x2) + Dual-Channel Personal Handshake */}
+      <section id="journal" className="sov-beat-section" aria-label="Latest Architecture and Executive Journal Essays">
         <div className="sov-beat-header">
           <div>
-            <div className="sov-section-eyebrow">Selected Recent Writing</div>
-            <h2>From the Architecture Journal</h2>
+            <div className="sov-section-eyebrow">Four-Pillar Editorial &amp; Technical Stream</div>
+            <h2>From the Architecture &amp; Executive Journal</h2>
           </div>
           <Link href="/journal/" className="sov-inline-link">
             Browse &amp; search all {postsRes.totalDocs} advisories &rarr;
@@ -503,7 +557,7 @@ export default async function HomePage({
         {latestPosts.length === 0 ? (
           <p style={{ color: 'var(--sov-text-muted)' }}>No published advisories available yet.</p>
         ) : (
-          <div className="sov-post-grid">
+          <div className="sov-post-grid sov-post-grid-4">
             {latestPosts.map((post) => (
               <PostCard key={String(post.id)} post={post} />
             ))}

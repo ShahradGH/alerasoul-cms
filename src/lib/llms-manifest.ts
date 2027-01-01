@@ -39,6 +39,11 @@ export function buildLlmsTxt({
     '',
     `- Remit & Location: ${EXECUTIVE_IDENTITY.locationRemit}`,
     `- Executive Dossier: ${cleanUrl}/dossier/`,
+    `- Architecture & Executive Journal: ${cleanUrl}/journal/`,
+    `- Category — Cloud & Platform Architecture: ${cleanUrl}/category/enterprise-architecture/`,
+    `- Category — Enterprise AI & Agentic Systems: ${cleanUrl}/category/ai-governance/`,
+    `- Category — Business & Executive Psychology: ${cleanUrl}/category/psychology/`,
+    `- Category — Field Notes & Career Craft: ${cleanUrl}/category/personal/`,
     `- 6-Pillar Blueprints & Topology Atlas: ${cleanUrl}/architecture/`,
     `- Quarterly Architecture Monographs: ${cleanUrl}/monographs/`,
     `- Live Calendar Booking (Microsoft 365): ${cleanUrl}/book/`,
@@ -71,9 +76,15 @@ export function buildLlmsTxt({
   ]
 
   if (posts.length > 0) {
-    lines.push('', '## Recent Published Technical Advisories')
+    lines.push('', '## Recent Published Advisories & Essays')
     for (const p of posts.slice(0, 15)) {
-      lines.push(`- [${p.title}](${cleanUrl}/${p.slug}/)${p.excerpt ? ` — ${p.excerpt}` : ''}`)
+      const catNames = Array.isArray(p.categories)
+        ? p.categories
+            .map((c) => (typeof c === 'object' && c !== null && c.name ? String(c.name).trim() : ''))
+            .filter(Boolean)
+        : []
+      const catTag = catNames.length > 0 ? ` [${catNames.join(' · ')}]` : ''
+      lines.push(`- [${p.title}](${cleanUrl}/${p.slug}/)${catTag}${p.excerpt ? ` — ${p.excerpt}` : ''}`)
     }
   }
 

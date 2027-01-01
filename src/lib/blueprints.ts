@@ -97,7 +97,41 @@ export interface PublishedPostLike {
   featuredImage?: MediaLike | number | null
   keynoteDeckUrl?: string | null
   strategicThesis?: string | null
+  categories?: Array<{ id?: number | string; name?: string | null; slug?: string | null } | number | string> | null
   tags?: Array<{ tag?: string | null } | null> | null
+}
+
+const NUMERIC_CATEGORY_SLUGS: Record<number, string> = {
+  1: 'enterprise-architecture',
+  2: 'personal',
+  3: 'psychology',
+  4: 'ai-governance',
+}
+
+export function resolvePostCategorySlugs(post: PublishedPostLike): string[] {
+  if (!Array.isArray(post.categories)) return []
+  const slugs: string[] = []
+  for (const cat of post.categories) {
+    if (typeof cat === 'object' && cat !== null) {
+      if (cat.slug) {
+        slugs.push(String(cat.slug).trim().toLowerCase())
+      } else if (cat.id !== undefined) {
+        const mapped = NUMERIC_CATEGORY_SLUGS[Number(cat.id)]
+        if (mapped) slugs.push(mapped)
+      }
+    } else if (typeof cat === 'number') {
+      const mapped = NUMERIC_CATEGORY_SLUGS[cat]
+      if (mapped) slugs.push(mapped)
+    } else if (typeof cat === 'string' && cat.trim()) {
+      const asNum = Number(cat)
+      if (!Number.isNaN(asNum) && NUMERIC_CATEGORY_SLUGS[asNum]) {
+        slugs.push(NUMERIC_CATEGORY_SLUGS[asNum])
+      } else {
+        slugs.push(cat.trim().toLowerCase())
+      }
+    }
+  }
+  return slugs
 }
 
 export const BLUEPRINT_DOMAINS: BlueprintDomainMeta[] = [
@@ -259,6 +293,8 @@ export function extractTopologyAtlas(
   for (const post of posts) {
     const slugKey = String(post.slug || '').toLowerCase()
     if (!slugKey || seenPaths.has(slugKey)) continue
+    const catSlugs = resolvePostCategorySlugs(post)
+    if (catSlugs.includes('personal') || catSlugs.includes('psychology')) continue
     const featured =
       post.featuredImage && typeof post.featuredImage === 'object'
         ? resolveMediaPublicUrl(post.featuredImage)
@@ -337,6 +373,8 @@ export function compileQuarterlyMonographs(posts: PublishedPostLike[]): Quarterl
   >()
 
   for (const post of posts) {
+    const catSlugs = resolvePostCategorySlugs(post)
+    if (catSlugs.includes('personal')) continue
     const dateStr = post.publishedAt || post.createdAt
     if (!dateStr) continue
     const q = getQuarterKey(dateStr)

@@ -252,6 +252,44 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     const topologies = extractTopologyAtlas(merged, samplePosts)
     expect(topologies.length).toBeGreaterThanOrEqual(merged.length)
 
+    // Non-technical personal & psychology posts must never pollute the Dark Azure Topology Atlas;
+    // personal Field Notes must not be bundled into Quarterly Architecture Monographs
+    const mixedPosts = [
+      ...samplePosts,
+      {
+        title: 'Sunk-Cost Boardrooms',
+        slug: 'sunk-cost-boardrooms',
+        publishedAt: '2026-12-20T09:45:00Z',
+        excerpt: 'Executive decision trade-offs.',
+        featuredImage: { filename: 'exec-diagram-sunk-cost.png', alt: 'Boardroom' },
+        categories: [{ id: 3, name: 'Business & Executive Psychology', slug: 'psychology' }],
+      },
+      {
+        title: 'Twenty Years From Physical Racks',
+        slug: 'twenty-years-physical-racks',
+        publishedAt: '2026-12-18T10:15:00Z',
+        excerpt: 'Career craft reflection.',
+        featuredImage: { filename: 'field-note-racks-cover.jpg', alt: 'Field Note' },
+        categories: [{ id: 2, name: 'Field Notes & Career Craft', slug: 'personal' }],
+      },
+    ]
+    const filteredTopologies = extractTopologyAtlas(merged, mixedPosts)
+    expect(filteredTopologies.some((t) => t.articlePath === '/sunk-cost-boardrooms/')).toBe(false)
+    expect(filteredTopologies.some((t) => t.articlePath === '/twenty-years-physical-racks/')).toBe(false)
+
+    const filteredMonographs = compileQuarterlyMonographs(mixedPosts)
+    const q4Posts = filteredMonographs.find((m) => m.slug === '2026-q4')?.posts || []
+    expect(q4Posts.some((p) => p.slug === 'twenty-years-physical-racks')).toBe(false)
+    expect(q4Posts.some((p) => p.slug === 'sunk-cost-boardrooms')).toBe(true)
+
+    const llmsOut = buildLlmsTxt({ posts: mixedPosts })
+    expect(llmsOut).toContain('/journal/')
+    expect(llmsOut).toContain('/category/enterprise-architecture/')
+    expect(llmsOut).toContain('/category/ai-governance/')
+    expect(llmsOut).toContain('/category/psychology/')
+    expect(llmsOut).toContain('/category/personal/')
+    expect(llmsOut).toContain('## Recent Published Advisories & Essays')
+
     const decks = extractKeynoteDecks(samplePosts)
     expect(decks).toHaveLength(1)
     expect(decks[0].deckPdfUrl).toBe('/api/media/file/agent-graph-deck.pdf')
@@ -319,6 +357,7 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
 
     expect(container.textContent).toContain('6-Pillar Blueprints')
     expect(container.textContent).toContain('Quarterly Monographs')
+    expect(container.textContent).not.toMatch(/bicep/i)
     // Duplicate topology tab and empty 16:9 deck tab are hidden by default on /architecture/
     expect(container.textContent).not.toContain('Dark Azure Topology Atlas')
     expect(container.textContent).not.toContain('16:9 Executive Decks')
@@ -509,6 +548,8 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     expect(container.textContent).toContain('Book a Calendar Slot')
     expect(container.textContent).toContain('2027 Strategic Architecture Theses')
     expect(container.textContent).toContain('Featured 6-Pillar Reference Blueprints')
+    expect(container.textContent).toContain('From the Architecture & Executive Journal')
+    expect(container.textContent).not.toMatch(/bicep/i)
     expect(container.textContent).not.toMatch(/keynote/i)
     expect(container.innerHTML).toContain(EXECUTIVE_IDENTITY.conferencePhotoPath)
     expect(container.innerHTML).not.toMatch(/keynote/i)
@@ -527,6 +568,78 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     })
     expect(container.textContent).toContain('LHR')
     expect(container.textContent).toContain('4-Target Cloud Exit Vault')
+
+    await act(async () => {
+      root.unmount()
+    })
+  })
+
+  it('curates a balanced 4-pillar 2x2 showcase in HomePage Beat 7 across all 4 categories', async () => {
+    mocks.getPayloadMock.mockResolvedValue({
+      find: vi.fn(async ({ collection }: { collection: string }) => {
+        if (collection === 'posts') {
+          return {
+            docs: [
+              {
+                id: 101,
+                title: 'Cloud Pillar Post',
+                slug: 'cloud-pillar-post',
+                publishedAt: '2027-01-01T08:00:00Z',
+                categories: [{ id: 1, name: 'Cloud & Platform Architecture', slug: 'enterprise-architecture' }],
+              },
+              {
+                id: 102,
+                title: 'Cloud Pillar Second Post',
+                slug: 'cloud-pillar-second',
+                publishedAt: '2026-12-31T08:00:00Z',
+                categories: [{ id: 1, name: 'Cloud & Platform Architecture', slug: 'enterprise-architecture' }],
+              },
+              {
+                id: 103,
+                title: 'AI Pillar Post',
+                slug: 'ai-pillar-post',
+                publishedAt: '2026-12-28T08:00:00Z',
+                categories: [{ id: 4, name: 'Enterprise AI & Agentic Systems', slug: 'ai-governance' }],
+              },
+              {
+                id: 104,
+                title: 'Psychology Pillar Post',
+                slug: 'psychology-pillar-post',
+                publishedAt: '2026-12-27T09:45:00Z',
+                categories: [{ id: 3, name: 'Business & Executive Psychology', slug: 'psychology' }],
+              },
+              {
+                id: 105,
+                title: 'Field Notes Pillar Post',
+                slug: 'field-notes-pillar-post',
+                publishedAt: '2026-12-20T10:15:00Z',
+                categories: [{ id: 2, name: 'Field Notes & Career Craft', slug: 'personal' }],
+              },
+            ],
+            totalDocs: 5,
+            totalPages: 1,
+            page: 1,
+            hasPrevPage: false,
+            hasNextPage: false,
+          }
+        }
+        return { docs: [] }
+      }),
+    })
+
+    const homeEl = await HomePage({ searchParams: Promise.resolve({}) })
+    const root = createRoot(container)
+    await act(async () => {
+      root.render(homeEl)
+    })
+
+    const grid = container.querySelector('.sov-post-grid-4')
+    expect(grid).toBeTruthy()
+    expect(grid?.textContent).toContain('Cloud Pillar Post')
+    expect(grid?.textContent).toContain('AI Pillar Post')
+    expect(grid?.textContent).toContain('Psychology Pillar Post')
+    expect(grid?.textContent).toContain('Field Notes Pillar Post')
+    expect(grid?.textContent).not.toContain('Cloud Pillar Second Post')
 
     await act(async () => {
       root.unmount()

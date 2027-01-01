@@ -1,107 +1,33 @@
 {
   "schemaVersion": "1.0.0",
-  "lastSyncedUtc": "2026-12-31T09:45:00Z",
+  "lastSyncedUtc": "2027-01-01T16:27:04Z",
   "verificationSummary": {
-    "publicAuthorityRepos": 13,
+    "publicAuthorityRepos": 14,
     "passingTestSuitesPercent": 100,
     "sbomStandard": "CycloneDX / Clean-Room MIT",
     "pqcBaseline": "Hybrid PQC (ML-KEM / ML-DSA) & Zero-Leak Certified"
   },
   "blueprints": [
     {
-      "repoName": "enterprise-agent-identity-graph",
-      "githubUrl": "https://github.com/ShahradGH/enterprise-agent-identity-graph",
-      "title": "Enterprise Agent Identity Graph & Authority Matrix",
-      "domain": "agentic-ai",
-      "problemStatement": "Unconstrained enterprise AI agents inherit broad service-principal rights, turning prompt injection or tool chaining into silent privilege escalation.",
-      "architecturalConviction": "Enforce Authority Before Capability via deterministic Microsoft Graph v2.x authority graphs, least-privilege Entra ID workload identities, and fail-closed tool execution scopes.",
-      "articlePath": "/authority-before-capability-enterprise-agent-identity-graph/",
-      "language": "PowerShell",
-      "topics": ["azure-ai", "entra-id", "microsoft-graph", "powershell", "workload-identity"],
-      "lastVerifiedAt": "2026-12-20T12:06:24Z",
-      "attestation": {
-        "verificationSuite": "16/16 Pester 6.x",
-        "kqlTelemetry": true,
-        "bicepOrEdgeIac": true,
-        "sbomAttested": true,
-        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
-        "license": "MIT"
-      }
-    },
-    {
-      "repoName": "az-autonomous-finops-circuit-breaker",
-      "githubUrl": "https://github.com/ShahradGH/az-autonomous-finops-circuit-breaker",
-      "title": "Autonomous FinOps & LLM Quota Circuit Breaker",
-      "domain": "finops-economics",
-      "problemStatement": "High-velocity multi-agent loops and runaway LLM tool calls exhaust monthly Azure AI Foundry and OpenAI budgets hours before static billing alerts trigger.",
-      "architecturalConviction": "Embed deterministic token-burn circuit breakers across Azure API Management and Cosmos DB state stores that quarantine runaway workloads in milliseconds.",
-      "articlePath": "/autonomous-finops-quota-circuit-breaker/",
-      "language": "PowerShell",
-      "topics": ["azure-api-management", "azure-openai", "cosmos-db", "finops", "powershell"],
-      "lastVerifiedAt": "2026-12-20T12:04:04Z",
-      "attestation": {
-        "verificationSuite": "16/16 Pester 6.x",
-        "kqlTelemetry": true,
-        "bicepOrEdgeIac": true,
-        "sbomAttested": true,
-        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
-        "license": "MIT"
-      }
-    },
-    {
-      "repoName": "az-autonomous-dr-coworker",
-      "githubUrl": "https://github.com/ShahradGH/az-autonomous-dr-coworker",
-      "title": "Autonomous Cross-Region Azure DR Failover Co-Worker",
-      "domain": "resilience-avd-dr",
-      "problemStatement": "Manual disaster-recovery runbooks stall under regional outage pressure, while naive automated failovers trigger split-brain corruption when replication lag is unverified.",
-      "architecturalConviction": "Combine automated cross-region failover orchestration with fail-closed KQL replication-lag circuit breakers and explicit RPO/RTO abort gates.",
-      "articlePath": "/autonomous-dr-failover-coworker/",
-      "language": "PowerShell",
-      "topics": ["bicep", "cloud-architecture", "microsoft-azure", "platform-engineering", "powershell"],
-      "lastVerifiedAt": "2026-12-27T10:18:32Z",
-      "attestation": {
-        "verificationSuite": "16/16 Pester 6.x",
-        "kqlTelemetry": true,
-        "bicepOrEdgeIac": true,
-        "sbomAttested": true,
-        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
-        "license": "MIT"
-      }
-    },
-    {
-      "repoName": "az-autonomous-storage-lifecycle-governor",
-      "githubUrl": "https://github.com/ShahradGH/az-autonomous-storage-lifecycle-governor",
-      "title": "Autonomous Vector Index Storage Lifecycle Governor",
-      "domain": "finops-economics",
-      "problemStatement": "Unbounded enterprise RAG vector indexes accumulate stale embeddings, driving runaway storage bills and degraded semantic retrieval precision.",
-      "architecturalConviction": "Automate vector-index tiering, cold-embedding tombstoning, and deterministic storage-cost pruning backed by KQL access-frequency telemetry.",
-      "articlePath": "/autonomous-vector-index-lifecycle-governor/",
-      "language": "PowerShell",
-      "topics": ["azure-ai-search", "finops", "rag", "storage-lifecycle", "powershell"],
-      "lastVerifiedAt": "2026-12-27T10:29:05Z",
-      "attestation": {
-        "verificationSuite": "16/16 Pester 6.x",
-        "kqlTelemetry": true,
-        "bicepOrEdgeIac": true,
-        "sbomAttested": true,
-        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
-        "license": "MIT"
-      }
-    },
-    {
-      "repoName": "az-autonomous-secretless-enforcer",
-      "githubUrl": "https://github.com/ShahradGH/az-autonomous-secretless-enforcer",
-      "title": "Autonomous Zero-Trust Secretless Workload Identity Enforcer",
+      "repoName": "alerasoul-cms",
+      "githubUrl": "https://github.com/ShahradGH/alerasoul-cms",
+      "title": "Zero-VPS Serverless Edge Portfolio & Publishing Engine",
       "domain": "platform-governance",
-      "problemStatement": "Static client secrets and unrotated service-principal keys remain the #1 lateral-movement vector across hybrid CI/CD and multi-cloud enterprise estates.",
-      "architecturalConviction": "Continuously audit Entra ID app registrations via Microsoft Graph v2.x, quarantine non-compliant static credentials, and enforce OIDC Workload Identity Federation.",
-      "articlePath": "/autonomous-zero-trust-secretless-enforcer/",
-      "language": "PowerShell",
-      "topics": ["cloud-security", "entra-id", "powershell", "workload-identity", "zero-trust"],
-      "lastVerifiedAt": "2026-12-20T11:59:54Z",
+      "problemStatement": "Legacy CMS stacks impose origin VM patching toil, fragile plugin attack surfaces, and cloud lock-in.",
+      "architecturalConviction": "Run Payload CMS v3 on Cloudflare Workers, D1 SQLite, R2 object storage, Turnstile, and 300s edge HTML caching backed by a 4-target multi-cloud exit vault.",
+      "articlePath": "/colophon/",
+      "language": "TypeScript",
+      "topics": [
+        "cloudflare-workers",
+        "d1",
+        "r2",
+        "payload-cms",
+        "zero-trust"
+      ],
+      "lastVerifiedAt": "2027-01-01T13:41:10Z",
       "attestation": {
-        "verificationSuite": "16/16 Pester 6.x",
-        "kqlTelemetry": true,
+        "verificationSuite": "Vitest + TypeScript Strict",
+        "kqlTelemetry": false,
         "bicepOrEdgeIac": true,
         "sbomAttested": true,
         "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
@@ -109,36 +35,22 @@
       }
     },
     {
-      "repoName": "az-autonomous-arb-conformance-agent",
-      "githubUrl": "https://github.com/ShahradGH/az-autonomous-arb-conformance-agent",
-      "title": "Autonomous Architecture Review Board (ARB) Conformance Co-Worker",
-      "domain": "platform-governance",
-      "problemStatement": "Static 40-slide Architecture Review Boards bottleneck delivery velocity while missing post-approval infrastructure drift in production subscriptions.",
-      "architecturalConviction": "Codify CAF and Well-Architected Framework governance into deterministic Policy-as-Code and Bicep conformance gates evaluated continuously before and after deployment.",
-      "articlePath": "/autonomous-arb-conformance-coworker/",
+      "repoName": "az-autonomous-air-freight-dispatcher",
+      "githubUrl": "https://github.com/ShahradGH/az-autonomous-air-freight-dispatcher",
+      "title": "Autonomous Air Freight Slot Allocation & Cold-Chain Governance",
+      "domain": "regulated-industry",
+      "problemStatement": "Pharmaceutical and perishable air-cargo dispatch risks thermal excursions when slot re-routing ignores tarmac dwell ceilings and customs precedence.",
+      "architecturalConviction": "Enforce deterministic cold-chain thermal guardrails and multi-agent slot arbitration with immutable KQL audit logs.",
+      "articlePath": "/autonomous-air-freight-slot-dispatcher/",
       "language": "PowerShell",
-      "topics": ["architecture-governance", "bicep", "platform-engineering", "powershell", "well-architected"],
-      "lastVerifiedAt": "2026-12-20T11:59:26Z",
-      "attestation": {
-        "verificationSuite": "16/16 Pester 6.x",
-        "kqlTelemetry": true,
-        "bicepOrEdgeIac": true,
-        "sbomAttested": true,
-        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
-        "license": "MIT"
-      }
-    },
-    {
-      "repoName": "az-avd-fslogix-multiregion-dr",
-      "githubUrl": "https://github.com/ShahradGH/az-avd-fslogix-multiregion-dr",
-      "title": "AVD Multi-Region FSLogix Profile Lock Contention & DR Harness",
-      "domain": "resilience-avd-dr",
-      "problemStatement": "Active-active or rapid multi-region Azure Virtual Desktop failovers suffer catastrophic SMB VHDX profile lock contention, leaving thousands of staff with temporary desktops.",
-      "architecturalConviction": "Decouple Azure Files replication health from host-pool failover via deterministic FSLogix lease verification and automated profile-container arbitration.",
-      "articlePath": "/avd-fslogix-multiregion-profile-locks/",
-      "language": "PowerShell",
-      "topics": ["azure-files", "azure-virtual-desktop", "disaster-recovery", "fslogix", "powershell"],
-      "lastVerifiedAt": "2026-12-20T12:00:18Z",
+      "topics": [
+        "air-cargo",
+        "azure",
+        "cold-chain",
+        "powershell",
+        "supply-chain"
+      ],
+      "lastVerifiedAt": "2026-12-20T12:01:17Z",
       "attestation": {
         "verificationSuite": "16/16 Pester 6.x",
         "kqlTelemetry": true,
@@ -157,8 +69,39 @@
       "architecturalConviction": "Ground event-driven Teams Copilot co-workers across operational telemetry and hard regulatory crew-duty veto boundaries inside Azure Container Apps.",
       "articlePath": "/autonomous-airline-occ-cowork-iq/",
       "language": "PowerShell",
-      "topics": ["aviation", "azure-container-apps", "microsoft-graph", "microsoft-teams", "powershell"],
+      "topics": [
+        "aviation",
+        "azure-container-apps",
+        "microsoft-graph",
+        "microsoft-teams",
+        "powershell"
+      ],
       "lastVerifiedAt": "2026-12-20T12:03:59Z",
+      "attestation": {
+        "verificationSuite": "16/16 Pester 6.x",
+        "kqlTelemetry": true,
+        "bicepOrEdgeIac": true,
+        "sbomAttested": true,
+        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
+        "license": "MIT"
+      }
+    },
+    {
+      "repoName": "az-autonomous-arb-conformance-agent",
+      "githubUrl": "https://github.com/ShahradGH/az-autonomous-arb-conformance-agent",
+      "title": "Autonomous Architecture Review Board (ARB) Conformance Co-Worker",
+      "domain": "platform-governance",
+      "problemStatement": "Static 40-slide Architecture Review Boards bottleneck delivery velocity while missing post-approval infrastructure drift in production subscriptions.",
+      "architecturalConviction": "Codify CAF and Well-Architected Framework governance into deterministic Policy-as-Code conformance gates evaluated continuously before and after deployment.",
+      "articlePath": "/autonomous-arb-conformance-coworker/",
+      "language": "PowerShell",
+      "topics": [
+        "architecture-governance",
+        "platform-engineering",
+        "powershell",
+        "well-architected"
+      ],
+      "lastVerifiedAt": "2026-12-20T11:59:26Z",
       "attestation": {
         "verificationSuite": "16/16 Pester 6.x",
         "kqlTelemetry": true,
@@ -177,7 +120,13 @@
       "architecturalConviction": "Wrap FHIR operational orchestration inside deterministic DCB0129-aligned clinical refusal gates that reject unsafe allocations before human sign-off.",
       "articlePath": "/autonomous-clinical-bed-allocation-agent/",
       "language": "PowerShell",
-      "topics": ["azure", "clinical-safety", "dcb0129", "fhir", "healthcare-it"],
+      "topics": [
+        "azure",
+        "clinical-safety",
+        "dcb0129",
+        "fhir",
+        "healthcare-it"
+      ],
       "lastVerifiedAt": "2026-12-20T11:59:33Z",
       "attestation": {
         "verificationSuite": "16/16 Pester 6.x",
@@ -189,16 +138,21 @@
       }
     },
     {
-      "repoName": "az-autonomous-air-freight-dispatcher",
-      "githubUrl": "https://github.com/ShahradGH/az-autonomous-air-freight-dispatcher",
-      "title": "Autonomous Air Freight Slot Allocation & Cold-Chain Governance",
-      "domain": "regulated-industry",
-      "problemStatement": "Pharmaceutical and perishable air-cargo dispatch risks thermal excursions when slot re-routing ignores tarmac dwell ceilings and customs precedence.",
-      "architecturalConviction": "Enforce deterministic cold-chain thermal guardrails and multi-agent slot arbitration with immutable KQL audit logs.",
-      "articlePath": "/autonomous-air-freight-slot-dispatcher/",
+      "repoName": "az-autonomous-dr-coworker",
+      "githubUrl": "https://github.com/ShahradGH/az-autonomous-dr-coworker",
+      "title": "Autonomous Cross-Region Azure DR Failover Co-Worker",
+      "domain": "resilience-avd-dr",
+      "problemStatement": "Manual disaster-recovery runbooks stall under regional outage pressure, while naive automated failovers trigger split-brain corruption when replication lag is unverified.",
+      "architecturalConviction": "Combine automated cross-region failover orchestration with fail-closed KQL replication-lag circuit breakers and explicit RPO/RTO abort gates.",
+      "articlePath": "/autonomous-dr-failover-coworker/",
       "language": "PowerShell",
-      "topics": ["air-cargo", "azure", "cold-chain", "powershell", "supply-chain"],
-      "lastVerifiedAt": "2026-12-20T12:01:17Z",
+      "topics": [
+        "cloud-architecture",
+        "microsoft-azure",
+        "platform-engineering",
+        "powershell"
+      ],
+      "lastVerifiedAt": "2026-12-27T10:18:32Z",
       "attestation": {
         "verificationSuite": "16/16 Pester 6.x",
         "kqlTelemetry": true,
@@ -217,8 +171,92 @@
       "architecturalConviction": "Orchestrate Microsoft Graph v2.x entitlement provisioning behind deterministic Separation-of-Duties policy evaluators and zero-standing-privilege defaults.",
       "articlePath": "/autonomous-cross-system-employee-onboarding/",
       "language": "PowerShell",
-      "topics": ["entra-id", "identity-governance", "microsoft-graph", "powershell", "separation-of-duties"],
+      "topics": [
+        "entra-id",
+        "identity-governance",
+        "microsoft-graph",
+        "powershell",
+        "separation-of-duties"
+      ],
       "lastVerifiedAt": "2026-12-20T11:59:40Z",
+      "attestation": {
+        "verificationSuite": "16/16 Pester 6.x",
+        "kqlTelemetry": true,
+        "bicepOrEdgeIac": true,
+        "sbomAttested": true,
+        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
+        "license": "MIT"
+      }
+    },
+    {
+      "repoName": "az-autonomous-finops-circuit-breaker",
+      "githubUrl": "https://github.com/ShahradGH/az-autonomous-finops-circuit-breaker",
+      "title": "Autonomous FinOps & LLM Quota Circuit Breaker",
+      "domain": "finops-economics",
+      "problemStatement": "High-velocity multi-agent loops and runaway LLM tool calls exhaust monthly Azure AI Foundry and OpenAI budgets hours before static billing alerts trigger.",
+      "architecturalConviction": "Embed deterministic token-burn circuit breakers across Azure API Management and Cosmos DB state stores that quarantine runaway workloads in milliseconds.",
+      "articlePath": "/autonomous-finops-quota-circuit-breaker/",
+      "language": "PowerShell",
+      "topics": [
+        "azure-api-management",
+        "azure-openai",
+        "cosmos-db",
+        "finops",
+        "powershell"
+      ],
+      "lastVerifiedAt": "2026-12-20T12:04:04Z",
+      "attestation": {
+        "verificationSuite": "16/16 Pester 6.x",
+        "kqlTelemetry": true,
+        "bicepOrEdgeIac": true,
+        "sbomAttested": true,
+        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
+        "license": "MIT"
+      }
+    },
+    {
+      "repoName": "az-autonomous-secretless-enforcer",
+      "githubUrl": "https://github.com/ShahradGH/az-autonomous-secretless-enforcer",
+      "title": "Autonomous Zero-Trust Secretless Workload Identity Enforcer",
+      "domain": "platform-governance",
+      "problemStatement": "Static client secrets and unrotated service-principal keys remain the #1 lateral-movement vector across hybrid CI/CD and multi-cloud enterprise estates.",
+      "architecturalConviction": "Continuously audit Entra ID app registrations via Microsoft Graph v2.x, quarantine non-compliant static credentials, and enforce OIDC Workload Identity Federation.",
+      "articlePath": "/autonomous-zero-trust-secretless-enforcer/",
+      "language": "PowerShell",
+      "topics": [
+        "cloud-security",
+        "entra-id",
+        "powershell",
+        "workload-identity",
+        "zero-trust"
+      ],
+      "lastVerifiedAt": "2026-12-20T11:59:54Z",
+      "attestation": {
+        "verificationSuite": "16/16 Pester 6.x",
+        "kqlTelemetry": true,
+        "bicepOrEdgeIac": true,
+        "sbomAttested": true,
+        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
+        "license": "MIT"
+      }
+    },
+    {
+      "repoName": "az-autonomous-storage-lifecycle-governor",
+      "githubUrl": "https://github.com/ShahradGH/az-autonomous-storage-lifecycle-governor",
+      "title": "Autonomous Vector Index Storage Lifecycle Governor",
+      "domain": "finops-economics",
+      "problemStatement": "Unbounded enterprise RAG vector indexes accumulate stale embeddings, driving runaway storage bills and degraded semantic retrieval precision.",
+      "architecturalConviction": "Automate vector-index tiering, cold-embedding tombstoning, and deterministic storage-cost pruning backed by KQL access-frequency telemetry.",
+      "articlePath": "/autonomous-vector-index-lifecycle-governor/",
+      "language": "PowerShell",
+      "topics": [
+        "adls-gen2",
+        "azure-storage",
+        "cloud-economics",
+        "finops",
+        "powershell"
+      ],
+      "lastVerifiedAt": "2026-12-27T10:18:36Z",
       "attestation": {
         "verificationSuite": "16/16 Pester 6.x",
         "kqlTelemetry": true,
@@ -237,7 +275,13 @@
       "architecturalConviction": "Pair Azure IoT edge foot-traffic telemetry with Microsoft Teams Shifts automation gated by deterministic labour-compliance rules.",
       "articlePath": "/autonomous-store-operations-task-allocator/",
       "language": "PowerShell",
-      "topics": ["azure-iot", "edge-computing", "powershell", "retail-tech", "workforce-management"],
+      "topics": [
+        "azure-iot",
+        "edge-computing",
+        "powershell",
+        "retail-tech",
+        "workforce-management"
+      ],
       "lastVerifiedAt": "2026-12-20T12:00:10Z",
       "attestation": {
         "verificationSuite": "16/16 Pester 6.x",
@@ -249,19 +293,77 @@
       }
     },
     {
-      "repoName": "alerasoul-cms",
-      "githubUrl": "https://github.com/ShahradGH/alerasoul-cms",
-      "title": "Zero-VPS Serverless Edge Portfolio & Publishing Engine",
-      "domain": "platform-governance",
-      "problemStatement": "Legacy CMS stacks impose origin VM patching toil, fragile plugin attack surfaces, and cloud lock-in.",
-      "architecturalConviction": "Run Payload CMS v3 on Cloudflare Workers, D1 SQLite, R2 object storage, Turnstile, and 300s edge HTML caching backed by a 4-target multi-cloud exit vault.",
-      "articlePath": "/colophon/",
-      "language": "TypeScript",
-      "topics": ["cloudflare-workers", "d1", "r2", "payload-cms", "zero-trust"],
-      "lastVerifiedAt": "2026-12-31T09:45:00Z",
+      "repoName": "az-avd-fslogix-multiregion-dr",
+      "githubUrl": "https://github.com/ShahradGH/az-avd-fslogix-multiregion-dr",
+      "title": "AVD Multi-Region FSLogix Profile Lock Contention & DR Harness",
+      "domain": "resilience-avd-dr",
+      "problemStatement": "Active-active or rapid multi-region Azure Virtual Desktop failovers suffer catastrophic SMB VHDX profile lock contention, leaving thousands of staff with temporary desktops.",
+      "architecturalConviction": "Decouple Azure Files replication health from host-pool failover via deterministic FSLogix lease verification and automated profile-container arbitration.",
+      "articlePath": "/avd-fslogix-multiregion-profile-locks/",
+      "language": "PowerShell",
+      "topics": [
+        "azure-files",
+        "azure-virtual-desktop",
+        "disaster-recovery",
+        "fslogix",
+        "powershell"
+      ],
+      "lastVerifiedAt": "2026-12-20T12:00:18Z",
       "attestation": {
-        "verificationSuite": "Vitest + TypeScript Strict",
-        "kqlTelemetry": false,
+        "verificationSuite": "16/16 Pester 6.x",
+        "kqlTelemetry": true,
+        "bicepOrEdgeIac": true,
+        "sbomAttested": true,
+        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
+        "license": "MIT"
+      }
+    },
+    {
+      "repoName": "az-finops-idle-infrastructure-scheduler",
+      "githubUrl": "https://github.com/ShahradGH/az-finops-idle-infrastructure-scheduler",
+      "title": "Autonomous FinOps Idle Non-Production Infrastructure Scheduler",
+      "domain": "finops-economics",
+      "problemStatement": "Non-production Azure subscriptions routinely consume 35% to 50% of monthly cloud spend while sitting idle overnight and over weekends without dependency-aware shutdown or human override controls.",
+      "architecturalConviction": "Automate topological warm-up and idle deallocation across non-production Azure estates using PowerShell 7.4+, Microsoft Graph v2.x Work IQ overrides, and FOCUS 1.0 cost attribution telemetry.",
+      "articlePath": "/finops-idle-infrastructure-dynamic-scheduler/",
+      "language": "PowerShell",
+      "topics": [
+        "aks",
+        "cloud-cost-optimization",
+        "finops",
+        "microsoft-teams",
+        "powershell"
+      ],
+      "lastVerifiedAt": "2026-12-20T12:04:18Z",
+      "attestation": {
+        "verificationSuite": "16/16 Pester 6.x",
+        "kqlTelemetry": true,
+        "bicepOrEdgeIac": true,
+        "sbomAttested": true,
+        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
+        "license": "MIT"
+      }
+    },
+    {
+      "repoName": "enterprise-agent-identity-graph",
+      "githubUrl": "https://github.com/ShahradGH/enterprise-agent-identity-graph",
+      "title": "Enterprise Agent Identity Graph & Authority Matrix",
+      "domain": "agentic-ai",
+      "problemStatement": "Unconstrained enterprise AI agents inherit broad service-principal rights, turning prompt injection or tool chaining into silent privilege escalation.",
+      "architecturalConviction": "Enforce Authority Before Capability via deterministic Microsoft Graph v2.x authority graphs, least-privilege Entra ID workload identities, and fail-closed tool execution scopes.",
+      "articlePath": "/authority-before-capability-enterprise-agent-identity-graph/",
+      "language": "PowerShell",
+      "topics": [
+        "azure-ai",
+        "entra-id",
+        "microsoft-graph",
+        "powershell",
+        "workload-identity"
+      ],
+      "lastVerifiedAt": "2026-12-20T12:06:24Z",
+      "attestation": {
+        "verificationSuite": "16/16 Pester 6.x",
+        "kqlTelemetry": true,
         "bicepOrEdgeIac": true,
         "sbomAttested": true,
         "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",

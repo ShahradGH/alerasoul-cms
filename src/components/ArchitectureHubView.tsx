@@ -63,7 +63,7 @@ function FallbackDarkTopologySvg({ title, domainLabel }: { title: string; domain
         Deterministic Guard
       </text>
       <text x="256" y="130" fill="#94a3b8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
-        Graph v2.x · Bicep IaC
+        PS 7.4+ · Graph v2.x
       </text>
 
       <line x1="400" y1="118" x2="436" y2="118" stroke="#10b981" strokeWidth="1.8" />
@@ -123,8 +123,9 @@ export function ArchitectureHubView({
         <div className="sov-section-eyebrow">Verified Technical Authority &amp; Clean-Room Engineering</div>
         <h1>6-Pillar Blueprints &amp; Quarterly Monographs</h1>
         <p>
-          Runnable reference repositories pairing production automation, Bicep/Edge IaC, KQL telemetry, interactive
-          dark-Azure topology zoom, and deterministic verification suites.
+          Runnable reference repositories pairing PowerShell 7.4+ &amp; Microsoft Graph v2.x automation,
+          Policy-as-Code guardrails, KQL telemetry, interactive dark-Azure topology zoom, and deterministic
+          verification suites.
         </p>
       </header>
 

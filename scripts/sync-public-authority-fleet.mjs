@@ -112,7 +112,7 @@ async function main() {
         'Clean-room enterprise cloud architecture problem solved with deterministic guardrails.',
       architecturalConviction:
         prev?.architecturalConviction ||
-        'Verified 6-Pillar reference architecture combining production automation, declarative IaC, KQL telemetry, and automated tests.',
+        'Verified 6-Pillar reference architecture combining PowerShell 7.4+ & Microsoft Graph v2.x automation, Policy-as-Code guardrails, KQL telemetry, and automated tests.',
       articlePath: prev?.articlePath ?? null,
       language: repo.language || prev?.language || 'PowerShell',
       topics: Array.isArray(repo.topics) && repo.topics.length > 0 ? repo.topics : prev?.topics || [],
