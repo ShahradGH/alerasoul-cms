@@ -117,7 +117,7 @@ export const EXECUTIVE_IDENTITY = {
   avatarPath: '/images/shahrad-executive-portrait-v4.png',
   portraitPath: '/images/shahrad-executive-portrait-v4.png',
   avatarThumbPath: '/images/shahrad-avatar-sm-v4.png',
-  conferencePhotoPath: '/images/shahrad-conference-stage-v4.png',
+  conferencePhotoPath: '/images/shahrad-conference-stage-v5.png',
 } as const
 
 export const FLAGSHIP_TRANSFORMATIONS: FlagshipTransformation[] = [
