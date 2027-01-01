@@ -26,9 +26,10 @@ Seeded in D1 `categories` table with deterministic IDs and WordPress-equivalent 
 
 | Category ID | Slug | Display Name | Archive Route |
 | :---: | :--- | :--- | :--- |
-| `1` | `enterprise-architecture` | Enterprise Architecture & AI | `/category/enterprise-architecture/` |
-| `2` | `personal` | Personal | `/category/personal/` |
-| `3` | `psychology` | Psychology | `/category/psychology/` |
+| `1` | `enterprise-architecture` | Cloud & Platform Architecture | `/category/enterprise-architecture/` |
+| `2` | `personal` | Field Notes & Career Craft | `/category/personal/` |
+| `3` | `psychology` | Business & Executive Psychology | `/category/psychology/` |
+| `4` | `ai-governance` | Enterprise AI & Agentic Systems | `/category/ai-governance/` |
 
 Clients may also verify IDs dynamically via `GET /api/categories?limit=20`.
 

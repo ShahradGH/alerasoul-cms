@@ -14,11 +14,11 @@
       "type": "object",
       "required": ["id", "name", "slug"],
       "properties": {
-        "id": { "type": "integer", "enum": [1, 2, 3] },
+        "id": { "type": "integer", "enum": [1, 2, 3, 4] },
         "name": { "type": "string" },
         "slug": {
           "type": "string",
-          "enum": ["enterprise-architecture", "personal", "psychology"]
+          "enum": ["enterprise-architecture", "personal", "psychology", "ai-governance"]
         }
       }
     },

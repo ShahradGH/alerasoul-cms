@@ -38,6 +38,7 @@ describe('Publishing Contract, RSS 2.0, Lexical, SEO & PaaS Guardrails', () => {
       'enterprise-architecture',
       'personal',
       'psychology',
+      'ai-governance',
     ])
     const md = fs.readFileSync(path.resolve(process.cwd(), 'docs/PUBLISHING-API-CONTRACT.md'), 'utf8')
     expect(md).toContain('Authorization: users API-Key')

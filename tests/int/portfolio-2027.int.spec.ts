@@ -454,6 +454,26 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     expect(container.textContent).not.toContain('09:45 UTC')
     expect(container.querySelector('svg.sov-card-svg-thumb')).toBeTruthy()
     expect(container.textContent).toContain('EXECUTIVE & BUSINESS DECISION LENS')
+    expect(container.textContent).toContain('Advisory Essay')
+
+    await act(async () => {
+      root.render(
+        React.createElement(PostCard, {
+          post: {
+            id: 502,
+            title: 'AI Gateway FinOps Semantic Cache',
+            slug: 'ai-gateway-finops',
+            publishedAt: '2026-12-01T07:45:00Z',
+            excerpt: 'Token governance in APIM and Foundry.',
+            githubRepoUrl: 'https://github.com/ShahradGH/ai-gateway-finops-semantic-cache',
+            categories: [{ id: 4, name: 'Enterprise AI & Agentic Systems', slug: 'ai-governance' }],
+            featuredImage: null,
+          },
+        }),
+      )
+    })
+    expect(container.textContent).toContain('MIT Repo + KQL')
+    expect(container.textContent).toContain('ENTERPRISE AI & AGENTIC SYSTEMS')
 
     await act(async () => {
       root.unmount()

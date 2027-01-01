@@ -27,27 +27,38 @@ export const metadata: Metadata = {
 export default async function JournalPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; s?: string }>
+  searchParams: Promise<{ page?: string; s?: string; proof?: string }>
 }) {
   const sp = await searchParams
   const page = Math.max(1, Number.parseInt(sp.page || '1', 10) || 1)
   const searchQuery = String(sp.s || '').trim().slice(0, 120)
+  const proofFilter = sp.proof === 'repo' || sp.proof === 'essay' ? sp.proof : 'all'
   const payload = await getPayload({ config: configPromise })
 
-  const where: Where = searchQuery
-    ? {
-        and: [
-          { status: { equals: 'published' } },
-          {
-            or: [
-              { title: { contains: searchQuery } },
-              { excerpt: { contains: searchQuery } },
-              { slug: { contains: searchQuery } },
-            ],
-          },
-        ],
-      }
-    : { status: { equals: 'published' } }
+  const clauses: Where[] = [{ status: { equals: 'published' } }]
+  if (searchQuery) {
+    clauses.push({
+      or: [
+        { title: { contains: searchQuery } },
+        { excerpt: { contains: searchQuery } },
+        { slug: { contains: searchQuery } },
+      ],
+    })
+  }
+  if (proofFilter === 'repo') {
+    clauses.push({ githubRepoUrl: { exists: true } })
+    clauses.push({ githubRepoUrl: { not_equals: '' } })
+  } else if (proofFilter === 'essay') {
+    clauses.push({
+      or: [
+        { githubRepoUrl: { exists: false } },
+        { githubRepoUrl: { equals: '' } },
+        { githubRepoUrl: { equals: null } },
+      ],
+    })
+  }
+
+  const where: Where = clauses.length === 1 ? clauses[0] : { and: clauses }
 
   const [postsRes, catsRes] = await Promise.all([
     payload.find({
@@ -70,10 +81,16 @@ export default async function JournalPage({
     catsRes.docs as unknown as CategoryDocLike[],
   )
   const posts = postsRes.docs as unknown as PostCardDoc[]
+  const buildJournalHref = (opts: { page?: number; proof?: string; s?: string }) => {
+    const params = new URLSearchParams()
+    if (opts.page && opts.page > 1) params.set('page', String(opts.page))
+    if (opts.s) params.set('s', opts.s)
+    if (opts.proof && opts.proof !== 'all') params.set('proof', opts.proof)
+    const qs = params.toString()
+    return qs ? `/journal/?${qs}` : '/journal/'
+  }
   const pageHref = (targetPage: number) =>
-    searchQuery
-      ? `/journal/?page=${targetPage}&s=${encodeURIComponent(searchQuery)}`
-      : `/journal/?page=${targetPage}`
+    buildJournalHref({ page: targetPage, s: searchQuery, proof: proofFilter })
 
   return (
     <div className="sov-journal-shell">
@@ -95,10 +112,11 @@ export default async function JournalPage({
           aria-label="Search advisories"
           maxLength={120}
         />
+        {proofFilter !== 'all' && <input type="hidden" name="proof" value={proofFilter} />}
         <button type="submit" className="sov-search-btn">
           Search
         </button>
-        {searchQuery && (
+        {(searchQuery || proofFilter !== 'all') && (
           <Link href="/journal/" className="sov-pill">
             Clear
           </Link>
@@ -106,8 +124,8 @@ export default async function JournalPage({
       </form>
 
       <div className="sov-filter-bar" aria-label="Category Filters">
-        <Link href="/journal/" className={`sov-pill${searchQuery ? '' : ' active'}`}>
-          All Advisories{searchQuery ? '' : ` (${postsRes.totalDocs})`}
+        <Link href="/journal/" className={`sov-pill${searchQuery || proofFilter !== 'all' ? '' : ' active'}`}>
+          All Advisories{searchQuery || proofFilter !== 'all' ? '' : ` (${postsRes.totalDocs})`}
         </Link>
         {visibleCategories.map(({ cat, count }) => (
           <Link key={String(cat.id)} href={`/category/${cat.slug}/`} className="sov-pill">
@@ -115,6 +133,27 @@ export default async function JournalPage({
             {count !== null ? ` (${count})` : ''}
           </Link>
         ))}
+      </div>
+
+      <div className="sov-filter-bar" aria-label="Evidence Format Filters" style={{ marginTop: '-10px' }}>
+        <Link
+          href={buildJournalHref({ s: searchQuery, proof: 'all' })}
+          className={`sov-pill${proofFilter === 'all' ? ' active' : ''}`}
+        >
+          All Formats
+        </Link>
+        <Link
+          href={buildJournalHref({ s: searchQuery, proof: 'repo' })}
+          className={`sov-pill${proofFilter === 'repo' ? ' active' : ''}`}
+        >
+          Runnable Repo Attached
+        </Link>
+        <Link
+          href={buildJournalHref({ s: searchQuery, proof: 'essay' })}
+          className={`sov-pill${proofFilter === 'essay' ? ' active' : ''}`}
+        >
+          Advisory Essays
+        </Link>
       </div>
 
       {searchQuery && (

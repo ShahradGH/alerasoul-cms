@@ -51,7 +51,7 @@ function CategoryEditorialSvg({ categorySlug, title }: { categorySlug: string; t
       <svg
         viewBox="0 0 480 210"
         role="img"
-        aria-label={`Practitioner reflection visual for ${title}`}
+        aria-label={`Field notes and career craft visual for ${title}`}
         className="sov-card-thumb sov-card-svg-thumb"
       >
         <rect width="480" height="210" fill="#070e20" />
@@ -61,10 +61,56 @@ function CategoryEditorialSvg({ categorySlug, title }: { categorySlug: string; t
           SA
         </text>
         <text x="24" y="34" fill="#38bdf8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-          PRACTITIONER REFLECTION
+          FIELD NOTES &amp; CAREER CRAFT
         </text>
         <text x="24" y="190" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-          20-Year Cloud &amp; Architecture Field Perspective
+          20-Year Practitioner Perspective · UK · EMEA · GCC
+        </text>
+      </svg>
+    )
+  }
+
+  if (categorySlug === 'ai-governance') {
+    return (
+      <svg
+        viewBox="0 0 480 210"
+        role="img"
+        aria-label={`Enterprise AI and agentic systems visual for ${title}`}
+        className="sov-card-thumb sov-card-svg-thumb"
+      >
+        <rect width="480" height="210" fill="#070e20" />
+        <circle cx="420" cy="36" r="88" fill="rgba(16,185,129,0.12)" />
+        <rect x="28" y="64" width="114" height="68" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
+        <text x="42" y="94" fill="#f8fafc" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="700">
+          Foundry
+        </text>
+        <text x="42" y="114" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+          Model · Tools
+        </text>
+
+        <line x1="142" y1="98" x2="182" y2="98" stroke="#10b981" strokeWidth="1.5" />
+        <rect x="182" y="64" width="116" height="68" rx="8" fill="#0f172a" stroke="#10b981" strokeWidth="1.2" />
+        <text x="196" y="94" fill="#f8fafc" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="700">
+          AI Gateway
+        </text>
+        <text x="196" y="114" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+          Guardrails · RAG
+        </text>
+
+        <line x1="298" y1="98" x2="338" y2="98" stroke="#f59e0b" strokeWidth="1.5" />
+        <rect x="338" y="64" width="114" height="68" rx="8" fill="#0f172a" stroke="#f59e0b" strokeWidth="1.2" />
+        <text x="352" y="94" fill="#f8fafc" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="700">
+          Refusal Gate
+        </text>
+        <text x="352" y="114" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+          Audit · Cap
+        </text>
+
+        <text x="28" y="34" fill="#34d399" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+          ENTERPRISE AI &amp; AGENTIC SYSTEMS
+        </text>
+        <text x="28" y="190" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+          Foundry · Multi-Agent Guardrails · RAG
         </text>
       </svg>
     )
@@ -74,7 +120,7 @@ function CategoryEditorialSvg({ categorySlug, title }: { categorySlug: string; t
     <svg
       viewBox="0 0 480 210"
       role="img"
-      aria-label={`Enterprise architecture advisory visual for ${title}`}
+      aria-label={`Cloud and platform architecture visual for ${title}`}
       className="sov-card-thumb sov-card-svg-thumb"
     >
       <rect width="480" height="210" fill="#070e20" />
@@ -93,7 +139,7 @@ function CategoryEditorialSvg({ categorySlug, title }: { categorySlug: string; t
         Control Plane
       </text>
       <text x="196" y="114" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        Policy · AI
+        Policy · DNS
       </text>
 
       <line x1="298" y1="98" x2="338" y2="98" stroke="#10b981" strokeWidth="1.5" />
@@ -106,10 +152,10 @@ function CategoryEditorialSvg({ categorySlug, title }: { categorySlug: string; t
       </text>
 
       <text x="28" y="34" fill="#38bdf8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-        ENTERPRISE ARCHITECTURE ADVISORY
+        CLOUD &amp; PLATFORM ARCHITECTURE
       </text>
       <text x="28" y="190" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        Cloud Foundations · Agentic Governance · FinOps
+        Cloud Foundations · Identity · FinOps · Resiliency
       </text>
     </svg>
   )
@@ -150,6 +196,18 @@ export function PostCard({ post }: { post: PostCardDoc }) {
               {cat.name}
             </Link>
           ))}
+          {post.githubRepoUrl ? (
+            <span
+              className="sov-cat-badge"
+              style={{ borderColor: 'rgba(16,185,129,0.45)', color: '#34d399' }}
+            >
+              MIT Repo + KQL
+            </span>
+          ) : (
+            <span className="sov-cat-badge" style={{ opacity: 0.82 }}>
+              Advisory Essay
+            </span>
+          )}
           {formattedDate && <span>{formattedDate}</span>}
           {post.readingTimeMinutes ? <span>&bull; {post.readingTimeMinutes} min read</span> : null}
         </div>
