@@ -9,7 +9,9 @@ import {
   DOSSIER_ERAS,
   DOSSIER_LENSES,
   EXECUTIVE_IDENTITY,
+  LEADERSHIP_OPERATING_MODEL,
   MICROSOFT_CREDENTIALS,
+  SECTOR_AND_REGULATORY_FOOTPRINT,
   SPEAKING_AND_COMMUNITY_LEDGER,
   filterEngagementsByLens,
   prioritiseKpisForLens,
@@ -81,12 +83,21 @@ export function ExecutiveDossierView({ initialLens = 'all' }: { initialLens?: st
             <a href={pdfDownloadUrl} className="sov-btn-primary" style={{ justifyContent: 'center', width: '100%' }}>
               Download {lensMeta.shortLabel} PDF &darr;
             </a>
-            <Link
-              href="/contact/?intent=executive-mandate"
+            <a
+              href={EXECUTIVE_IDENTITY.bookingPath}
+              target="_blank"
+              rel="noopener noreferrer"
               className="sov-btn-secondary"
               style={{ justifyContent: 'center', width: '100%' }}
             >
-              Direct Executive Inquiry &rarr;
+              Book a Calendar Slot &#8599;
+            </a>
+            <Link
+              href="/contact/?intent=executive-mandate"
+              className="sov-btn-ghost"
+              style={{ justifyContent: 'center', width: '100%' }}
+            >
+              Send Verified Message &rarr;
             </Link>
           </div>
 
@@ -165,6 +176,44 @@ export function ExecutiveDossierView({ initialLens = 'all' }: { initialLens?: st
                 ? 'Show compact 4-metric ribbon ↑'
                 : `View all ${orderedKpis.length} verified 20-year metrics (+${orderedKpis.length - 4}) ↓`}
             </button>
+          </div>
+        </section>
+
+        {/* How I Lead & Govern + 10-Sector & Regulatory Assurance Footprint */}
+        <section className="sov-dossier-section" aria-label="How I Lead and Govern">
+          <div className="sov-section-eyebrow">Executive Operating Model</div>
+          <h2 style={{ margin: '4px 0 16px 0' }}>How I Lead &amp; Govern</h2>
+          <div className="sov-operating-grid">
+            {LEADERSHIP_OPERATING_MODEL.map((pillar) => (
+              <div key={pillar.id} className="sov-operating-card">
+                <span className="sov-operating-num">{pillar.numeral}</span>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.summary}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="sov-dossier-footprint" aria-label="Industries and Regulatory Assurance">
+            <div>
+              <div className="sov-footprint-label">10 Regulated &amp; Global Sectors</div>
+              <div className="sov-tag-list" style={{ marginBottom: 0 }}>
+                {SECTOR_AND_REGULATORY_FOOTPRINT.sectors.map((sector) => (
+                  <span key={sector} className="sov-metric-pill">
+                    {sector}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="sov-footprint-label">Sovereign &amp; Compliance Assurance</div>
+              <div className="sov-tag-list" style={{ marginBottom: 0 }}>
+                {SECTOR_AND_REGULATORY_FOOTPRINT.frameworks.map((fw) => (
+                  <span key={fw} className="sov-badge-green">
+                    {fw}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 

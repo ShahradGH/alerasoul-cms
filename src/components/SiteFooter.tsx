@@ -12,6 +12,9 @@ export function SiteFooter() {
         <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
           <Link href="/colophon/">System Architecture &amp; Live Edge Telemetry</Link>
           <Link href="/privacy/">Privacy Policy</Link>
+          <a href="/book/" target="_blank" rel="noopener noreferrer">
+            Book a Slot
+          </a>
           <Link href="/contact/">Contact</Link>
           <Link href="/feed/" prefetch={false}>RSS Feed</Link>
           <a href="https://github.com/ShahradGH" target="_blank" rel="noopener noreferrer">

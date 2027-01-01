@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { getPayload, type Payload } from 'payload'
 import React from 'react'
 import { PostCard, type PostCardDoc } from '@/components/PostCard'
+import { buildSocialCardMetadata } from '@/lib/seo'
 import { slugifyTag } from '@/lib/tags'
 
 export const dynamic = 'force-dynamic'
@@ -58,16 +59,14 @@ export async function generateMetadata({
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://alerasoul.net').replace(/\/$/, '')
   const canonicalUrl = `${siteUrl}/tag/${slugifyTag(slug)}/`
 
+  const title = `#${displayTag} — Tag Archive`
+  const description = `Published technical advisories and architecture notes tagged ${displayTag}.`
+
   return {
-    title: `#${displayTag} — Tag Archive`,
-    description: `Published technical advisories and architecture notes tagged ${displayTag}.`,
+    title,
+    description,
     alternates: { canonical: canonicalUrl },
-    openGraph: {
-      title: `#${displayTag} — Tag Archive`,
-      description: `Published technical advisories and architecture notes tagged ${displayTag}.`,
-      url: canonicalUrl,
-      type: 'website',
-    },
+    ...buildSocialCardMetadata({ title, description, url: canonicalUrl }),
   }
 }
 
@@ -102,17 +101,17 @@ export default async function TagArchivePage({
 
   return (
     <>
-      <section className="sov-hero">
-        <div className="sov-hero-eyebrow">Tag Archive</div>
+      <header className="sov-page-intro">
+        <div className="sov-section-eyebrow">Tag Archive</div>
         <h1>#{displayTag}</h1>
         <p>
           Published engineering advisories, reference implementations, and architectural notes tagged with{' '}
           <strong>{displayTag}</strong>.
         </p>
-      </section>
+      </header>
 
       <div className="sov-filter-bar">
-        <Link href="/" className="sov-pill">
+        <Link href="/journal/" className="sov-pill">
           &larr; All Advisories
         </Link>
         <span className="sov-pill active">

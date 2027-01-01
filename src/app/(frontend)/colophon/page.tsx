@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { extractEdgeProofTelemetry } from '@/lib/colophon'
+import { buildSocialCardMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,6 +14,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://alerasoul.net/colophon/',
   },
+  ...buildSocialCardMetadata({
+    title: 'System Architecture & Live Edge Telemetry Colophon — Shahrad Alerasoul',
+    description:
+      'Factual engineering colophon proving how alerasoul.net operates on a Zero-VPS Cloudflare Workers, D1, R2, Zero-Trust, Hybrid PQC, and 4-Target Cloud Exit Vault architecture.',
+    url: 'https://alerasoul.net/colophon/',
+  }),
 }
 
 export default async function ColophonPage() {

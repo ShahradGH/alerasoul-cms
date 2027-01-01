@@ -41,6 +41,7 @@ export function buildLlmsTxt({
     `- Executive Dossier: ${cleanUrl}/dossier/`,
     `- 6-Pillar Blueprints & Topology Atlas: ${cleanUrl}/architecture/`,
     `- Quarterly Architecture Monographs: ${cleanUrl}/monographs/`,
+    `- Live Calendar Booking (Microsoft 365): ${cleanUrl}/book/`,
     `- Verified Contact (Cloudflare Turnstile): ${cleanUrl}/contact/`,
     `- LinkedIn: ${EXECUTIVE_IDENTITY.linkedinUrl}`,
     `- GitHub: ${EXECUTIVE_IDENTITY.githubUrl}`,

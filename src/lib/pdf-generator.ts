@@ -10,6 +10,7 @@
 import {
   ACADEMIC_FOUNDATION,
   CORE_EXPERTISE_DOMAINS,
+  DOSSIER_ERAS,
   DOSSIER_LENSES,
   EXECUTIVE_IDENTITY,
   MICROSOFT_CREDENTIALS,
@@ -135,6 +136,23 @@ class VectorPdfBuilder {
       `0 0.659 0.910 RG 1.1 w ${MARGIN_X} ${this.y.toFixed(2)} m ${(PAGE_WIDTH - MARGIN_X).toFixed(2)} ${this.y.toFixed(2)} l S`,
     )
     this.y -= 13
+  }
+
+  drawEraBanner(eraTitle: string, eraPeriod: string): void {
+    const boxH = 22
+    this.ensureSpace(boxH + 42)
+    this.y -= 4
+    const bottom = this.y - boxH
+    this.currentOps.push(
+      `0.059 0.090 0.165 rg ${MARGIN_X.toFixed(2)} ${bottom.toFixed(2)} ${CONTENT_WIDTH.toFixed(2)} ${boxH.toFixed(2)} re f`,
+    )
+    this.currentOps.push(
+      `0 0.659 0.910 rg ${MARGIN_X.toFixed(2)} ${bottom.toFixed(2)} 3.5 ${boxH.toFixed(2)} re f`,
+    )
+    const label = `${eraTitle}  (${eraPeriod})`
+    const clipped = label.length > 96 ? `${label.slice(0, 93)}...` : label
+    this.textLine(clipped, MARGIN_X + 10, bottom + 7.5, 8.6, 'F2', '0.973 0.980 0.988')
+    this.y = bottom - 12
   }
 
   drawParagraph(text: string, fontSize = 9.2, font: 'F1' | 'F2' | 'F3' = 'F1', color = '0.118 0.161 0.231', indent = 0): void {
@@ -308,7 +326,7 @@ export function generateExecutiveDossierPdf(rawLensId: string | DossierLensId = 
   doc.drawBanner(
     `${EXECUTIVE_IDENTITY.name} — ${lensMeta.label}`,
     EXECUTIVE_IDENTITY.headline,
-    `${EXECUTIVE_IDENTITY.locationRemit}  |  linkedin.com/in/shahradalerasoul  |  github.com/ShahradGH  |  alerasoul.net`,
+    `${EXECUTIVE_IDENTITY.locationRemit}  |  alerasoul.net/book  |  github.com/ShahradGH  |  linkedin.com/in/shahradalerasoul`,
   )
 
   doc.drawSectionHeading('Executive Profile & Remit')
@@ -324,25 +342,30 @@ export function generateExecutiveDossierPdf(rawLensId: string | DossierLensId = 
   }
 
   doc.drawSectionHeading(`Chronological Client & Enterprise Programmes (${engagements.length} Shown)`)
-  for (const item of engagements) {
-    doc.ensureSpace(64)
-    doc.drawParagraph(
-      `${item.programmeTitle}  (${item.period})`,
-      9.6,
-      'F2',
-      '0.039 0.067 0.157',
-    )
-    doc.drawParagraph(
-      `${item.clientSector}  |  ${item.roleAuthority}`,
-      8.4,
-      'F2',
-      '0 0.518 0.706',
-    )
-    doc.drawParagraph(item.scope, 8.6, 'F1', '0.278 0.333 0.412')
-    for (const outcome of item.outcomes) {
-      doc.drawBullet(outcome.lead, outcome.detail)
+  for (const era of DOSSIER_ERAS) {
+    const eraItems = engagements.filter((item) => item.eraId === era.id)
+    if (eraItems.length === 0) continue
+    doc.drawEraBanner(era.title, era.period)
+    for (const item of eraItems) {
+      doc.ensureSpace(64)
+      doc.drawParagraph(
+        `${item.programmeTitle}  (${item.period})`,
+        9.6,
+        'F2',
+        '0.039 0.067 0.157',
+      )
+      doc.drawParagraph(
+        `${item.clientSector}  |  ${item.roleAuthority}`,
+        8.4,
+        'F2',
+        '0 0.518 0.706',
+      )
+      doc.drawParagraph(item.scope, 8.6, 'F1', '0.278 0.333 0.412')
+      for (const outcome of item.outcomes) {
+        doc.drawBullet(outcome.lead, outcome.detail)
+      }
+      doc.drawParagraph(`Key Outcomes: ${item.keyMetrics.join(' · ')}`, 8.1, 'F3', '0.392 0.455 0.545')
     }
-    doc.drawParagraph(`Key Outcomes: ${item.keyMetrics.join(' · ')}`, 8.1, 'F3', '0.392 0.455 0.545')
   }
 
   doc.drawSectionHeading('Speaking, Open Source & Community Impact')
@@ -359,7 +382,7 @@ export function generateExecutiveDossierPdf(rawLensId: string | DossierLensId = 
     `${ACADEMIC_FOUNDATION.degree} — ${ACADEMIC_FOUNDATION.institution} (${ACADEMIC_FOUNDATION.period})`,
   )
   doc.drawParagraph(
-    'Direct Executive Channel: Verified contact via https://alerasoul.net/contact/ (Cloudflare Turnstile protected) or LinkedIn.',
+    'Direct Executive Channel: Book a live Microsoft 365 calendar slot via https://alerasoul.net/book/ or send a verified message via https://alerasoul.net/contact/ (Cloudflare Turnstile protected).',
     8.3,
     'F1',
     '0.392 0.455 0.545',

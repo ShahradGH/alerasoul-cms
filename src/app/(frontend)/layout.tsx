@@ -5,14 +5,47 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ThemeAndEnhancements } from '@/components/ThemeAndEnhancements'
 
+import { DEFAULT_OG_IMAGE_ALT, DEFAULT_OG_IMAGE_URL } from '@/lib/seo'
+
 export const metadata: Metadata = {
   metadataBase: new URL((process.env.NEXT_PUBLIC_SITE_URL || 'https://alerasoul.net').replace(/\/$/, '')),
   title: {
-    default: 'Shahrad Alerasoul — Sovereign Cloud & Enterprise Architecture',
+    default: 'Shahrad Alerasoul — Principal Cloud, Platform & Enterprise AI Architecture Leader',
     template: '%s | Shahrad Alerasoul',
   },
   description:
-    'Principal Azure Infrastructure Architect — Sovereign Cloud Platforms, AI Control Planes, Microsoft Graph v2.x & Deterministic Verification.',
+    '20-year executive architecture portfolio & full-reference client dossier: £300M+ cloud & AI spend governed, £35M+ verified savings, 100+ organisations transformed across UK, EMEA & GCC.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'Shahrad Alerasoul',
+    locale: 'en_GB',
+    url: 'https://alerasoul.net/',
+    title: 'Shahrad Alerasoul — Principal Cloud, Platform & Enterprise AI Architecture Leader',
+    description:
+      '20-year executive architecture portfolio & full-reference client dossier: £300M+ cloud & AI spend governed, £35M+ verified savings, 100+ organisations transformed across UK, EMEA & GCC.',
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: DEFAULT_OG_IMAGE_ALT,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Shahrad Alerasoul — Principal Cloud, Platform & Enterprise AI Architecture Leader',
+    description:
+      '20-year executive architecture portfolio & full-reference client dossier: £300M+ cloud & AI spend governed, £35M+ verified savings, 100+ organisations transformed across UK, EMEA & GCC.',
+    images: [DEFAULT_OG_IMAGE_URL],
+  },
   alternates: {
     types: {
       'application/rss+xml': 'https://alerasoul.net/feed/',

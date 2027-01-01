@@ -2351,3 +2351,436 @@ h3:hover .sov-anchor-link {
   gap: 16px;
   flex-wrap: wrap;
 }
+
+/* ============================================================================
+   Wave 2 Executive Portfolio Enhancements — Flagship Transformations,
+   Dark Spotlight Remit Band, M365 Bookings, Article Byline & Mobile Drawer
+   ============================================================================ */
+
+.sov-header-book-btn {
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--sov-sky) !important;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.sov-header-book-btn:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--sov-sky);
+}
+
+[data-theme='light'] .sov-header-book-btn {
+  color: #0369a1 !important;
+  border-color: rgba(2, 132, 199, 0.35);
+  background: rgba(2, 132, 199, 0.08);
+}
+
+.sov-header-mobile-controls {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.sov-mobile-book-pill {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+.sov-mobile-menu-btn {
+  background: transparent;
+  border: 1px solid var(--sov-border);
+  color: var(--sov-text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sov-mobile-drawer {
+  width: 100%;
+  padding-top: 14px;
+  margin-top: 10px;
+  border-top: 1px solid var(--sov-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sov-mobile-nav-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sov-mobile-nav-link {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sov-text);
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid transparent;
+}
+
+.sov-mobile-nav-link.active {
+  color: var(--sov-sky);
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.sov-mobile-drawer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Flagship Transformations 2x2 Bento Grid */
+.sov-flagship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sov-flagship-card {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-top: 3px solid var(--sov-cyan);
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: var(--sov-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sov-flagship-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sov-sky);
+}
+
+.sov-flagship-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sov-flagship-metric {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0a1128;
+  background: var(--sov-cyan);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sov-flagship-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.sov-flagship-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--sov-text-muted);
+}
+
+.sov-flagship-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--sov-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Dark Spotlight Contrast Band (2027 Executive Remit & Sector Matrix) */
+.sov-spotlight-band {
+  background: linear-gradient(155deg, #060c1d 0%, #0a132c 60%, #0c1a38 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 20px;
+  padding: 36px 34px;
+  color: #f8fafc;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+}
+
+.sov-spotlight-band h2,
+.sov-spotlight-band h3 {
+  color: #f8fafc;
+}
+
+.sov-remit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.sov-remit-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sov-remit-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sov-remit-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.sov-footprint-matrix {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.sov-footprint-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sov-footprint-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #38bdf8;
+}
+
+.sov-footprint-pill {
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.sov-handshake-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Dossier Operating Model & Sector Footprint */
+.sov-operating-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sov-operating-card {
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.sov-operating-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--sov-cyan);
+}
+
+.sov-operating-card h3 {
+  margin: 6px 0 8px 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.sov-operating-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: var(--sov-text-muted);
+}
+
+.sov-dossier-footprint {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sov-border);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+}
+
+/* Above-the-Fold Article Executive Byline & Related Shelf */
+.sov-article-byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin: 18px 0 14px 0;
+  border-radius: 12px;
+  background: var(--sov-surface);
+  border: 1px solid var(--sov-border);
+}
+
+.sov-byline-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sov-byline-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--sov-cyan);
+  flex-shrink: 0;
+}
+
+.sov-byline-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--sov-text);
+}
+
+.sov-byline-role {
+  font-size: 0.8rem;
+  color: var(--sov-text-muted);
+  margin-top: 2px;
+}
+
+.sov-byline-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sov-byline-book {
+  border-color: rgba(56, 189, 248, 0.42);
+  color: var(--sov-sky) !important;
+  font-size: 0.8rem;
+}
+
+.sov-related-shelf {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid var(--sov-border);
+}
+
+/* M365 Calendar Booking Card (/contact/) */
+.sov-booking-card {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #071026 0%, #0d1b3a 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #f8fafc;
+}
+
+.sov-booking-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #34d399;
+}
+
+.sov-booking-card h2 {
+  margin: 8px 0 6px 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.sov-booking-card p {
+  margin: 0 0 14px 0;
+  font-size: 0.84rem;
+  line-height: 1.56;
+  color: #cbd5e1;
+}
+
+/* Blueprint Card Click-to-Zoom Overlay (/architecture/) */
+.sov-visual-bp-zoom-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: #070e20;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.sov-zoom-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(10, 17, 40, 0.84);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 920px) {
+  .sov-desktop-only {
+    display: none !important;
+  }
+  .sov-header-mobile-controls {
+    display: inline-flex;
+  }
+  .sov-header-glass {
+    padding: 8px 12px;
+    border-radius: 18px;
+  }
+  .sov-flagship-grid,
+  .sov-remit-grid,
+  .sov-footprint-matrix,
+  .sov-operating-grid,
+  .sov-dossier-footprint {
+    grid-template-columns: 1fr;
+  }
+  .sov-spotlight-band {
+    padding: 24px 20px;
+  }
+}

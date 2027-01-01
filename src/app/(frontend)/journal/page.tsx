@@ -4,6 +4,8 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import React from 'react'
 import { PostCard, type PostCardDoc } from '@/components/PostCard'
+import { filterNonEmptyCategories, type CategoryDocLike } from '@/lib/categories'
+import { buildSocialCardMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,6 +16,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://alerasoul.net/journal/',
   },
+  ...buildSocialCardMetadata({
+    title: 'Architecture & Executive Advisory Journal — Shahrad Alerasoul',
+    description:
+      'Searchable deep-dive essays, failure-mode analyses, KQL telemetry runbooks, and enterprise AI governance advisories authored by Shahrad Alerasoul.',
+    url: 'https://alerasoul.net/journal/',
+  }),
 }
 
 export default async function JournalPage({
@@ -57,6 +65,10 @@ export default async function JournalPage({
     }),
   ])
 
+  const visibleCategories = await filterNonEmptyCategories(
+    payload,
+    catsRes.docs as unknown as CategoryDocLike[],
+  )
   const posts = postsRes.docs as unknown as PostCardDoc[]
   const pageHref = (targetPage: number) =>
     searchQuery
@@ -97,9 +109,10 @@ export default async function JournalPage({
         <Link href="/journal/" className={`sov-pill${searchQuery ? '' : ' active'}`}>
           All Advisories{searchQuery ? '' : ` (${postsRes.totalDocs})`}
         </Link>
-        {catsRes.docs.map((cat) => (
+        {visibleCategories.map(({ cat, count }) => (
           <Link key={String(cat.id)} href={`/category/${cat.slug}/`} className="sov-pill">
             {cat.name}
+            {count !== null ? ` (${count})` : ''}
           </Link>
         ))}
       </div>

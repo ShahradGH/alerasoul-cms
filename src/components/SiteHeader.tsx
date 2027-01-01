@@ -31,6 +31,7 @@ const NAV_ITEMS = [
 
 export function SiteHeader() {
   const pathname = usePathname() || '/'
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof document !== 'undefined') {
       return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
@@ -55,8 +56,13 @@ export function SiteHeader() {
 
   return (
     <header className="sov-header-wrap">
-      <div className="sov-header-glass">
-        <Link href="/" className="sov-brand-identity" aria-label="Shahrad Alerasoul — Portfolio Home">
+      <div className={`sov-header-glass${mobileMenuOpen ? ' is-menu-open' : ''}`}>
+        <Link
+          href="/"
+          className="sov-brand-identity"
+          aria-label="Shahrad Alerasoul — Portfolio Home"
+          onClick={() => setMobileMenuOpen(false)}
+        >
           <img
             src={EXECUTIVE_IDENTITY.avatarThumbPath}
             alt={EXECUTIVE_IDENTITY.name}
@@ -70,7 +76,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="sov-nav-pills" aria-label="Primary Navigation">
+        <nav className="sov-nav-pills sov-desktop-only" aria-label="Primary Navigation">
           {NAV_ITEMS.map((item) => {
             const active = item.match(pathname)
             return (
@@ -86,7 +92,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="sov-header-actions">
+        <div className="sov-header-actions sov-desktop-only">
           <button
             type="button"
             className="sov-header-theme-btn"
@@ -97,10 +103,89 @@ export function SiteHeader() {
           >
             {theme === 'dark' ? 'Light' : 'Dark'}
           </button>
+          <a
+            href={EXECUTIVE_IDENTITY.bookingPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sov-header-book-btn"
+          >
+            Book a Slot
+          </a>
           <Link href="/contact/" className="sov-header-cta">
             Get in Touch
           </Link>
         </div>
+
+        {/* Compact Single-Row Mobile Controls (< 920px) */}
+        <div className="sov-header-mobile-controls">
+          <a
+            href={EXECUTIVE_IDENTITY.bookingPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sov-header-cta sov-mobile-book-pill"
+          >
+            Book
+          </a>
+          <button
+            type="button"
+            className="sov-mobile-menu-btn"
+            aria-expanded={mobileMenuOpen}
+            aria-label="Toggle navigation menu"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+          >
+            {mobileMenuOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="sov-mobile-drawer" role="region" aria-label="Mobile Navigation Menu">
+            <nav className="sov-mobile-nav-list" aria-label="Mobile Primary Navigation">
+              {NAV_ITEMS.map((item) => {
+                const active = item.match(pathname)
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`sov-mobile-nav-link${active ? ' active' : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
+            </nav>
+            <div className="sov-mobile-drawer-actions">
+              <a
+                href={EXECUTIVE_IDENTITY.bookingPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sov-btn-primary"
+                style={{ justifyContent: 'center' }}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Book a Calendar Slot &#8599;
+              </a>
+              <Link
+                href="/contact/"
+                className="sov-btn-secondary"
+                style={{ justifyContent: 'center' }}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Get in Touch &rarr;
+              </Link>
+              <button
+                type="button"
+                className="sov-header-theme-btn"
+                onClick={toggleTheme}
+                aria-label="Toggle colour theme"
+                suppressHydrationWarning
+              >
+                Theme: {theme === 'dark' ? 'Switch to Light' : 'Switch to Dark'}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   )

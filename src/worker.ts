@@ -74,6 +74,19 @@ const workerHandler = {
       return applySecurityHeaders(edgeResp)
     }
 
+    // Payload CMS /api/media/file/* route handles GET only; serve HEAD cleanly for social crawlers
+    const reqUrl = new URL(request.url)
+    if (request.method === 'HEAD' && reqUrl.pathname.startsWith('/api/media/file/')) {
+      const getReq = new Request(request.url, { method: 'GET', headers: request.headers })
+      const rawHeadResponse = await openNextHandler.fetch(getReq, env, ctx)
+      const securedHead = applySecurityHeaders(rawHeadResponse)
+      return new Response(null, {
+        status: securedHead.status,
+        statusText: securedHead.statusText,
+        headers: securedHead.headers,
+      })
+    }
+
     const canCache = isPublicEdgeCacheCandidate(request)
     const edgeCache = canCache ? getDefaultEdgeCache() : null
     const cacheKey = canCache ? buildEdgeCacheKey(request.url) : null

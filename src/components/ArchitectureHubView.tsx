@@ -102,8 +102,10 @@ export function ArchitectureHubView({
   deckVaultEnabled: boolean
   verificationSummary: VerificationSummary
 }) {
+  const showDecksTab = deckVaultEnabled && decks.length > 0
+  const showTopologiesTab = initialTab === 'topologies'
   const safeInitialTab: ArchitectureTabId =
-    initialTab === 'decks' && !deckVaultEnabled ? 'blueprints' : initialTab
+    initialTab === 'decks' && !showDecksTab ? 'blueprints' : initialTab
   const [activeTab, setActiveTab] = useState<ArchitectureTabId>(safeInitialTab)
   const [activeDomain, setActiveDomain] = useState<BlueprintDomainId>('all')
   const [zoomedTopology, setZoomedTopology] = useState<TopologyItem | null>(null)
@@ -119,14 +121,14 @@ export function ArchitectureHubView({
     <div className="sov-arch-shell">
       <header className="sov-page-intro">
         <div className="sov-section-eyebrow">Verified Technical Authority &amp; Clean-Room Engineering</div>
-        <h1>Blueprints, Topologies &amp; Monographs</h1>
+        <h1>6-Pillar Blueprints &amp; Quarterly Monographs</h1>
         <p>
-          Runnable 6-Pillar reference repositories pairing production automation, Bicep/Edge IaC, KQL telemetry, and
-          deterministic verification suites.
+          Runnable reference repositories pairing production automation, Bicep/Edge IaC, KQL telemetry, interactive
+          dark-Azure topology zoom, and deterministic verification suites.
         </p>
       </header>
 
-      {/* Single-line sleek status ticker replacing 4 heavy green boxes */}
+      {/* Single-line sleek status ticker */}
       <div className="sov-status-ticker" aria-label="Continuous Verification and PQC Ledger">
         <span className="sov-status-dot" aria-hidden="true" />
         <span>
@@ -156,15 +158,17 @@ export function ArchitectureHubView({
         >
           6-Pillar Blueprints ({blueprints.length})
         </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'topologies'}
-          className={`sov-pill sov-lens-btn${activeTab === 'topologies' ? ' active' : ''}`}
-          onClick={() => setActiveTab('topologies')}
-        >
-          Dark Azure Topology Atlas ({topologies.length})
-        </button>
+        {showTopologiesTab && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'topologies'}
+            className={`sov-pill sov-lens-btn${activeTab === 'topologies' ? ' active' : ''}`}
+            onClick={() => setActiveTab('topologies')}
+          >
+            Dark Azure Topology Atlas ({topologies.length})
+          </button>
+        )}
         <button
           type="button"
           role="tab"
@@ -174,7 +178,7 @@ export function ArchitectureHubView({
         >
           Quarterly Monographs ({monographs.length})
         </button>
-        {deckVaultEnabled && (
+        {showDecksTab && (
           <button
             type="button"
             role="tab"
@@ -207,14 +211,35 @@ export function ArchitectureHubView({
           {filteredBlueprints.map((bp) => (
             <article key={bp.repoName} className="sov-visual-bp-card">
               <div className="sov-visual-bp-media">
-                {bp.stencilImageUrl ? (
-                  <img src={bp.stencilImageUrl} alt={bp.title} className="sov-bp-visual-img" />
-                ) : (
-                  <FallbackDarkTopologySvg
-                    title={bp.title}
-                    domainLabel={domainLabelMap.get(bp.domain) || bp.domain}
-                  />
-                )}
+                <button
+                  type="button"
+                  className="sov-visual-bp-zoom-btn"
+                  onClick={() =>
+                    setZoomedTopology({
+                      id: `bp-${bp.repoName}`,
+                      title: bp.title,
+                      domain: bp.domain,
+                      caption: bp.architecturalConviction,
+                      imageUrl: bp.stencilImageUrl || null,
+                      articlePath: bp.articlePath,
+                      githubUrl: bp.githubUrl,
+                      topics: bp.topics,
+                    })
+                  }
+                  aria-label={`Inspect topology diagram for ${bp.title}`}
+                >
+                  {bp.stencilImageUrl ? (
+                    <img src={bp.stencilImageUrl} alt={bp.title} className="sov-bp-visual-img" />
+                  ) : (
+                    <FallbackDarkTopologySvg
+                      title={bp.title}
+                      domainLabel={domainLabelMap.get(bp.domain) || bp.domain}
+                    />
+                  )}
+                  <span className="sov-zoom-badge" aria-hidden="true">
+                    Zoom Diagram &#x2922;
+                  </span>
+                </button>
               </div>
               <div className="sov-visual-bp-body">
                 <div className="sov-card-meta">
@@ -338,47 +363,40 @@ export function ArchitectureHubView({
         </section>
       )}
 
-      {activeTab === 'decks' && deckVaultEnabled && (
+      {activeTab === 'decks' && showDecksTab && (
         <section className="sov-visual-bp-grid" aria-label="16:9 Executive Briefing Decks Vault">
-          {decks.length === 0 ? (
-            <div className="sov-panel-card">
-              No companion 16:9 briefing decks have been attached yet. Decks appear automatically whenever published
-              advisories include companion slides.
-            </div>
-          ) : (
-            decks.map((deck) => (
-              <article key={deck.id} className="sov-visual-bp-card">
-                {deck.previewImageUrl && (
-                  <div className="sov-visual-bp-media">
-                    <img src={deck.previewImageUrl} alt={deck.title} className="sov-bp-visual-img" />
-                  </div>
-                )}
-                <div className="sov-visual-bp-body">
-                  <div className="sov-card-meta">
-                    <span className="sov-cat-badge">16:9 Executive Pack</span>
-                    {deck.publishedAt && <span>{formatIsoDate(deck.publishedAt)}</span>}
-                  </div>
-                  <h3>{deck.title}</h3>
-                  <p>{deck.summary}</p>
-                  <div className="sov-visual-bp-links">
-                    {deck.deckPdfUrl && (
-                      <a
-                        href={deck.deckPdfUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="sov-inline-link"
-                      >
-                        Deck PDF &darr;
-                      </a>
-                    )}
-                    <Link href={deck.articlePath} className="sov-inline-link">
-                      Advisory &rarr;
-                    </Link>
-                  </div>
+          {decks.map((deck) => (
+            <article key={deck.id} className="sov-visual-bp-card">
+              {deck.previewImageUrl && (
+                <div className="sov-visual-bp-media">
+                  <img src={deck.previewImageUrl} alt={deck.title} className="sov-bp-visual-img" />
                 </div>
-              </article>
-            ))
-          )}
+              )}
+              <div className="sov-visual-bp-body">
+                <div className="sov-card-meta">
+                  <span className="sov-cat-badge">16:9 Executive Pack</span>
+                  {deck.publishedAt && <span>{formatIsoDate(deck.publishedAt)}</span>}
+                </div>
+                <h3>{deck.title}</h3>
+                <p>{deck.summary}</p>
+                <div className="sov-visual-bp-links">
+                  {deck.deckPdfUrl && (
+                    <a
+                      href={deck.deckPdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="sov-inline-link"
+                    >
+                      Deck PDF &darr;
+                    </a>
+                  )}
+                  <Link href={deck.articlePath} className="sov-inline-link">
+                    Advisory &rarr;
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
         </section>
       )}
 

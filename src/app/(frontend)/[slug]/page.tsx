@@ -4,12 +4,20 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import React from 'react'
-import { formatUtcEditorialDate, resolveMediaPublicUrl, type MediaLike } from '@/lib/media-url'
+import {
+  formatUtcEditorialDate,
+  maskSiloMediaUrlsInHtml,
+  resolveMediaPublicUrl,
+  type MediaLike,
+} from '@/lib/media-url'
 import { renderLexicalToHtml } from '@/lib/lexical-render'
 import { slugifyTag } from '@/lib/tags'
 import { computeReadingMetrics } from '@/lib/zero-leak'
 import { ShareAndAuthor } from '@/components/ShareAndAuthor'
+import { PostCard, type PostCardDoc } from '@/components/PostCard'
+import { EXECUTIVE_IDENTITY } from '@/data/executive-dossier'
 import { isDeckVaultEnabled } from '@/lib/blueprints'
+import { DEFAULT_OG_IMAGE_ALT, DEFAULT_OG_IMAGE_URL } from '@/lib/seo'
 import type { Category } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'
@@ -46,6 +54,7 @@ export async function generateMetadata({
     const canonicalUrl = `${siteUrl}/${post.slug}/`
     const featuredUrl = resolveMediaPublicUrl(post.featuredImage as MediaLike | null)
     const featuredAbsUrl = toAbsoluteUrl(featuredUrl, siteUrl)
+    const ogImageUrl = featuredAbsUrl || DEFAULT_OG_IMAGE_URL
 
     return {
       title,
@@ -61,13 +70,17 @@ export async function generateMetadata({
         publishedTime: post.publishedAt || post.createdAt || undefined,
         modifiedTime: post.updatedAt || undefined,
         authors: ['Shahrad Alerasoul'],
-        ...(featuredAbsUrl ? { images: [{ url: featuredAbsUrl, alt: title }] } : {}),
+        images: [
+          featuredAbsUrl
+            ? { url: featuredAbsUrl, alt: title }
+            : { url: ogImageUrl, width: 1200, height: 630, alt: DEFAULT_OG_IMAGE_ALT },
+        ],
       },
       twitter: {
-        card: featuredAbsUrl ? 'summary_large_image' : 'summary',
+        card: 'summary_large_image',
         title,
         description,
-        ...(featuredAbsUrl ? { images: [featuredAbsUrl] } : {}),
+        images: [ogImageUrl],
       },
     }
   }
@@ -93,11 +106,13 @@ export async function generateMetadata({
         description,
         url: canonicalUrl,
         type: 'website',
+        images: [{ url: DEFAULT_OG_IMAGE_URL, width: 1200, height: 630, alt: DEFAULT_OG_IMAGE_ALT }],
       },
       twitter: {
-        card: 'summary',
+        card: 'summary_large_image',
         title,
         description,
+        images: [DEFAULT_OG_IMAGE_URL],
       },
     }
   }
@@ -126,7 +141,8 @@ export default async function SlugPage({
   const post = postRes.docs[0]
 
   if (post) {
-    const htmlBody = post.legacyHtml || renderLexicalToHtml(post.content)
+    const rawHtmlBody = post.legacyHtml || renderLexicalToHtml(post.content)
+    const htmlBody = maskSiloMediaUrlsInHtml(rawHtmlBody)
     const { wordCount, readingTimeMinutes } = computeReadingMetrics(htmlBody)
     const finalReadingMins = post.readingTimeMinutes || readingTimeMinutes
     const formattedDate = formatUtcEditorialDate(post.publishedAt || post.createdAt)
@@ -137,6 +153,27 @@ export default async function SlugPage({
     const tags = Array.isArray(post.tags)
       ? post.tags.filter((t): t is { tag: string; id?: string | null } => Boolean(t?.tag && slugifyTag(t.tag)))
       : []
+
+    let relatedPosts: PostCardDoc[] = []
+    try {
+      const relatedRes = await payload.find({
+        collection: 'posts',
+        where: {
+          and: [
+            { status: { equals: 'published' } },
+            { slug: { not_equals: post.slug } },
+          ],
+        },
+        sort: '-publishedAt',
+        limit: 3,
+        depth: 1,
+      })
+      relatedPosts = (relatedRes.docs as unknown as PostCardDoc[])
+        .filter((doc) => doc && doc.slug && doc.slug !== post.slug)
+        .slice(0, 3)
+    } catch {
+      relatedPosts = []
+    }
 
     const canonicalUrl = `${siteUrl}/${post.slug}/`
     const jsonLd = {
@@ -159,7 +196,11 @@ export default async function SlugPage({
         url: siteUrl,
       },
       description: post.excerpt || '',
-      ...(featuredUrl ? { image: featuredUrl.startsWith('http') ? featuredUrl : `${siteUrl}${featuredUrl}` } : {}),
+      image: featuredUrl
+        ? featuredUrl.startsWith('http')
+          ? featuredUrl
+          : `${siteUrl}${featuredUrl}`
+        : DEFAULT_OG_IMAGE_URL,
     }
 
     const bodyAlreadyShowsRepo = Boolean(
@@ -167,117 +208,176 @@ export default async function SlugPage({
     )
 
     return (
-      <article className="sov-article-shell ast-single-post">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <header className="sov-article-header">
-          <div className="sov-card-meta">
-            {categories.map((cat) => (
-              <Link key={String(cat.id)} href={`/category/${cat.slug}/`} className="sov-cat-badge">
-                {cat.name}
-              </Link>
-            ))}
-            {formattedDate && <span>Published {formattedDate}</span>}
-          </div>
-          <h1 className="sov-article-title">{post.title}</h1>
-          <div className="sov-reading-badge">
-            <span>Sovereign Advisory</span>
-            <span>&bull;</span>
-            <span>
-              {finalReadingMins} min read ({wordCount.toLocaleString('en-GB')} words)
-            </span>
-          </div>
-          {tags.length > 0 && (
-            <div className="sov-tag-list" aria-label="Article Tags">
-              {tags.map((item, idx) => (
-                <Link
-                  key={item.id || `${slugifyTag(item.tag)}-${idx}`}
-                  href={`/tag/${slugifyTag(item.tag)}/`}
-                  className="sov-tag-pill"
-                >
-                  #{item.tag}
+      <>
+        <article className="sov-article-shell ast-single-post">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          />
+          <header className="sov-article-header">
+            <div className="sov-card-meta">
+              {categories.map((cat) => (
+                <Link key={String(cat.id)} href={`/category/${cat.slug}/`} className="sov-cat-badge">
+                  {cat.name}
                 </Link>
               ))}
+              {formattedDate && <span>Published {formattedDate}</span>}
             </div>
-          )}
-        </header>
+            <h1 className="sov-article-title">{post.title}</h1>
 
-        {post.audioBriefingUrl && (
-          <div className="sov-audio-briefing-bar" aria-label="Executive Audio Briefing">
-            <div className="sov-audio-briefing-top">
-              <strong>Executive Audio Briefing (Author&apos;s Voice)</strong>
-              {post.audioDurationSeconds ? (
-                <span className="sov-metric-pill">
-                  {Math.max(1, Math.round(post.audioDurationSeconds / 60))} min listen
-                </span>
-              ) : null}
-            </div>
-            <audio controls preload="none" src={post.audioBriefingUrl} style={{ width: '100%' }} />
-          </div>
-        )}
-
-        {featuredUrl && !htmlBody.includes(featuredUrl) && (
-          <figure style={{ margin: '0 0 28px 0' }}>
-            <img
-              src={featuredUrl}
-              alt={
-                typeof post.featuredImage === 'object' && post.featuredImage?.alt
-                  ? post.featuredImage.alt
-                  : post.title
-              }
-              style={{ width: '100%', borderRadius: '12px', boxShadow: 'var(--sov-shadow)' }}
-            />
-          </figure>
-        )}
-
-        {post.githubRepoUrl && !bodyAlreadyShowsRepo && (
-          <div
-            style={{
-              background: 'linear-gradient(135deg,#0a1128 0%,#0f172a 100%)',
-              color: '#f8fafc',
-              padding: '18px 22px',
-              borderRadius: '10px',
-              borderLeft: '4px solid #00a8e8',
-              margin: '0 0 28px 0',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px',
-            }}
-          >
-            <span style={{ fontSize: '0.94rem', color: '#e2e8f0' }}>
-              <strong>Verified Code &amp; Deterministic Test Suite:</strong>
-            </span>
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              {isDeckVaultEnabled() && post.keynoteDeckUrl && (
+            {/* Above-the-fold Executive Byline Bar for LinkedIn & Search Arrivals */}
+            <div className="sov-article-byline" aria-label="Author Executive Profile">
+              <div className="sov-byline-identity">
+                <img
+                  src={EXECUTIVE_IDENTITY.avatarThumbPath}
+                  alt={EXECUTIVE_IDENTITY.name}
+                  width={44}
+                  height={44}
+                  className="sov-byline-avatar"
+                />
+                <div>
+                  <div className="sov-byline-name">{EXECUTIVE_IDENTITY.name}</div>
+                  <div className="sov-byline-role">
+                    Principal Cloud, Platform &amp; Enterprise AI Leader (&pound;300M+ Estates Governed)
+                  </div>
+                </div>
+              </div>
+              <div className="sov-byline-actions">
+                <Link href="/dossier/" className="sov-inline-link">
+                  20-Year Dossier &rarr;
+                </Link>
                 <a
-                  href={post.keynoteDeckUrl}
+                  href={EXECUTIVE_IDENTITY.bookingPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="sov-btn-secondary"
+                  className="sov-pill sov-byline-book"
                 >
-                  16:9 Executive Briefing Deck (PDF) &darr;
+                  Book a Slot &#8599;
                 </a>
-              )}
-              <a
-                href={post.githubRepoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sov-github-btn"
-              >
-                View GitHub Repository &rarr;
-              </a>
+              </div>
             </div>
-          </div>
+
+            <div className="sov-reading-badge">
+              <span>Sovereign Advisory</span>
+              <span>&bull;</span>
+              <span>
+                {finalReadingMins} min read ({wordCount.toLocaleString('en-GB')} words)
+              </span>
+            </div>
+            {tags.length > 0 && (
+              <div className="sov-tag-list" aria-label="Article Tags">
+                {tags.map((item, idx) => (
+                  <Link
+                    key={item.id || `${slugifyTag(item.tag)}-${idx}`}
+                    href={`/tag/${slugifyTag(item.tag)}/`}
+                    className="sov-tag-pill"
+                  >
+                    #{item.tag}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </header>
+
+          {post.audioBriefingUrl && (
+            <div className="sov-audio-briefing-bar" aria-label="Executive Audio Briefing">
+              <div className="sov-audio-briefing-top">
+                <strong>Executive Audio Briefing (Author&apos;s Voice)</strong>
+                {post.audioDurationSeconds ? (
+                  <span className="sov-metric-pill">
+                    {Math.max(1, Math.round(post.audioDurationSeconds / 60))} min listen
+                  </span>
+                ) : null}
+              </div>
+              <audio controls preload="none" src={post.audioBriefingUrl} style={{ width: '100%' }} />
+            </div>
+          )}
+
+          {featuredUrl && !htmlBody.includes(featuredUrl) && (
+            <figure style={{ margin: '0 0 28px 0' }}>
+              <img
+                src={featuredUrl}
+                alt={
+                  typeof post.featuredImage === 'object' && post.featuredImage?.alt
+                    ? post.featuredImage.alt
+                    : post.title
+                }
+                style={{ width: '100%', borderRadius: '12px', boxShadow: 'var(--sov-shadow)' }}
+              />
+            </figure>
+          )}
+
+          {post.githubRepoUrl && !bodyAlreadyShowsRepo && (
+            <div
+              style={{
+                background: 'linear-gradient(135deg,#0a1128 0%,#0f172a 100%)',
+                color: '#f8fafc',
+                padding: '18px 22px',
+                borderRadius: '10px',
+                borderLeft: '4px solid #00a8e8',
+                margin: '0 0 28px 0',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
+              }}
+            >
+              <span style={{ fontSize: '0.94rem', color: '#e2e8f0' }}>
+                <strong>Verified Code &amp; Deterministic Test Suite:</strong>
+              </span>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                {isDeckVaultEnabled() && post.keynoteDeckUrl && (
+                  <a
+                    href={post.keynoteDeckUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sov-btn-secondary"
+                  >
+                    16:9 Executive Briefing Deck (PDF) &darr;
+                  </a>
+                )}
+                <a
+                  href={post.githubRepoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sov-github-btn"
+                >
+                  View GitHub Repository &rarr;
+                </a>
+              </div>
+            </div>
+          )}
+
+          <div className="entry-content" dangerouslySetInnerHTML={{ __html: htmlBody }} />
+
+          <ShareAndAuthor canonicalUrl={canonicalUrl} />
+        </article>
+
+        {relatedPosts.length > 0 && (
+          <section className="sov-related-shelf" aria-label="Continue Exploring Related Advisories">
+            <div className="sov-beat-header">
+              <div>
+                <div className="sov-section-eyebrow">Continue Exploring the Portfolio</div>
+                <h2>Related Advisories &amp; Verified Blueprints</h2>
+              </div>
+              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+                <Link href="/architecture/" className="sov-inline-link">
+                  6-Pillar Blueprints &rarr;
+                </Link>
+                <Link href="/journal/" className="sov-inline-link">
+                  All Advisories &rarr;
+                </Link>
+              </div>
+            </div>
+            <div className="sov-post-grid">
+              {relatedPosts.map((rel) => (
+                <PostCard key={String(rel.id)} post={rel} />
+              ))}
+            </div>
+          </section>
         )}
-
-        <div className="entry-content" dangerouslySetInnerHTML={{ __html: htmlBody }} />
-
-        <ShareAndAuthor canonicalUrl={canonicalUrl} />
-      </article>
+      </>
     )
   }
 
@@ -291,7 +391,7 @@ export default async function SlugPage({
   })
   const pg = pageRes.docs[0]
   if (pg) {
-    const htmlBody = pg.legacyHtml || renderLexicalToHtml(pg.content)
+    const htmlBody = maskSiloMediaUrlsInHtml(pg.legacyHtml || renderLexicalToHtml(pg.content))
     return (
       <article className="sov-article-shell">
         <header className="sov-article-header">

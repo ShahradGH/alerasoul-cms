@@ -4,12 +4,19 @@ import Link from 'next/link'
 import React from 'react'
 import { PostCard, type PostCardDoc } from '@/components/PostCard'
 import { StrategicThesesAccordion } from '@/components/StrategicThesesAccordion'
-import { CUMULATIVE_KPIS, EXECUTIVE_IDENTITY } from '@/data/executive-dossier'
+import {
+  CUMULATIVE_KPIS,
+  EXECUTIVE_IDENTITY,
+  EXECUTIVE_REMIT_PILLARS,
+  FLAGSHIP_TRANSFORMATIONS,
+  SECTOR_AND_REGULATORY_FOOTPRINT,
+} from '@/data/executive-dossier'
 import {
   getVerificationLedgerSummary,
   mergeBlueprintsWithPublishedPosts,
   type PublishedPostLike,
 } from '@/lib/blueprints'
+import { filterNonEmptyCategories, type CategoryDocLike } from '@/lib/categories'
 import { buildPortfolioKnowledgeGraphJsonLd } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -107,6 +114,10 @@ export default async function HomePage({
 
   // Preserve direct ?s= search and ?page= pagination URLs seamlessly
   if (searchQuery || page > 1) {
+    const visibleCategories = await filterNonEmptyCategories(
+      payload,
+      catsRes.docs as unknown as CategoryDocLike[],
+    )
     const pageHref = (targetPage: number) =>
       searchQuery
         ? `/?page=${targetPage}&s=${encodeURIComponent(searchQuery)}`
@@ -142,9 +153,10 @@ export default async function HomePage({
           <Link href="/journal/" className="sov-pill">
             All Advisories
           </Link>
-          {catsRes.docs.map((cat) => (
+          {visibleCategories.map(({ cat, count }) => (
             <Link key={String(cat.id)} href={`/category/${cat.slug}/`} className="sov-pill">
               {cat.name}
+              {count !== null ? ` (${count})` : ''}
             </Link>
           ))}
         </div>
@@ -218,6 +230,14 @@ export default async function HomePage({
             <Link href="/dossier/" className="sov-btn-primary sov-btn-lg">
               Explore 20-Year Executive Dossier &rarr;
             </Link>
+            <a
+              href={EXECUTIVE_IDENTITY.bookingPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sov-btn-secondary sov-btn-lg"
+            >
+              Book a Calendar Slot &#8599;
+            </a>
             <Link href="/architecture/" className="sov-inline-link sov-inline-link-lg">
               Inspect 6-Pillar Blueprints &rarr;
             </Link>
@@ -262,51 +282,105 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* BEAT 3: Interactive Editorial Thesis Accordion */}
-      <section className="sov-beat-section" aria-label="2027 Strategic Architecture Theses">
+      {/* BEAT 3: Tangible Enterprise Client Proof First */}
+      <section className="sov-beat-section" aria-label="Selected Enterprise Transformations">
         <div className="sov-beat-header">
           <div>
-            <div className="sov-section-eyebrow">Living Campaigns &amp; Boardroom Convictions</div>
-            <h2>2027 Strategic Architecture Theses</h2>
+            <div className="sov-section-eyebrow">Verified Client Delivery Record (2006–2027)</div>
+            <h2>Selected Enterprise Transformations</h2>
           </div>
-          <Link href="/monographs/" className="sov-inline-link">
-            Download Quarterly Monographs &rarr;
+          <Link href="/dossier/" className="sov-inline-link">
+            Inspect all 26 client programmes &rarr;
           </Link>
         </div>
-        <StrategicThesesAccordion />
+
+        <div className="sov-flagship-grid">
+          {FLAGSHIP_TRANSFORMATIONS.map((item) => (
+            <article key={item.id} className="sov-flagship-card">
+              <div className="sov-flagship-top">
+                <span className="sov-engagement-sector">{item.clientLabel}</span>
+                <span className="sov-flagship-metric">{item.headlineMetric}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+              <div className="sov-flagship-foot">
+                <div className="sov-tag-list" style={{ marginBottom: 0 }}>
+                  {item.proofPills.map((pill) => (
+                    <span key={pill} className="sov-metric-pill">
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+                <Link href={item.dossierLensHref} className="sov-inline-link">
+                  {item.ctaLabel} &rarr;
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
-      {/* BEAT 4: Conference Stage Spotlight + 3 Visual-First Flagship Blueprints */}
-      <section className="sov-beat-section" aria-label="Conference Presence and Reference Blueprints">
-        <div className="sov-conference-banner">
-          <div className="sov-conference-media">
-            <img
-              src={EXECUTIVE_IDENTITY.conferencePhotoPath}
-              alt="Shahrad Alerasoul speaking at an enterprise architecture conference in London"
-              width={560}
-              height={350}
-              className="sov-conference-img"
-            />
+      {/* BEAT 4: Dark Contrast Band — 2027 Executive Remit & 10-Sector / Regulatory Footprint */}
+      <section className="sov-spotlight-band" aria-label="2027 Executive Remit and Regulated Sector Footprint">
+        <div className="sov-beat-header">
+          <div>
+            <div className="sov-section-eyebrow">2027 Executive Availability &amp; Assurance Reach</div>
+            <h2>Executive Remit &amp; Regulated Sector Footprint</h2>
           </div>
-          <div className="sov-conference-copy">
-            <div className="sov-section-eyebrow">Microsoft Frontier Tour &middot; ExCeL London</div>
-            <h3>Why 80% of Enterprise AI Pilots Stalled</h3>
-            <p>
-              Enterprise conference session to <strong>450+ enterprise leaders</strong> on moving from isolated chat
-              pilots to identity-governed, deterministic multi-agent control planes across Microsoft Foundry and Graph.
-            </p>
-            <div className="sov-conference-links">
-              <Link href="/authority-before-capability-enterprise-agent-identity-graph/" className="sov-btn-secondary">
-                Read Companion Advisory &rarr;
-              </Link>
-              <Link href="/dossier/#speaking-community" className="sov-inline-link">
-                Full Speaking &amp; Impact Ledger &rarr;
-              </Link>
+          <a
+            href={EXECUTIVE_IDENTITY.bookingPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sov-btn-primary"
+          >
+            Book a Calendar Slot &#8599;
+          </a>
+        </div>
+
+        <div className="sov-remit-grid">
+          {EXECUTIVE_REMIT_PILLARS.map((pillar) => (
+            <article key={pillar.id} className="sov-remit-card">
+              <div className="sov-section-eyebrow">{pillar.eyebrow}</div>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.summary}</p>
+              <div className="sov-tag-list" style={{ marginBottom: 0, marginTop: 'auto' }}>
+                {pillar.focusTags.map((tag) => (
+                  <span key={tag} className="sov-metric-pill">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="sov-footprint-matrix">
+          <div className="sov-footprint-group">
+            <div className="sov-footprint-label">10 Industries Transformed</div>
+            <div className="sov-tag-list" style={{ marginBottom: 0 }}>
+              {SECTOR_AND_REGULATORY_FOOTPRINT.sectors.map((sector) => (
+                <span key={sector} className="sov-footprint-pill">
+                  {sector}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="sov-footprint-group">
+            <div className="sov-footprint-label">Sovereign &amp; Regulatory Assurance</div>
+            <div className="sov-tag-list" style={{ marginBottom: 0 }}>
+              {SECTOR_AND_REGULATORY_FOOTPRINT.frameworks.map((fw) => (
+                <span key={fw} className="sov-badge-green">
+                  {fw}
+                </span>
+              ))}
             </div>
           </div>
         </div>
+      </section>
 
-        <div className="sov-beat-header" style={{ marginTop: '56px' }}>
+      {/* BEAT 5: Featured 6-Pillar Reference Blueprints (Player-Coach Code Proof) */}
+      <section className="sov-beat-section" aria-label="Featured 6-Pillar Reference Blueprints">
+        <div className="sov-beat-header">
           <div>
             <div className="sov-section-eyebrow">
               {verification.totalPublicRepos} Verified Public MIT Authorities &middot;{' '}
@@ -315,7 +389,7 @@ export default async function HomePage({
             <h2>Featured 6-Pillar Reference Blueprints</h2>
           </div>
           <Link href="/architecture/" className="sov-inline-link">
-            Explore full catalogue &amp; topology atlas &rarr;
+            Explore full catalogue &amp; monographs &rarr;
           </Link>
         </div>
 
@@ -357,7 +431,49 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* BEAT 5: Latest 3 Journal Essays + Personal Closing Handshake */}
+      {/* BEAT 6: Conference Stage Spotlight + 2027 Strategic Architecture Theses */}
+      <section className="sov-beat-section" aria-label="Conference Presence and 2027 Strategic Architecture Theses">
+        <div className="sov-conference-banner">
+          <div className="sov-conference-media">
+            <img
+              src={EXECUTIVE_IDENTITY.conferencePhotoPath}
+              alt="Shahrad Alerasoul speaking at an enterprise architecture conference in London"
+              width={560}
+              height={350}
+              className="sov-conference-img"
+            />
+          </div>
+          <div className="sov-conference-copy">
+            <div className="sov-section-eyebrow">Microsoft Frontier Tour &middot; ExCeL London</div>
+            <h3>Why 80% of Enterprise AI Pilots Stalled</h3>
+            <p>
+              Enterprise conference session to <strong>450+ enterprise leaders</strong> on moving from isolated chat
+              pilots to identity-governed, deterministic multi-agent control planes across Microsoft Foundry and Graph.
+            </p>
+            <div className="sov-conference-links">
+              <Link href="/authority-before-capability-enterprise-agent-identity-graph/" className="sov-btn-secondary">
+                Read Companion Advisory &rarr;
+              </Link>
+              <Link href="/dossier/#speaking-community" className="sov-inline-link">
+                Full Speaking &amp; Impact Ledger &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="sov-beat-header" style={{ marginTop: '56px' }}>
+          <div>
+            <div className="sov-section-eyebrow">Living Campaigns &amp; Boardroom Convictions</div>
+            <h2>2027 Strategic Architecture Theses</h2>
+          </div>
+          <Link href="/monographs/" className="sov-inline-link">
+            Download Quarterly Monographs &rarr;
+          </Link>
+        </div>
+        <StrategicThesesAccordion />
+      </section>
+
+      {/* BEAT 7: Latest 3 Journal Essays + Dual-Channel Personal Handshake */}
       <section id="journal" className="sov-beat-section" aria-label="Latest Architecture Journal Essays">
         <div className="sov-beat-header">
           <div>
@@ -380,7 +496,7 @@ export default async function HomePage({
         )}
       </section>
 
-      <section className="sov-handshake-strip" aria-label="Direct Executive Contact">
+      <section className="sov-handshake-strip" aria-label="Direct Executive Contact and Calendar Booking">
         <img
           src={EXECUTIVE_IDENTITY.avatarThumbPath}
           alt={EXECUTIVE_IDENTITY.name}
@@ -391,13 +507,23 @@ export default async function HomePage({
         <div className="sov-handshake-copy">
           <h3>Evaluating a senior Cloud, Platform, or Enterprise AI mandate?</h3>
           <p>
-            Direct, confidential executive channel covering London, the UK, and UAE/GCC — zero recruitment agencies
-            or intermediaries.
+            Book a live Microsoft 365 calendar slot for direct accountability or send a confidential Turnstile-verified
+            message — London, UK &amp; UAE/GCC, zero agency intermediaries.
           </p>
         </div>
-        <Link href="/contact/?intent=executive-mandate" className="sov-btn-primary sov-btn-lg">
-          Start a Conversation &rarr;
-        </Link>
+        <div className="sov-handshake-actions">
+          <a
+            href={EXECUTIVE_IDENTITY.bookingPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sov-btn-primary sov-btn-lg"
+          >
+            Book a Calendar Slot &#8599;
+          </a>
+          <Link href="/contact/?intent=executive-mandate" className="sov-btn-secondary sov-btn-lg">
+            Send Verified Message &rarr;
+          </Link>
+        </div>
       </section>
     </div>
   )

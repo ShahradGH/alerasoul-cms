@@ -2,7 +2,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { ExecutiveDossierView } from '@/components/ExecutiveDossierView'
 import { EXECUTIVE_IDENTITY } from '@/data/executive-dossier'
-import { buildPortfolioKnowledgeGraphJsonLd } from '@/lib/seo'
+import { buildPortfolioKnowledgeGraphJsonLd, buildSocialCardMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://alerasoul.net/dossier/',
   },
-  openGraph: {
+  ...buildSocialCardMetadata({
     title: `${EXECUTIVE_IDENTITY.name} — 20-Year Executive Architecture Dossier`,
     description: EXECUTIVE_IDENTITY.executiveSummary,
     url: 'https://alerasoul.net/dossier/',
     type: 'profile',
-  },
+  }),
 }
 
 export default async function DossierPage({

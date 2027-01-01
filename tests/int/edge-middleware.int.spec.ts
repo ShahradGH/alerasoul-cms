@@ -5,6 +5,7 @@ import {
   handleEdgeRequest,
   serveLegacyUploadFromR2,
 } from '@/lib/edge-middleware'
+import { maskSiloMediaUrlsInHtml, resolveMediaPublicUrl } from '@/lib/media-url'
 
 describe('Edge Middleware (Caddyfile Replacement)', () => {
   it('redirects www.alerasoul.net to apex https://alerasoul.net with 301', () => {
@@ -84,6 +85,65 @@ describe('Edge Middleware (Caddyfile Replacement)', () => {
 
     const travRes = await serveLegacyUploadFromR2('/wp-content/uploads/../../etc/passwd', mockR2)
     expect(travRes?.status).toBe(403)
+  })
+
+  it('redirects retired duplicate advisory slug -2 to canonical advisory with 301', () => {
+    const res = evaluateEdgeRedirectOrBlock(
+      new URL('https://alerasoul.net/authority-before-capability-enterprise-agent-identity-graph-2/?utm_source=linkedin'),
+    )
+    expect(res).not.toBeNull()
+    expect(res!.status).toBe(301)
+    expect(res!.headers.get('location')).toBe(
+      'https://alerasoul.net/authority-before-capability-enterprise-agent-identity-graph/?utm_source=linkedin',
+    )
+  })
+
+  it('masks Silo media filenames in URLs/HTML and serves them from R2 for GET and HEAD while rejecting forged tokens', async () => {
+    const cleanUrl = resolveMediaPublicUrl({
+      filename: '001-azure-stencil-architecture-topology-15.webp',
+    })
+    expect(cleanUrl).toBeTruthy()
+    expect(cleanUrl).not.toContain('001-')
+    expect(cleanUrl).toMatch(/^\/api\/media\/file\/r2-[A-Za-z0-9_-]+\/azure-stencil-architecture-topology-15\.webp$/)
+
+    // Non-Silo filenames stay completely unchanged
+    expect(resolveMediaPublicUrl({ filename: 'control-plane.png' })).toBe('/api/media/file/control-plane.png')
+
+    const maskedHtml = maskSiloMediaUrlsInHtml(
+      '<img src="/api/media/file/001-azure-stencil-architecture-topology-15.webp" />',
+    )
+    expect(maskedHtml).not.toContain('001-')
+    expect(maskedHtml).toContain(cleanUrl!)
+
+    const mockR2 = {
+      async get(key: string) {
+        if (key === '001-azure-stencil-architecture-topology-15.webp') {
+          return {
+            body: new Uint8Array([82, 73, 70, 70]),
+            etag: '"webp123"',
+          }
+        }
+        return null
+      },
+    }
+
+    const getRes = await handleEdgeRequest(new Request(`https://alerasoul.net${cleanUrl}`), { R2: mockR2 })
+    expect(getRes?.status).toBe(200)
+    expect(getRes?.headers.get('content-type')).toBe('image/webp')
+
+    const headRes = await handleEdgeRequest(
+      new Request(`https://alerasoul.net${cleanUrl}`, { method: 'HEAD' }),
+      { R2: mockR2 },
+    )
+    expect(headRes?.status).toBe(200)
+    expect(headRes?.body).toBeNull()
+
+    // Forged suffix mismatch must fail with 404
+    const forgedRes = await handleEdgeRequest(
+      new Request(`https://alerasoul.net${cleanUrl!.replace('15.webp', 'tampered.webp')}`),
+      { R2: mockR2 },
+    )
+    expect(forgedRes?.status).toBe(404)
   })
 
   it('applies HSTS and security hardening headers', () => {

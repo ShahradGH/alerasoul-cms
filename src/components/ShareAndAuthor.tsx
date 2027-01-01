@@ -50,6 +50,9 @@ export function ShareAndAuthor({ canonicalUrl }: { canonicalUrl: string }) {
           </p>
           <div className="sov-author-links">
             <Link href="/dossier/">Full 20-Year Executive Dossier &rarr;</Link>
+            <a href={EXECUTIVE_IDENTITY.bookingPath} target="_blank" rel="noopener noreferrer">
+              Book a Calendar Slot &#8599;
+            </a>
             <Link href="/architecture/">6-Pillar Blueprints &rarr;</Link>
             <a href={EXECUTIVE_IDENTITY.linkedinUrl} target="_blank" rel="noopener noreferrer">
               LinkedIn Profile &rarr;

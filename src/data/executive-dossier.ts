@@ -73,6 +73,32 @@ export interface CommunityImpactItem {
   linkLabel: string
 }
 
+export interface FlagshipTransformation {
+  id: string
+  clientLabel: string
+  headlineMetric: string
+  title: string
+  summary: string
+  proofPills: string[]
+  dossierLensHref: string
+  ctaLabel: string
+}
+
+export interface ExecutiveRemitPillar {
+  id: string
+  eyebrow: string
+  title: string
+  summary: string
+  focusTags: string[]
+}
+
+export interface OperatingModelPillar {
+  id: string
+  numeral: string
+  title: string
+  summary: string
+}
+
 export const EXECUTIVE_IDENTITY = {
   name: 'Shahrad Alerasoul',
   headline: 'Principal Cloud, Platform & Enterprise AI Architecture Leader',
@@ -83,6 +109,7 @@ export const EXECUTIVE_IDENTITY = {
   locationRemit: 'London, United Kingdom · UK, EMEA & GCC Executive Remit',
   linkedinUrl: 'https://www.linkedin.com/in/shahradalerasoul/',
   githubUrl: 'https://github.com/ShahradGH',
+  bookingPath: '/book/',
   contactPath: '/contact/',
   dossierPath: '/dossier/',
   architecturePath: '/architecture/',
@@ -92,6 +119,127 @@ export const EXECUTIVE_IDENTITY = {
   avatarThumbPath: '/images/shahrad-avatar-sm-v4.png',
   conferencePhotoPath: '/images/shahrad-conference-stage-v4.png',
 } as const
+
+export const FLAGSHIP_TRANSFORMATIONS: FlagshipTransformation[] = [
+  {
+    id: 'flagship-maersk-ai-foundry',
+    clientLabel: 'A.P. Moller - Maersk · Global Integrated Logistics',
+    headlineMetric: '$20M+ AI Estate',
+    title: 'Global Enterprise AI Foundry & Agentic Control Plane',
+    summary:
+      'Led a global team of 12 senior Azure architects holding ARB design authority across 14 business units—shipping private Microsoft Foundry landing zones, APIM model gateways, enterprise RAG standards, and budget-capped self-service AI.',
+    proofPills: ['14 Business Units', '12 Global Architects Led', 'ARB Chair'],
+    dossierLensHref: '/dossier/?lens=ai-governance',
+    ctaLabel: 'Inspect AI & Data Lens',
+  },
+  {
+    id: 'flagship-maersk-sap-avd-finops',
+    clientLabel: 'A.P. Moller - Maersk · Core Cloud & Workspaces',
+    headlineMetric: '18 → 6 Months',
+    title: '500+ Server SAP Acceleration, 30,000-Seat AVD & £3.5M+ Savings',
+    summary:
+      'Compressed a global 500+ server greenfield SAP transformation by 3x without business disruption, architected a 30,000-seat 99.99% SLA disconnected AVD estate (£1.4M/yr saved), and cut cloud waste by 22% (£2.1M) across 120+ subscriptions.',
+    proofPills: ['500+ SAP Servers', '30,000 Disconnected Seats', '£3.5M+ Saved'],
+    dossierLensHref: '/dossier/?lens=platform',
+    ctaLabel: 'Inspect Platform Scale Lens',
+  },
+  {
+    id: 'flagship-sap-hana-zero-trust',
+    clientLabel: 'Global Multi-National Enterprise · Mission-Critical Core',
+    headlineMetric: '£12M/Day Protected',
+    title: 'Multi-Region SAP HANA Resilience & 85% Zero-Trust Cut',
+    summary:
+      'Engineered multi-region CAF Landing Zones protecting £4.38B/yr in daily transactions at 99.99% availability and <15-minute RTO—eliminating public IP exposure and cutting external attack surface by 85% via Private Link and micro-segmentation.',
+    proofPills: ['99.99% SLA · <15m RTO', '85% Attack-Surface Cut', 'Zero Public IPs'],
+    dossierLensHref: '/dossier/?lens=security-finops',
+    ctaLabel: 'Inspect Security & FinOps Lens',
+  },
+  {
+    id: 'flagship-uk-regulated-turnarounds',
+    clientLabel: 'UK Security-Cleared Policing, NHS, Legal, Banking & Aviation',
+    headlineMetric: '98% Legacy Exit',
+    title: 'High-Assurance Sovereign Landing Zones & Stalled PaaS Turnarounds',
+    summary:
+      'Delivered UK security-cleared and clinical CAF Landing Zones, turned around failing regulated financial-services PaaS programmes into automated BAU products, and executed 98% legacy datacentre exits with CISO-backed Policy-as-Code.',
+    proofPills: ['Security-Cleared & NHS', 'FinServ Turnaround', '100+ Organisations'],
+    dossierLensHref: '/dossier/?lens=transformation',
+    ctaLabel: 'Inspect Regulated Lens',
+  },
+]
+
+export const EXECUTIVE_REMIT_PILLARS: ExecutiveRemitPillar[] = [
+  {
+    id: 'remit-executive-leadership',
+    eyebrow: 'UK & UAE / GCC Mandates',
+    title: 'Executive & Principal Architecture Leadership',
+    summary:
+      'Chief Architect, VP/Director of Cloud & AI Architecture, Head of Platform Engineering, or Principal Design Authority roles governing multi-hundred-million-pound estates.',
+    focusTags: ['London / UK', 'Dubai & Abu Dhabi / GCC', 'Boardroom to Code'],
+  },
+  {
+    id: 'remit-advisory-turnaround',
+    eyebrow: 'C-Suite & Programme Recovery',
+    title: 'Cloud, AI Control Plane & FinOps Advisory',
+    summary:
+      'Independent CTO/CIO/CISO design assurance, stalled cloud or AI pilot turnarounds, ARB modernisation into Policy-as-Code, and MACC/FinOps margin recovery.',
+    focusTags: ['Microsoft Foundry', 'ARB Modernisation', 'FinOps & MACC'],
+  },
+  {
+    id: 'remit-conferences-briefings',
+    eyebrow: 'Industry Authority',
+    title: 'Enterprise Conferences, Masterclasses & Briefings',
+    summary:
+      'Practitioner-grounded conference sessions, architectural masterclasses, and executive workshops across London, EMEA, and the GCC backed by runnable MIT code.',
+    focusTags: ['450+ Audience Reach', 'Live Reference Code', 'Zero Vendor Fluff'],
+  },
+]
+
+export const SECTOR_AND_REGULATORY_FOOTPRINT = {
+  sectors: [
+    'Global Maritime & Supply Chain',
+    'Banking & Financial Services',
+    'Regulated Insurance',
+    'UK Policing & Public Safety',
+    'NHS & Clinical Healthcare',
+    'Global Aviation & Travel',
+    'Automotive Manufacturing (OEM)',
+    'Retail & Nationwide Hospitality',
+    'UK Legal Partnerships',
+    'Commercial Property & Higher Education',
+  ],
+  frameworks: [
+    'UK / EU / GCC Cloud Sovereignty',
+    'FCA / PRA Financial Resilience',
+    'UK Security-Cleared & NCSC CAF',
+    'NHS Clinical Safety & HSCN',
+    'ISO 27001 · NIST AI RMF · ISO 42001',
+    'Hybrid Post-Quantum Readiness (ML-KEM / ML-DSA)',
+  ],
+} as const
+
+export const LEADERSHIP_OPERATING_MODEL: OperatingModelPillar[] = [
+  {
+    id: 'op-player-coach',
+    numeral: '01',
+    title: 'Player-Coach Design Authority',
+    summary:
+      'Pairs C-suite commercial deal shaping (£50M–£100M+ RFPs and SoWs) and boardroom trade-off governance with runnable Bicep, Terraform, PowerShell 7.4+, Microsoft Graph v2.x, and KQL telemetry.',
+  },
+  {
+    id: 'op-paved-roads',
+    numeral: '02',
+    title: 'Paved Roads Over 40-Slide ARBs',
+    summary:
+      'Replaces slow architectural review bottlenecks with Platform-as-a-Product golden paths and automated GitHub/Azure DevOps Policy-as-Code gates—reducing manual governance to audited exceptions.',
+  },
+  {
+    id: 'op-talent-multiplier',
+    numeral: '03',
+    title: '100% Architect Talent Multiplier',
+    summary:
+      'Direct leadership of up to 15+ senior architects, matrixed technical direction across 150–300+ engineers via ARB, and structured coaching with 100% of mentored engineers progressing into Architect roles.',
+  },
+]
 
 export const DOSSIER_LENSES: DossierLens[] = [
   {

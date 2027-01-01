@@ -34,7 +34,11 @@ import {
   CUMULATIVE_KPIS,
   DOSSIER_LENSES,
   EXECUTIVE_IDENTITY,
+  EXECUTIVE_REMIT_PILLARS,
+  FLAGSHIP_TRANSFORMATIONS,
+  LEADERSHIP_OPERATING_MODEL,
   MICROSOFT_CREDENTIALS,
+  SECTOR_AND_REGULATORY_FOOTPRINT,
   SPEAKING_AND_COMMUNITY_LEDGER,
   filterEngagementsByLens,
 } from '@/data/executive-dossier'
@@ -47,11 +51,13 @@ import {
   isDeckVaultEnabled,
   mergeBlueprintsWithPublishedPosts,
 } from '@/lib/blueprints'
+import { GET as getBookRedirect } from '@/app/(frontend)/book/route'
 import { buildLlmsFullTxt, buildLlmsTxt } from '@/lib/llms-manifest'
 import { generateExecutiveDossierPdf, generateQuarterlyMonographPdf } from '@/lib/pdf-generator'
 import { buildPortfolioKnowledgeGraphJsonLd } from '@/lib/seo'
 import { ExecutiveDossierView } from '@/components/ExecutiveDossierView'
 import { ArchitectureHubView } from '@/components/ArchitectureHubView'
+import { SiteHeader } from '@/components/SiteHeader'
 import ColophonPage from '@/app/(frontend)/colophon/page'
 import { extractEdgeProofTelemetry } from '@/lib/colophon'
 import HomePage from '@/app/(frontend)/page'
@@ -143,6 +149,10 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
       EXECUTIVE_IDENTITY,
       CUMULATIVE_KPIS,
       CLIENT_ENGAGEMENTS,
+      FLAGSHIP_TRANSFORMATIONS,
+      EXECUTIVE_REMIT_PILLARS,
+      SECTOR_AND_REGULATORY_FOOTPRINT,
+      LEADERSHIP_OPERATING_MODEL,
       STRATEGIC_THESES_2027,
       SPEAKING_AND_COMMUNITY_LEDGER,
       blueprints: getSeededBlueprints(),
@@ -154,10 +164,24 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     expect(combinedText).not.toMatch(/keynote/i)
     expect(combinedText).toContain('Conference')
     expect(combinedText).toContain('Microsoft Frontier Tour (ExCeL London)')
+    expect(EXECUTIVE_IDENTITY.bookingPath).toBe('/book/')
+    expect(FLAGSHIP_TRANSFORMATIONS).toHaveLength(4)
+    expect(EXECUTIVE_REMIT_PILLARS).toHaveLength(3)
+    expect(SECTOR_AND_REGULATORY_FOOTPRINT.sectors).toHaveLength(10)
+    expect(LEADERSHIP_OPERATING_MODEL).toHaveLength(3)
     expect(EXECUTIVE_IDENTITY.avatarPath.endsWith('.png')).toBe(true)
     expect(EXECUTIVE_IDENTITY.portraitPath.endsWith('.png')).toBe(true)
     expect(EXECUTIVE_IDENTITY.avatarThumbPath.endsWith('.png')).toBe(true)
     expect(EXECUTIVE_IDENTITY.conferencePhotoPath.endsWith('.png')).toBe(true)
+  })
+
+  it('redirects /book/ with 302 and no-store cache headers to Microsoft 365 Bookings without exposing email in HTML', () => {
+    const res = getBookRedirect()
+    expect(res.status).toBe(302)
+    expect(res.headers.get('cache-control')).toContain('no-store')
+    const loc = res.headers.get('location') || ''
+    expect(loc).toContain('https://outlook.office.com/bookwithme/user/b406914ae08f44de9e809fb5f2a6bd44')
+    expect(loc).toContain('anonymous')
   })
 
   it('generates valid, Zero-Leak PDF 1.4 binaries for every Dossier Lens and Quarterly Monograph', () => {
@@ -227,6 +251,7 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     expect(topologies.length).toBeGreaterThanOrEqual(merged.length)
 
     const decks = extractKeynoteDecks(samplePosts)
+    expect(decks).toHaveLength(1)
     expect(decks[0].deckPdfUrl).toBe('/api/media/file/agent-graph-deck.pdf')
   })
 
@@ -237,6 +262,8 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     })
 
     expect(container.textContent).toContain('Showing 26 of 26 Client Programmes')
+    expect(container.textContent).toContain('How I Lead & Govern')
+    expect(container.textContent).toContain('Book a Calendar Slot')
     expect(container.textContent).toContain('Microsoft Frontier Tour (ExCeL London)')
     expect(container.textContent).toContain('£300M+')
     expect(container.textContent).not.toMatch(/keynote/i)
@@ -260,7 +287,7 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     })
   })
 
-  it('renders ArchitectureHubView tabs and hides Keynote Decks tab when feature flag is disabled', async () => {
+  it('renders streamlined ArchitectureHubView tabs, hides empty decks, and supports inline blueprint diagram zoom', async () => {
     const blueprints = getSeededBlueprints()
     const topologies = extractTopologyAtlas(blueprints, [])
     const monographs = compileQuarterlyMonographs([])
@@ -282,16 +309,63 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
           topologies,
           monographs,
           decks: [],
-          deckVaultEnabled: false,
+          deckVaultEnabled: true,
           verificationSummary,
         }),
       )
     })
 
     expect(container.textContent).toContain('6-Pillar Blueprints')
-    expect(container.textContent).toContain('Dark Azure Topology Atlas')
     expect(container.textContent).toContain('Quarterly Monographs')
+    // Duplicate topology tab and empty 16:9 deck tab are hidden by default on /architecture/
+    expect(container.textContent).not.toContain('Dark Azure Topology Atlas')
     expect(container.textContent).not.toContain('16:9 Executive Decks')
+
+    // Clicking a blueprint visual header opens the inline topology lightbox zoom dialog
+    const zoomBtn = container.querySelector('.sov-visual-bp-zoom-btn') as HTMLButtonElement | null
+    expect(zoomBtn).toBeTruthy()
+    await act(async () => {
+      zoomBtn!.click()
+    })
+    expect(container.querySelector('[role="dialog"]')).toBeTruthy()
+
+    // Direct /topologies/ route still renders topology view cleanly
+    await act(async () => {
+      root.render(
+        React.createElement(ArchitectureHubView, {
+          initialTab: 'topologies',
+          blueprints,
+          topologies,
+          monographs,
+          decks: [],
+          deckVaultEnabled: false,
+          verificationSummary,
+        }),
+      )
+    })
+    expect(container.textContent).toContain('Dark Azure Topology Atlas')
+
+    await act(async () => {
+      root.unmount()
+    })
+  })
+
+  it('renders SiteHeader mobile menu drawer cleanly when toggled', async () => {
+    const root = createRoot(container)
+    await act(async () => {
+      root.render(React.createElement(SiteHeader))
+    })
+
+    expect(container.querySelector('.sov-mobile-drawer')).toBeNull()
+    const toggleBtn = container.querySelector('.sov-mobile-menu-btn') as HTMLButtonElement | null
+    expect(toggleBtn).toBeTruthy()
+
+    await act(async () => {
+      toggleBtn!.click()
+    })
+
+    expect(container.querySelector('.sov-mobile-drawer')).toBeTruthy()
+    expect(container.textContent).toContain('Book a Calendar Slot')
 
     await act(async () => {
       root.unmount()
@@ -334,6 +408,9 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     )
     expect(container.textContent).toContain("Executive Audio Briefing (Author's Voice)")
     expect(container.textContent).toContain('3 min listen')
+    expect(container.querySelector('.sov-article-byline')).toBeTruthy()
+    expect(container.textContent).toContain('20-Year Dossier')
+    expect(container.textContent).toContain('Book a Slot')
 
     await act(async () => {
       root.unmount()
@@ -364,6 +441,9 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     })
 
     expect(container.textContent).toContain('£300M+')
+    expect(container.textContent).toContain('Selected Enterprise Transformations')
+    expect(container.textContent).toContain('Executive Remit & Regulated Sector Footprint')
+    expect(container.textContent).toContain('Book a Calendar Slot')
     expect(container.textContent).toContain('2027 Strategic Architecture Theses')
     expect(container.textContent).toContain('Featured 6-Pillar Reference Blueprints')
     expect(container.textContent).not.toMatch(/keynote/i)

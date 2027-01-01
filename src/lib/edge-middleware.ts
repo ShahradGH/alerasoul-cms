@@ -2,10 +2,13 @@
  * Edge Middleware Policy Engine (replaces Caddyfile rules for alerasoul.net).
  * Handles:
  *  - Canonical www -> apex 301 redirect
+ *  - Duplicate advisory slug canonical 301 redirects
  *  - Silo Endeavours legacy prefix 301 redirects (^/0\d{2}-(.+)$ and ^/idea-\d{1,3}-(.+)$)
  *  - Sensitive WordPress artefact blocking (403)
- *  - Legacy /wp-content/uploads/* serving directly from Cloudflare R2
+ *  - Legacy /wp-content/uploads/ and Silo-masked /api/media/file/r2- assets served directly from R2 (GET & HEAD)
  */
+
+import { decodeSiloCleanMediaPath } from './media-url'
 
 export interface EdgeR2Object {
   body: ReadableStream | Uint8Array | string | null
@@ -89,6 +92,15 @@ export function evaluateEdgeRedirectOrBlock(url: URL): Response | null {
     })
   }
 
+  // 2b. Canonical redirect for retired duplicate advisory slug
+  const cleanLowerPath = pathname.replace(/\/+$/, '').toLowerCase()
+  if (cleanLowerPath === '/authority-before-capability-enterprise-agent-identity-graph-2') {
+    return Response.redirect(
+      `${url.origin}/authority-before-capability-enterprise-agent-identity-graph/${url.search}`,
+      301,
+    )
+  }
+
   // 3. Silo Endeavours regex 301 redirects
   const numMatch = pathname.match(SILO_NUMERIC_RE)
   if (numMatch) {
@@ -105,7 +117,11 @@ export function evaluateEdgeRedirectOrBlock(url: URL): Response | null {
   return null
 }
 
-export async function serveLegacyUploadFromR2(pathname: string, r2?: EdgeR2Bucket): Promise<Response | null> {
+export async function serveLegacyUploadFromR2(
+  pathname: string,
+  r2?: EdgeR2Bucket,
+  method = 'GET',
+): Promise<Response | null> {
   if (!pathname.startsWith('/wp-content/uploads/')) return null
   if (!r2) return null
 
@@ -134,7 +150,41 @@ export async function serveLegacyUploadFromR2(pathname: string, r2?: EdgeR2Bucke
   const etag = obj.httpEtag || obj.etag
   if (etag) headers.set('ETag', etag)
 
-  return new Response(obj.body as BodyInit, { status: 200, headers })
+  return new Response(method.toUpperCase() === 'HEAD' ? null : (obj.body as BodyInit), {
+    status: 200,
+    headers,
+  })
+}
+
+export async function serveMaskedSiloMediaFromR2(
+  pathname: string,
+  r2?: EdgeR2Bucket,
+  method = 'GET',
+): Promise<Response | null> {
+  if (!pathname.startsWith('/api/media/file/r2-')) return null
+  if (!r2) return null
+
+  const parsed = decodeSiloCleanMediaPath(pathname)
+  if (!parsed) {
+    return new Response('Not Found', { status: 404 })
+  }
+
+  const obj = await r2.get(parsed.r2Key)
+  if (!obj || !obj.body) {
+    return new Response('Not Found', { status: 404 })
+  }
+
+  const headers = new Headers()
+  headers.set('Content-Type', guessContentType(parsed.cleanFilename, obj.httpMetadata?.contentType))
+  headers.set('Cache-Control', obj.httpMetadata?.cacheControl || 'public, max-age=31536000, immutable')
+  headers.set('X-Content-Type-Options', 'nosniff')
+  const etag = obj.httpEtag || obj.etag
+  if (etag) headers.set('ETag', etag)
+
+  return new Response(method.toUpperCase() === 'HEAD' ? null : (obj.body as BodyInit), {
+    status: 200,
+    headers,
+  })
 }
 
 export async function handleEdgeRequest(
@@ -146,7 +196,11 @@ export async function handleEdgeRequest(
   if (redirectOrBlock) return redirectOrBlock
 
   if (url.pathname.startsWith('/wp-content/uploads/') && env?.R2) {
-    return await serveLegacyUploadFromR2(url.pathname, env.R2)
+    return await serveLegacyUploadFromR2(url.pathname, env.R2, request.method)
+  }
+
+  if (url.pathname.startsWith('/api/media/file/r2-') && env?.R2) {
+    return await serveMaskedSiloMediaFromR2(url.pathname, env.R2, request.method)
   }
 
   return null

@@ -5,6 +5,7 @@ import {
   type ArchitectureTabId,
 } from '@/components/ArchitectureHubView'
 import { loadArchitectureHubData } from '@/lib/architecture-hub'
+import { buildSocialCardMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,6 +16,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://alerasoul.net/architecture/',
   },
+  ...buildSocialCardMetadata({
+    title: '6-Pillar Blueprints & Quarterly Monographs — Shahrad Alerasoul',
+    description:
+      'Verified public Azure & Agentic AI reference repositories, continuous Pester/Vitest & Hybrid PQC attestation ledger, dark Azure topology zoom, and downloadable quarterly monographs.',
+    url: 'https://alerasoul.net/architecture/',
+  }),
 }
 
 export default async function ArchitecturePage({

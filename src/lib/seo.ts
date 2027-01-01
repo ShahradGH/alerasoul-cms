@@ -3,7 +3,7 @@
  * so routes and unit tests share deterministic canonical formatting without DB runtime coupling.
  */
 
-import type { MetadataRoute } from 'next'
+import type { Metadata, MetadataRoute } from 'next'
 import {
   ACADEMIC_FOUNDATION,
   CUMULATIVE_KPIS,
@@ -11,6 +11,47 @@ import {
 } from '@/data/executive-dossier'
 import { getSeededBlueprints } from '@/lib/blueprints'
 import { slugifyTag } from './tags'
+
+export const DEFAULT_OG_IMAGE_URL = 'https://alerasoul.net/images/shahrad-og-card-2027.png'
+export const DEFAULT_OG_IMAGE_ALT =
+  'Shahrad Alerasoul — Principal Cloud, Platform & Enterprise AI Architecture Leader'
+
+export function buildSocialCardMetadata({
+  title,
+  description,
+  url,
+  type = 'website',
+}: {
+  title: string
+  description: string
+  url: string
+  type?: 'website' | 'profile'
+}): Pick<Metadata, 'openGraph' | 'twitter'> {
+  return {
+    openGraph: {
+      title,
+      description,
+      url,
+      type,
+      siteName: 'Shahrad Alerasoul',
+      locale: 'en_GB',
+      images: [
+        {
+          url: DEFAULT_OG_IMAGE_URL,
+          width: 1200,
+          height: 630,
+          alt: DEFAULT_OG_IMAGE_ALT,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [DEFAULT_OG_IMAGE_URL],
+    },
+  }
+}
 
 export interface SitemapPostLike {
   slug?: string | null

@@ -285,17 +285,17 @@ export function extractTopologyAtlas(
 export function extractKeynoteDecks(posts: PublishedPostLike[]): KeynoteDeckItem[] {
   const decks: KeynoteDeckItem[] = []
   for (const post of posts) {
+    if (!post.keynoteDeckUrl || !String(post.keynoteDeckUrl).trim()) continue
     const previewImageUrl =
       post.featuredImage && typeof post.featuredImage === 'object'
         ? resolveMediaPublicUrl(post.featuredImage)
         : null
-    if (!post.keynoteDeckUrl && !post.githubRepoUrl) continue
     decks.push({
       id: post.slug,
       title: post.title,
       publishedAt: post.publishedAt || post.createdAt || null,
       articlePath: `/${post.slug}/`,
-      deckPdfUrl: post.keynoteDeckUrl || null,
+      deckPdfUrl: post.keynoteDeckUrl,
       previewImageUrl,
       githubUrl: post.githubRepoUrl || null,
       summary:
