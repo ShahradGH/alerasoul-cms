@@ -144,6 +144,51 @@ describe('Edge Middleware (Caddyfile Replacement)', () => {
       { R2: mockR2 },
     )
     expect(forgedRes?.status).toBe(404)
+
+    // Prefixed legacy wp-content/uploads/YYYY/MM/001-... Silo media masking & R2 serving
+    const wpSiloUrl = resolveMediaPublicUrl({
+      prefix: 'wp-content/uploads/2026/11',
+      filename: '001-azure-stencil-architecture-topology-15.webp',
+    })
+    expect(wpSiloUrl).toBeTruthy()
+    expect(wpSiloUrl).not.toContain('001-')
+    expect(wpSiloUrl).toMatch(/^\/api\/media\/file\/r2-[A-Za-z0-9_-]+\/azure-stencil-architecture-topology-15\.webp$/)
+
+    // Non-Silo legacy WordPress uploads remain untouched
+    expect(
+      resolveMediaPublicUrl({ prefix: 'wp-content/uploads/2023/08', filename: 'logo.png' }),
+    ).toBe('/wp-content/uploads/2023/08/logo.png')
+
+    const maskedWpHtml = maskSiloMediaUrlsInHtml(
+      '<img src="/wp-content/uploads/2026/11/001-azure-stencil-architecture-topology-16.webp" />',
+    )
+    expect(maskedWpHtml).not.toContain('001-')
+    expect(maskedWpHtml).toContain('/api/media/file/r2-')
+    expect(maskedWpHtml).toContain('/azure-stencil-architecture-topology-16.webp')
+
+    const mockPrefixedR2 = {
+      async get(key: string) {
+        if (key === 'wp-content/uploads/2026/11/001-azure-stencil-architecture-topology-15.webp') {
+          return {
+            body: new Uint8Array([82, 73, 70, 70]),
+            etag: '"webp-prefixed"',
+          }
+        }
+        return null
+      },
+    }
+    const wpGetRes = await handleEdgeRequest(new Request(`https://alerasoul.net${wpSiloUrl}`), {
+      R2: mockPrefixedR2,
+    })
+    expect(wpGetRes?.status).toBe(200)
+    expect(wpGetRes?.headers.get('content-type')).toBe('image/webp')
+
+    const wpHeadRes = await handleEdgeRequest(
+      new Request(`https://alerasoul.net${wpSiloUrl}`, { method: 'HEAD' }),
+      { R2: mockPrefixedR2 },
+    )
+    expect(wpHeadRes?.status).toBe(200)
+    expect(wpHeadRes?.body).toBeNull()
   })
 
   it('applies HSTS and security hardening headers', () => {

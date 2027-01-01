@@ -5,10 +5,13 @@ export interface MediaLike {
   alt?: string | null
 }
 
-const SILO_FILENAME_RE = /^(?:0\d{2}|idea-\d{1,3})-(.+)$/i
-const VALID_SILO_R2_KEY_RE = /^(?:0\d{2}|idea-\d{1,3})-([A-Za-z0-9._-]+)$/i
+const VALID_SILO_R2_KEY_RE =
+  /^(?:wp-content\/uploads\/\d{4}\/\d{2}\/)?(?:0\d{2}|idea-\d{1,3})-([A-Za-z0-9._-]+)$/i
 const MASKED_MEDIA_PATH_RE = /^\/api\/media\/file\/r2-([A-Za-z0-9_-]+)\/([^/]+)$/
-const INLINE_SILO_MEDIA_URL_RE = /\/api\/media\/file\/((?:0\d{2}|idea-\d{1,3})-[A-Za-z0-9._%-]+)/gi
+const INLINE_WP_SILO_URL_RE =
+  /(?:https?:\/\/alerasoul\.net)?\/wp-content\/uploads\/(\d{4}\/\d{2}\/(?:0\d{2}|idea-\d{1,3})-[A-Za-z0-9._%-]+)/gi
+const INLINE_API_SILO_URL_RE =
+  /(?:https?:\/\/alerasoul\.net)?\/api\/media\/file\/((?:0\d{2}|idea-\d{1,3})-[A-Za-z0-9._%-]+)(?:\?prefix=([^"'\s&<>]+))?/gi
 
 function toBase64Url(input: string): string {
   if (typeof Buffer !== 'undefined') {
@@ -40,12 +43,14 @@ function fromBase64Url(token: string): string | null {
   }
 }
 
-export function encodeSiloCleanMediaPath(filename: string): string | null {
-  const match = String(filename || '').match(SILO_FILENAME_RE)
+export function encodeSiloCleanMediaPath(r2Key: string): string | null {
+  const cleanKey = String(r2Key || '').replace(/^\/+/, '')
+  if (!cleanKey || cleanKey.includes('..')) return null
+  const match = cleanKey.match(VALID_SILO_R2_KEY_RE)
   if (!match || !match[1]) return null
   const cleanSuffix = match[1].replace(/^\/+/, '')
   if (!cleanSuffix || cleanSuffix.includes('/') || cleanSuffix.includes('..')) return null
-  const token = toBase64Url(filename)
+  const token = toBase64Url(cleanKey)
   return `/api/media/file/r2-${token}/${encodeURIComponent(cleanSuffix)}`
 }
 
@@ -63,7 +68,7 @@ export function decodeSiloCleanMediaPath(
   }
 
   const decodedKey = fromBase64Url(token)
-  if (!decodedKey || decodedKey.includes('..') || decodedKey.includes('/')) {
+  if (!decodedKey || decodedKey.includes('..')) {
     return null
   }
 
@@ -82,32 +87,61 @@ export function decodeSiloCleanMediaPath(
 
 export function maskSiloMediaUrlsInHtml(html: string): string {
   if (!html || typeof html !== 'string') return html
-  return html.replace(INLINE_SILO_MEDIA_URL_RE, (fullMatch, rawFilename: string) => {
-    let decodedFilename = rawFilename
+
+  const step1 = html.replace(INLINE_WP_SILO_URL_RE, (fullMatch, rawRel: string) => {
     try {
-      decodedFilename = decodeURIComponent(rawFilename)
+      const decodedRel = decodeURIComponent(rawRel)
+      return encodeSiloCleanMediaPath(`wp-content/uploads/${decodedRel}`) || fullMatch
     } catch {
       return fullMatch
     }
-    return encodeSiloCleanMediaPath(decodedFilename) || fullMatch
   })
+
+  return step1.replace(
+    INLINE_API_SILO_URL_RE,
+    (fullMatch, rawFilename: string, rawPrefix?: string) => {
+      try {
+        const decodedFilename = decodeURIComponent(rawFilename)
+        const decodedPrefix = rawPrefix ? decodeURIComponent(rawPrefix).replace(/^\/+|\/+$/g, '') : ''
+        const fullKey = decodedPrefix ? `${decodedPrefix}/${decodedFilename}` : decodedFilename
+        return encodeSiloCleanMediaPath(fullKey) || fullMatch
+      } catch {
+        return fullMatch
+      }
+    },
+  )
 }
 
 export function resolveMediaPublicUrl(media: MediaLike | number | string | null | undefined): string | null {
   if (!media || typeof media === 'number' || typeof media === 'string') return null
   if (media.prefix && media.prefix.startsWith('wp-content/uploads') && media.filename) {
-    return `/${media.prefix.replace(/\/$/, '')}/${media.filename}`
+    const fullKey = `${media.prefix.replace(/^\/+|\/+$/g, '')}/${media.filename}`
+    const masked = encodeSiloCleanMediaPath(fullKey)
+    if (masked) return masked
+    return `/${fullKey}`
   }
   if (media.filename) {
     const masked = encodeSiloCleanMediaPath(media.filename)
     if (masked) return masked
   }
   if (media.url) {
-    const inlineMatch = media.url.match(/^\/api\/media\/file\/([^/?#]+)$/)
-    if (inlineMatch) {
+    const wpMatch = media.url.match(/^\/wp-content\/uploads\/(\d{4}\/\d{2}\/[^/?#]+)$/)
+    if (wpMatch) {
       try {
-        const decoded = decodeURIComponent(inlineMatch[1])
-        const masked = encodeSiloCleanMediaPath(decoded)
+        const decoded = decodeURIComponent(wpMatch[1])
+        const masked = encodeSiloCleanMediaPath(`wp-content/uploads/${decoded}`)
+        if (masked) return masked
+      } catch {
+        // fall through
+      }
+    }
+    const apiMatch = media.url.match(/^\/api\/media\/file\/([^/?#]+)(?:\?prefix=([^&#]+))?$/)
+    if (apiMatch) {
+      try {
+        const decodedFile = decodeURIComponent(apiMatch[1])
+        const decodedPrefix = apiMatch[2] ? decodeURIComponent(apiMatch[2]).replace(/^\/+|\/+$/g, '') : ''
+        const fullKey = decodedPrefix ? `${decodedPrefix}/${decodedFile}` : decodedFile
+        const masked = encodeSiloCleanMediaPath(fullKey)
         if (masked) return masked
       } catch {
         // fall through to media.url
