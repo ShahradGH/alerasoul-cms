@@ -117,13 +117,13 @@ export const EXECUTIVE_IDENTITY = {
   avatarPath: '/images/shahrad-executive-portrait-v4.png',
   portraitPath: '/images/shahrad-executive-portrait-v4.png',
   avatarThumbPath: '/images/shahrad-avatar-sm-v4.png',
-  conferencePhotoPath: '/images/shahrad-conference-stage-v5.png',
+  conferencePhotoPath: '/images/shahrad-conference-stage-v6.png',
 } as const
 
 export const FLAGSHIP_TRANSFORMATIONS: FlagshipTransformation[] = [
   {
-    id: 'flagship-maersk-ai-foundry',
-    clientLabel: 'A.P. Moller - Maersk · Global Integrated Logistics',
+    id: 'flagship-maritime-ai-foundry',
+    clientLabel: 'Global Integrated Maritime & Container Logistics Enterprise',
     headlineMetric: '$20M+ AI Estate',
     title: 'Global Enterprise AI Foundry & Agentic Control Plane',
     summary:
@@ -133,8 +133,8 @@ export const FLAGSHIP_TRANSFORMATIONS: FlagshipTransformation[] = [
     ctaLabel: 'Inspect AI & Data Lens',
   },
   {
-    id: 'flagship-maersk-sap-avd-finops',
-    clientLabel: 'A.P. Moller - Maersk · Core Cloud & Workspaces',
+    id: 'flagship-maritime-sap-avd-finops',
+    clientLabel: 'Global Integrated Maritime & Container Logistics · Core Cloud & Workspaces',
     headlineMetric: '18 → 6 Months',
     title: '500+ Server SAP Acceleration, 30,000-Seat AVD & £3.5M+ Savings',
     summary:
@@ -384,7 +384,7 @@ export const DOSSIER_ERAS = [
   },
   {
     id: 'era-4' as const,
-    title: 'Era IV: Global Integrated Maritime & Container Logistics — A.P. Moller - Maersk',
+    title: 'Era IV: Global Integrated Maritime & Container Logistics Enterprise',
     period: '2022 – 2026',
     subtitle: 'Five Flagship Global Programmes Governing 14 Business Units, 120+ Subscriptions & a $20M+ AI Estate',
   },
@@ -436,15 +436,15 @@ export const CLIENT_ENGAGEMENTS: ClientEngagement[] = [
     lenses: ['all', 'platform', 'transformation', 'ai-governance', 'security-finops'],
   },
 
-  // ERA IV (2022 – 2026 | A.P. Moller - Maersk)
+  // ERA IV (2022 – 2026 | Global Integrated Maritime & Container Logistics Enterprise)
   {
-    id: 'maersk-enterprise-ai-foundry-control-plane',
+    id: 'maritime-enterprise-ai-foundry-control-plane',
     order: 2,
     eraId: 'era-4',
-    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics — A.P. Moller - Maersk',
+    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics Enterprise',
     period: '2025 – 2026',
     programmeTitle: '$20M+ Global Enterprise AI Foundry & Agentic Control Plane (14 Business Units)',
-    clientSector: 'A.P. Moller - Maersk (Global Integrated Maritime & Container Logistics)',
+    clientSector: 'Global Integrated Maritime & Container Logistics Enterprise',
     roleAuthority: 'Team Lead & Principal Azure Architect · ARB Design Authority',
     scope:
       'Led a global team of 12 senior Azure architects holding design authority and Architecture Review Board chairing across 14 global business units and 120+ subscriptions.',
@@ -469,13 +469,13 @@ export const CLIENT_ENGAGEMENTS: ClientEngagement[] = [
     lenses: ['all', 'ai-governance', 'transformation', 'community'],
   },
   {
-    id: 'maersk-sap-greenfield-acceleration',
+    id: 'maritime-sap-greenfield-acceleration',
     order: 3,
     eraId: 'era-4',
-    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics — A.P. Moller - Maersk',
+    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics Enterprise',
     period: '2025 – 2026',
     programmeTitle: '500+ Server Global SAP Greenfield Landing Zone Acceleration (18 → 6 Months)',
-    clientSector: 'A.P. Moller - Maersk (Global Integrated Maritime & Container Logistics)',
+    clientSector: 'Global Integrated Maritime & Container Logistics Enterprise',
     roleAuthority: 'Team Lead & Principal Azure Architect',
     scope:
       'Held senior technical design authority over mission-critical global SAP-on-Azure greenfield infrastructure spanning core shipping, logistics, and corporate operations.',
@@ -495,13 +495,13 @@ export const CLIENT_ENGAGEMENTS: ClientEngagement[] = [
     lenses: ['all', 'platform', 'transformation'],
   },
   {
-    id: 'maersk-finops-macc-platform-product',
+    id: 'maritime-finops-macc-platform-product',
     order: 4,
     eraId: 'era-4',
-    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics — A.P. Moller - Maersk',
+    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics Enterprise',
     period: '2025 – 2026',
     programmeTitle: '120+ Subscription Global FinOps, MACC Realisation & Platform-as-a-Product',
-    clientSector: 'A.P. Moller - Maersk (Global Integrated Maritime & Container Logistics)',
+    clientSector: 'Global Integrated Maritime & Container Logistics Enterprise',
     roleAuthority: 'Team Lead & Principal Azure Architect',
     scope:
       'Partnered directly with Microsoft engineering and enterprise finance leaders to govern cloud unit economics and Policy-as-Code compliance across 120+ global Azure subscriptions.',
@@ -521,13 +521,13 @@ export const CLIENT_ENGAGEMENTS: ClientEngagement[] = [
     lenses: ['all', 'platform', 'security-finops'],
   },
   {
-    id: 'maersk-disconnected-avd-image-factory',
+    id: 'maritime-disconnected-avd-image-factory',
     order: 5,
     eraId: 'era-4',
-    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics — A.P. Moller - Maersk',
+    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics Enterprise',
     period: '2022 – 2024',
     programmeTitle: '30,000-Seat Disconnected Global AVD Estate & Automated Image Factory',
-    clientSector: 'A.P. Moller - Maersk (Global Integrated Maritime & Container Logistics)',
+    clientSector: 'Global Integrated Maritime & Container Logistics Enterprise',
     roleAuthority: 'Senior Azure Platform Architect',
     scope:
       'Owned end-to-end architecture and automation engineering for a 30,000-seat enterprise digital workspace and image lifecycle pipeline across distributed global sites.',
@@ -547,13 +547,13 @@ export const CLIENT_ENGAGEMENTS: ClientEngagement[] = [
     lenses: ['all', 'platform', 'security-finops'],
   },
   {
-    id: 'maersk-vwan-dns-terraform-to-bicep',
+    id: 'maritime-vwan-dns-terraform-to-bicep',
     order: 6,
     eraId: 'era-4',
-    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics — A.P. Moller - Maersk',
+    eraTitle: 'Era IV: Global Integrated Maritime & Container Logistics Enterprise',
     period: '2022 – 2024',
     programmeTitle: 'Global Hybrid DNS/Virtual WAN Evaluation & Terraform-to-Bicep Modernisation',
-    clientSector: 'A.P. Moller - Maersk (Global Integrated Maritime & Container Logistics)',
+    clientSector: 'Global Integrated Maritime & Container Logistics Enterprise',
     roleAuthority: 'Senior Azure Platform Architect',
     scope:
       'Modernised declarative Infrastructure-as-Code, global hybrid DNS proxy architecture, and Architecture-as-Code auditability across multi-region Azure estates.',
@@ -1046,13 +1046,13 @@ export const CLIENT_ENGAGEMENTS: ClientEngagement[] = [
     lenses: ['all', 'platform', 'security-finops'],
   },
   {
-    id: 'royal-central-school-speech-drama-early-career',
+    id: 'uk-higher-education-early-career',
     order: 26,
     eraId: 'era-2-1',
     eraTitle: 'Era II & I: Cloud Pioneers, Co-Location Hosted Suites, Virtual Desktops & Transatlantic DR',
     period: '2006 – 2011',
     programmeTitle: 'Higher Education Campus Infrastructure & Foundational Commercial Systems Engineering',
-    clientSector: 'Royal Central School of Speech and Drama & UK Commercial Client Estates',
+    clientSector: 'Specialist UK Higher-Education Institution & Commercial Client Estates',
     roleAuthority: 'IT Support & Junior Infrastructure Systems Engineer',
     scope:
       'Built deep operational grounding across specialist UK higher-education campus infrastructure and commercial client support alongside an industrial-placement Computer Science degree.',
@@ -1060,7 +1060,7 @@ export const CLIENT_ENGAGEMENTS: ClientEngagement[] = [
       {
         lead: 'Campus Identity, Server & Specialist Academic Operations',
         detail:
-          'Supported and modernised campus identity, endpoint, and specialist academic IT infrastructure at Royal Central School of Speech and Drama alongside commercial server and networking rollouts.',
+          'Supported and modernised campus identity, endpoint, and specialist academic IT infrastructure at a specialist London higher-education institution alongside commercial server and networking rollouts.',
       },
     ],
     keyMetrics: ['Higher Education Campus', 'Hands-On Operations Roots', 'BSc Computer Science'],

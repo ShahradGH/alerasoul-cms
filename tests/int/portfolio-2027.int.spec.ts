@@ -90,6 +90,9 @@ function assertCleanRoomAndNoPii(corpus: string): void {
   const blockedPhoneCompact = ['74', '74', '220', '223'].join('')
   const blockedPostcode = ['tw8', '0by'].join(' ')
   const blockedEmail = ['shahrad', '@alerasoul.net'].join('')
+  const blockedClientA = ['mae', 'rsk'].join('')
+  const blockedClientB = ['mo', 'ller'].join('')
+  const blockedClientC = ['royal ', 'central'].join('')
 
   expect(lower).not.toContain(blockedEmployerA)
   expect(lower).not.toContain(blockedEmployerB)
@@ -101,6 +104,9 @@ function assertCleanRoomAndNoPii(corpus: string): void {
   expect(lower).not.toContain(blockedPostcode)
   expect(lower).not.toContain('town meadow')
   expect(lower).not.toContain(blockedEmail)
+  expect(lower).not.toContain(blockedClientA)
+  expect(lower).not.toContain(blockedClientB)
+  expect(lower).not.toContain(blockedClientC)
 }
 
 describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & AI Discovery', () => {
@@ -144,8 +150,9 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     expect(MICROSOFT_CREDENTIALS.flatMap((g) => g.credentials)).toHaveLength(11)
 
     const allSectors = CLIENT_ENGAGEMENTS.map((e) => e.clientSector).join(' | ')
-    expect(allSectors).toContain('A.P. Moller - Maersk')
-    expect(allSectors).toContain('Royal Central School of Speech and Drama')
+    expect(allSectors).toContain('Global Integrated Maritime & Container Logistics Enterprise')
+    expect(allSectors).toContain('Specialist UK Higher-Education Institution & Commercial Client Estates')
+    assertCleanRoomAndNoPii(allSectors)
 
     // Every specialised lens filters cleanly to a non-empty subset
     for (const lens of DOSSIER_LENSES) {
