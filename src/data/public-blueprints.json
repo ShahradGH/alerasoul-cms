@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "lastSyncedUtc": "2027-01-01T16:27:04Z",
+  "lastSyncedUtc": "2027-01-02T10:01:59Z",
   "verificationSummary": {
-    "publicAuthorityRepos": 14,
+    "publicAuthorityRepos": 15,
     "passingTestSuitesPercent": 100,
     "sbomStandard": "CycloneDX / Clean-Room MIT",
     "pqcBaseline": "Hybrid PQC (ML-KEM / ML-DSA) & Zero-Leak Certified"
@@ -24,7 +24,7 @@
         "payload-cms",
         "zero-trust"
       ],
-      "lastVerifiedAt": "2027-01-01T13:41:10Z",
+      "lastVerifiedAt": "2027-01-01T16:34:50Z",
       "attestation": {
         "verificationSuite": "Vitest + TypeScript Strict",
         "kqlTelemetry": false,
@@ -98,6 +98,7 @@
       "topics": [
         "architecture-governance",
         "platform-engineering",
+        "policy-as-code",
         "powershell",
         "well-architected"
       ],
@@ -150,6 +151,7 @@
         "cloud-architecture",
         "microsoft-azure",
         "platform-engineering",
+        "policy-as-code",
         "powershell"
       ],
       "lastVerifiedAt": "2026-12-27T10:18:32Z",
@@ -335,6 +337,32 @@
         "powershell"
       ],
       "lastVerifiedAt": "2026-12-20T12:04:18Z",
+      "attestation": {
+        "verificationSuite": "16/16 Pester 6.x",
+        "kqlTelemetry": true,
+        "bicepOrEdgeIac": true,
+        "sbomAttested": true,
+        "pqcCleanRoomPosture": "Hybrid PQC & Zero-Leak Certified",
+        "license": "MIT"
+      }
+    },
+    {
+      "repoName": "az-landingzone-archetype-drift-detector",
+      "githubUrl": "https://github.com/ShahradGH/az-landingzone-archetype-drift-detector",
+      "title": "Landing Zone Governance: Detecting & Reconciling Out-of-Band Azure Portal Drift",
+      "domain": "platform-governance",
+      "problemStatement": "Out-of-band Azure Portal mutations silently erode Landing Zone NSG baselines, route tables, and Key Vault guardrails between scheduled deployments.",
+      "architecturalConviction": "Continuously interrogate live Azure Resource Graph state against declarative policy archetypes in PowerShell 7.4+ with automated drift quarantine and KQL audit trails.",
+      "articlePath": "/landing-zone-archetype-drift-reconciliation/",
+      "language": "PowerShell",
+      "topics": [
+        "azure-landing-zones",
+        "gitops",
+        "platform-engineering",
+        "policy-as-code",
+        "resource-graph"
+      ],
+      "lastVerifiedAt": "2026-12-20T12:00:25Z",
       "attestation": {
         "verificationSuite": "16/16 Pester 6.x",
         "kqlTelemetry": true,

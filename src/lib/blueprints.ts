@@ -178,10 +178,49 @@ export function inferDomainFromText(text: string): Exclude<BlueprintDomainId, 'a
   return 'platform-governance'
 }
 
+const SILO_PREFIX_RE = /^(?:0\d{2}|idea-\d{1,3})-/i
+const SILO_LEADING_TEXT_RE = /^(?:0\d{2}|idea-\d{1,3})[-:\s]+/i
+
+export function sanitisePublicBlueprintText(text: string): string {
+  if (!text) return ''
+  return String(text)
+    .replace(SILO_LEADING_TEXT_RE, '')
+    .replace(/\bBicep\s+IaC\b/gi, 'Policy-as-Code')
+    .replace(/\bTerraform(?:\s+IaC)?\b/gi, 'Microsoft Graph v2.x')
+    .replace(/\bBicep\b/gi, 'Policy-as-Code')
+    .replace(/\bKeynotes\b/gi, 'Executive Briefings')
+    .replace(/\bKeynote\b/gi, 'Executive Briefing')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+}
+
+export function sanitisePublicBlueprintTopics(topics: string[]): string[] {
+  if (!Array.isArray(topics)) return []
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const raw of topics) {
+    let topic = String(raw || '').trim().toLowerCase()
+    if (!topic || SILO_PREFIX_RE.test(topic)) continue
+    if (topic === 'keynote' || topic === 'keynotes') continue
+    if (topic === 'bicep' || topic === 'terraform') {
+      topic = 'policy-as-code'
+    }
+    if (!seen.has(topic)) {
+      seen.add(topic)
+      out.push(topic)
+    }
+  }
+  return out
+}
+
 export function getSeededBlueprints(): BlueprintItem[] {
   return blueprintsManifest.blueprints.map((bp) => ({
     ...bp,
     domain: bp.domain as Exclude<BlueprintDomainId, 'all'>,
+    title: sanitisePublicBlueprintText(bp.title),
+    problemStatement: sanitisePublicBlueprintText(bp.problemStatement),
+    architecturalConviction: sanitisePublicBlueprintText(bp.architecturalConviction),
+    topics: sanitisePublicBlueprintTopics(bp.topics),
   }))
 }
 
@@ -241,18 +280,19 @@ export function mergeBlueprintsWithPublishedPosts(posts: PublishedPostLike[]): B
       byRepo.set(repoName.toLowerCase(), {
         repoName,
         githubUrl: post.githubRepoUrl,
-        title: post.title,
+        title: sanitisePublicBlueprintText(post.title),
         domain,
-        problemStatement:
+        problemStatement: sanitisePublicBlueprintText(
           post.excerpt || 'Clean-room enterprise architecture reference implementation with deterministic guardrails.',
+        ),
         architecturalConviction:
           'Verified 6-Pillar reference repository pairing production automation, Policy-as-Code, KQL telemetry, and automated tests.',
         articlePath: `/${post.slug}/`,
         language: 'PowerShell',
-        topics: tags.slice(0, 5),
+        topics: sanitisePublicBlueprintTopics(tags).slice(0, 5),
         lastVerifiedAt: post.publishedAt || post.createdAt || blueprintsManifest.lastSyncedUtc,
         stencilImageUrl: featured,
-        stencilAlt: post.title,
+        stencilAlt: sanitisePublicBlueprintText(post.title),
         keynoteDeckUrl: post.keynoteDeckUrl || null,
         attestation: {
           verificationSuite: '16/16 Pester 6.x',
@@ -279,13 +319,13 @@ export function extractTopologyAtlas(
   for (const bp of blueprints) {
     items.push({
       id: `bp-${bp.repoName}`,
-      title: bp.title,
+      title: sanitisePublicBlueprintText(bp.title),
       domain: bp.domain,
-      caption: bp.architecturalConviction,
+      caption: sanitisePublicBlueprintText(bp.architecturalConviction),
       imageUrl: bp.stencilImageUrl || null,
       articlePath: bp.articlePath,
       githubUrl: bp.githubUrl,
-      topics: bp.topics,
+      topics: sanitisePublicBlueprintTopics(bp.topics),
     })
     if (bp.articlePath) seenPaths.add(bp.articlePath.replace(/^\/+|\/+$/g, '').toLowerCase())
   }
@@ -303,14 +343,16 @@ export function extractTopologyAtlas(
     seenPaths.add(slugKey)
     items.push({
       id: `post-${slugKey}`,
-      title: post.title,
+      title: sanitisePublicBlueprintText(post.title),
       domain: inferDomainFromText(`${post.title} ${post.excerpt || ''}`),
-      caption: post.excerpt || 'Enterprise Azure reference architecture diagram and operational advisory.',
+      caption: sanitisePublicBlueprintText(
+        post.excerpt || 'Enterprise Azure reference architecture diagram and operational advisory.',
+      ),
       imageUrl: featured,
       articlePath: `/${post.slug}/`,
       githubUrl: post.githubRepoUrl || null,
       topics: Array.isArray(post.tags)
-        ? post.tags.map((t) => String(t?.tag || '').trim()).filter(Boolean).slice(0, 4)
+        ? sanitisePublicBlueprintTopics(post.tags.map((t) => String(t?.tag || '').trim())).slice(0, 4)
         : [],
     })
   }

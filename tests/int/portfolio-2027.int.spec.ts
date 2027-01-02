@@ -50,7 +50,13 @@ import {
   getSeededBlueprints,
   isDeckVaultEnabled,
   mergeBlueprintsWithPublishedPosts,
+  sanitisePublicBlueprintText,
+  sanitisePublicBlueprintTopics,
 } from '@/lib/blueprints'
+import {
+  sanitisePublicBlueprintText as sanitiseHarvestedText,
+  sanitisePublicBlueprintTopics as sanitiseHarvestedTopics,
+} from '../../scripts/sync-public-authority-fleet.mjs'
 import { GET as getBookRedirect } from '@/app/(frontend)/book/route'
 import { buildLlmsFullTxt, buildLlmsTxt } from '@/lib/llms-manifest'
 import { generateExecutiveDossierPdf, generateQuarterlyMonographPdf } from '@/lib/pdf-generator'
@@ -644,5 +650,24 @@ describe('2027 Executive Portfolio, Full-Reference Dossier, Blueprints, PDFs & A
     await act(async () => {
       root.unmount()
     })
+  })
+
+  it('deterministically sanitises harvested blueprint text and topics across runtime and sync script', () => {
+    const legacyText = '013-Production PowerShell 7, Bicep IaC, Terraform, Keynote briefing'
+    const expectedText = 'Production PowerShell 7, Policy-as-Code, Microsoft Graph v2.x, Executive Briefing briefing'
+    expect(sanitisePublicBlueprintText(legacyText)).toBe(expectedText)
+    expect(sanitiseHarvestedText(legacyText)).toBe(expectedText)
+
+    const legacyTopics = ['azure-landing-zones', 'bicep', 'terraform', 'keynote', 'gitops', '013-internal']
+    const expectedTopics = ['azure-landing-zones', 'policy-as-code', 'gitops']
+    expect(sanitisePublicBlueprintTopics(legacyTopics)).toEqual(expectedTopics)
+    expect(sanitiseHarvestedTopics(legacyTopics)).toEqual(expectedTopics)
+
+    const blueprints = getSeededBlueprints()
+    expect(blueprints.length).toBeGreaterThanOrEqual(15)
+    for (const bp of blueprints) {
+      const visible = `${bp.title} ${bp.problemStatement} ${bp.architecturalConviction} ${bp.topics.join(' ')}`
+      expect(visible).not.toMatch(/\bbicep\b|\bterraform\b|\bkeynote\b/i)
+    }
   })
 })
